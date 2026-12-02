@@ -258,7 +258,7 @@ button { font-family: inherit; }
 
 /* =====================================================================
    LAPTOP LAYOUT (900px and wider): a full-width home page, and HomeCue
-   opens as a side panel on the right (like Amazon's Rufus on desktop).
+   opens as a side panel on the right.
    ===================================================================== */
 @media (min-width: 900px) {
   body { background: #fff; }
