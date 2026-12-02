@@ -6,3 +6,4 @@ node_modules/
 .DS_Store
 research/apps/
 research/icon*.html
+research/audio/
