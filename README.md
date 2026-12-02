@@ -25,7 +25,7 @@ Speed: about 2 seconds to a full answer (it was about 4 seconds when the AI also
 | `find_service` | Finds the matching Urban Company page from a fixed list | **Fixed list** |
 | `create_reminders` | Offers a calendar file for the plan | Fixed code |
 
-The app opens on a concept Urban Company-style home screen (a mock-up, not connected to any real account). A floating HomeCue button at the bottom right opens the AI planner, which has Chat, My plan and My home tabs. On a phone it is a full-screen app; on a laptop the home page is full width and HomeCue opens as a side panel. A sample booking card shows the moment the idea targets: right after a happy booking, "Remind me" adds that appliance to HomeCue.
+The app opens on a concept Urban Company-style home screen (a mock-up, not connected to any real account). A floating HomeCue button at the bottom right, and the purple strip at the top, open the AI planner as a full app screen with Chat, My plan and My home tabs. On a phone the home screen is a single column; on a laptop it is a full-width page and HomeCue opens as a wide screen with the plan and home in columns. A sample booking card shows the moment the idea targets: right after a happy booking, "Remind me" adds that appliance to HomeCue.
 
 Safeguards:
 

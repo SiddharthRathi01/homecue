@@ -5,11 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>HomeCue: AI home care planner (concept)</title>
 <meta name="description" content="A concept for an AI home care planner inside a home-services app. It plans your home's care, reminds you before jobs are due, and helps when something breaks.">
-<meta name="theme-color" content="#7B2FF2">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%232E6B68'/%3E%3Cpath d='M14 33 32 17l18 16v17H38V39H26v11H14z' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#6F42E5">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="HomeCue">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%236F42E5'/%3E%3Cpath d='M14 33 32 17l18 16v17H38V39H26v11H14z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -20,103 +24,102 @@
   <defs>
     <symbol id="i-hc" viewBox="0 0 48 48"><path d="M8 24 24 10l16 14v14a2 2 0 0 1-2 2h-8V30H18v10h-8a2 2 0 0 1-2-2z" fill="currentColor"/><path d="M36 6l1.2 3.2L40.4 10.4 37.2 11.6 36 14.8 34.8 11.6 31.6 10.4 34.8 9.2z" fill="currentColor"/></symbol>
     <symbol id="i-clean" viewBox="0 0 48 48"><path d="M24 6l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#7B61FF"/><path d="M36 28l1.6 4.4L42 34l-4.4 1.6L36 40l-1.6-4.4L30 34l4.4-1.6z" fill="#B7A6FF"/></symbol>
-    <symbol id="i-repair" viewBox="0 0 48 48"><rect x="8" y="10" width="32" height="26" rx="5" fill="#cfd5dc"/><circle cx="24" cy="23" r="8" fill="#fff"/><circle cx="24" cy="23" r="5" fill="#7aa7d9"/><rect x="14" y="38" width="20" height="3" rx="1.5" fill="#cfd5dc"/></symbol>
-    <symbol id="i-elec" viewBox="0 0 48 48"><path d="M27 5 12 27h10l-3 16 17-24H26z" fill="#F5B301"/></symbol>
+    <symbol id="i-vac" viewBox="0 0 48 48"><path d="M30 6h6v8" stroke="#3a3a3a" stroke-width="3.200" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 14 17 34" stroke="#3a3a3a" stroke-width="3.200" stroke-linecap="round"/><rect x="6" y="34" width="20" height="7" rx="3.500" fill="#F9C74F"/><circle cx="35" cy="34" r="8" fill="#E0533D"/><circle cx="35" cy="34" r="3.200" fill="#fff"/></symbol>
+    <symbol id="i-repair" viewBox="0 0 48 48"><rect x="5" y="9" width="38" height="17" rx="5" fill="#EAF0FA"/><rect x="5" y="9" width="38" height="17" rx="5" fill="none" stroke="#A9BEDD" stroke-width="1.6"/><rect x="10" y="20" width="28" height="2.600" rx="1.300" fill="#A9BEDD"/><circle cx="35" cy="14" r="2" fill="#5B8DEF"/><path d="M14 31c0 4-2 5-2 9M24 31c0 4-2 5-2 9M34 31c0 4-2 5-2 9" stroke="#7fb4f0" stroke-width="2.600" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="i-elec" viewBox="0 0 48 48"><rect x="14" y="8" width="16" height="20" rx="3" fill="#F28C28"/><rect x="30" y="14" width="10" height="9" rx="2" fill="#3a3a3a"/><circle cx="36" cy="35" r="6" fill="#F9C74F" stroke="#3a3a3a" stroke-width="2.500"/><path d="M18 28v10" stroke="#3a3a3a" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="i-elec2" viewBox="0 0 48 48"><path d="M27 5 12 27h10l-3 16 17-24H26z" fill="#F5B301"/></symbol>
     <symbol id="i-plumb" viewBox="0 0 48 48"><path d="M33 8a9 9 0 0 0-8.4 12.2L9 35.8 12.2 39l15.6-15.6A9 9 0 0 0 40 15l-5 5-4-1-1-4 5-5A9 9 0 0 0 33 8z" fill="#4C8DF6"/></symbol>
-    <symbol id="i-paint" viewBox="0 0 48 48"><rect x="8" y="8" width="28" height="12" rx="3" fill="#FF6B6B"/><path d="M36 14h4v10H24v6" stroke="#555" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="21" y="30" width="6" height="12" rx="2" fill="#555"/></symbol>
-    <symbol id="i-pest" viewBox="0 0 48 48"><ellipse cx="24" cy="28" rx="9" ry="12" fill="#8a6a4f"/><circle cx="24" cy="14" r="5" fill="#6b523e"/><path d="M15 22l-8-4M15 30l-9 1M16 37l-7 6M33 22l8-4M33 30l9 1M32 37l7 6" stroke="#6b523e" stroke-width="2.4" stroke-linecap="round"/></symbol>
-    <symbol id="i-salon" viewBox="0 0 48 48"><circle cx="24" cy="18" r="9" fill="#f3c9a8"/><path d="M13 20c0-9 5-14 11-14s11 5 11 14c-3-4-6-6-11-6s-8 2-11 6z" fill="#5a3b2a"/><path d="M10 44c1-9 7-14 14-14s13 5 14 14z" fill="#E7527D"/></symbol>
-    <symbol id="i-spa" viewBox="0 0 48 48"><path d="M24 8c6 6 8 12 0 20-8-8-6-14 0-20z" fill="#5BC2A4"/><path d="M8 26c8-2 13 1 16 8-8 3-14 0-16-8zM40 26c-8-2-13 1-16 8 8 3 14 0 16-8z" fill="#8FDAC2"/></symbol>
-    <symbol id="i-all" viewBox="0 0 48 48"><g fill="#555"><circle cx="12" cy="12" r="3.4"/><circle cx="24" cy="12" r="3.4"/><circle cx="36" cy="12" r="3.4"/><circle cx="12" cy="24" r="3.4"/><circle cx="24" cy="24" r="3.4"/><circle cx="36" cy="24" r="3.4"/><circle cx="12" cy="36" r="3.4"/><circle cx="24" cy="36" r="3.4"/><circle cx="36" cy="36" r="3.4"/></g></symbol>
-    <symbol id="i-ac" viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="14" rx="4" fill="#e9eef3"/><rect x="10" y="17" width="28" height="3" rx="1.5" fill="#b8c4d0"/><path d="M14 30c0 5-2 6-2 10M24 30c0 5-2 6-2 10M34 30c0 5-2 6-2 10" stroke="#7fb4f0" stroke-width="2.6" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="i-paint" viewBox="0 0 48 48"><rect x="10" y="8" width="16" height="20" rx="4" fill="#7B61FF"/><rect x="10" y="8" width="16" height="6" rx="3" fill="#a897ff"/><path d="M28 32l12-8-3-4-12 8z" fill="#8b5e3c"/><rect x="26" y="26" width="14" height="8" rx="3" fill="#F9C74F" transform="rotate(-25 33 30)"/></symbol>
+    <symbol id="i-pest" viewBox="0 0 48 48"><ellipse cx="24" cy="28" rx="9" ry="12" fill="#8a6a4f"/><circle cx="24" cy="14" r="5" fill="#6b523e"/><path d="M15 22l-8-4M15 30l-9 1M16 37l-7 6M33 22l8-4M33 30l9 1M32 37l7 6" stroke="#6b523e" stroke-width="2.400" stroke-linecap="round"/></symbol>
+    <symbol id="i-salon" viewBox="0 0 48 48"><circle cx="24" cy="20" r="10" fill="#f3c9a8"/><path d="M13 22c0-10 5-15 11-15s11 5 11 15c-2-5-5-7-11-7s-9 2-11 7z" fill="#4a3226"/><rect x="30" y="26" width="9" height="14" rx="3" fill="#E7527D"/><path d="M12 44c1-8 6-12 12-12s11 4 12 12z" fill="#b9a3f5"/></symbol>
+    <symbol id="i-spa" viewBox="0 0 48 48"><circle cx="22" cy="19" r="10" fill="#f0c3a0"/><path d="M12 19c0-9 5-13 10-13s10 4 10 13c-2-3-5-5-10-5s-8 2-10 5z" fill="#3b2a22"/><path d="M13 24c2 9 6 12 9 12s7-3 9-12c-3 3-6 4-9 4s-6-1-9-4z" fill="#3b2a22"/><rect x="30" y="28" width="10" height="12" rx="3" fill="#8e7cf0"/></symbol>
+    <symbol id="i-all" viewBox="0 0 48 48"><g fill="#555"><circle cx="12" cy="12" r="3.400"/><circle cx="24" cy="12" r="3.400"/><circle cx="36" cy="12" r="3.400"/><circle cx="12" cy="24" r="3.400"/><circle cx="24" cy="24" r="3.400"/><circle cx="36" cy="24" r="3.400"/><circle cx="12" cy="36" r="3.400"/><circle cx="24" cy="36" r="3.400"/><circle cx="36" cy="36" r="3.400"/></g></symbol>
+    <symbol id="i-ac" viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="14" rx="4" fill="#e9eef3"/><rect x="10" y="17" width="28" height="3" rx="1.500" fill="#b8c4d0"/><path d="M14 30c0 5-2 6-2 10M24 30c0 5-2 6-2 10M34 30c0 5-2 6-2 10" stroke="#7fb4f0" stroke-width="2.600" stroke-linecap="round" fill="none"/></symbol>
     <symbol id="i-geyser" viewBox="0 0 48 48"><rect x="12" y="5" width="24" height="33" rx="10" fill="#e9eef3"/><circle cx="24" cy="18" r="5" fill="#fff"/><path d="M24 14c2 2 3 3 3 5a3 3 0 0 1-6 0c0-2 1-3 3-5z" fill="#E0533D"/><path d="M18 38v5M30 38v5" stroke="#7aa7d9" stroke-width="3" stroke-linecap="round"/></symbol>
-    <symbol id="i-ro" viewBox="0 0 48 48"><rect x="10" y="5" width="28" height="38" rx="7" fill="#dfe9f5"/><path d="M24 13c4.5 5.5 7 9 7 12.5a7 7 0 0 1-14 0c0-3.500 2.500-7 7-12.500z" fill="#4C8DF6"/><rect x="18" y="37" width="12" height="2.500" rx="1.250" fill="#9db6d6"/></symbol>
+    <symbol id="i-ro" viewBox="0 0 48 48"><rect x="10" y="5" width="28" height="38" rx="7" fill="#dfe9f5"/><path d="M24 13c4.500 5.500 7 9 7 12.500a7 7 0 0 1-14 0c0-3.500 2.500-7 7-12.500z" fill="#4C8DF6"/><rect x="18" y="37" width="12" height="2.500" rx="1.250" fill="#9db6d6"/></symbol>
     <symbol id="i-wm" viewBox="0 0 48 48"><rect x="7" y="5" width="34" height="38" rx="6" fill="#e9eef3"/><circle cx="24" cy="27" r="12" fill="#fff"/><circle cx="24" cy="27" r="8" fill="#7aa7d9"/><circle cx="15" cy="12" r="2" fill="#b8c4d0"/><rect x="21" y="10" width="14" height="4" rx="2" fill="#cfd5dc"/></symbol>
     <symbol id="i-fridge" viewBox="0 0 48 48"><rect x="10" y="4" width="28" height="40" rx="6" fill="#e9eef3"/><path d="M10 19h28" stroke="#b8c4d0" stroke-width="2"/><rect x="15" y="9" width="3" height="6" rx="1.500" fill="#8a97a6"/><rect x="15" y="24" width="3" height="11" rx="1.500" fill="#8a97a6"/></symbol>
     <symbol id="i-chimney" viewBox="0 0 48 48"><rect x="19" y="4" width="10" height="13" rx="1" fill="#cfd5dc"/><path d="M6 31h36l-7-14H13z" fill="#e9eef3"/><path d="M13 36v6M24 36v6M35 36v6" stroke="#F5B301" stroke-width="3" stroke-linecap="round"/></symbol>
     <symbol id="i-tank" viewBox="0 0 48 48"><rect x="21" y="5" width="6" height="8" rx="2" fill="#8aa9c9"/><rect x="8" y="12" width="32" height="28" rx="8" fill="#bcd7f5"/><path d="M13 27c3-3 5 3 8 0s5 3 8 0 4 2 6 0" stroke="#4C8DF6" stroke-width="2.600" fill="none" stroke-linecap="round"/></symbol>
-    <symbol id="i-gift" viewBox="0 0 24 24"><path d="M3 9h18v4H3zM5 13h14v7H5zM12 9v11M12 9S10 4 7.5 5.5 9 9 12 9zm0 0s2-5 4.5-3.5S15 9 12 9z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
     <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z" fill="currentColor"/></symbol>
-    <symbol id="i-native" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="9" r="2.2" fill="currentColor"/><rect x="9" y="14" width="6" height="2.4" rx="1.2" fill="currentColor"/></symbol>
-    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
-    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4" fill="currentColor"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7z" fill="currentColor"/></symbol>
-    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><path d="M3 9h18v4H3zM5 13h14v7H5zM12 9v11M12 9S10 4 7.5 5.500 9 9 12 9zm0 0s2-5 4.500-3.500S15 9 12 9z" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round"/></symbol>
+    <symbol id="i-native" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.700"/><circle cx="12" cy="9" r="2.200" fill="currentColor"/><rect x="9" y="14" width="6" height="2.400" rx="1.200" fill="currentColor"/></symbol>
+    <symbol id="i-account" viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="3.800" fill="none" stroke="currentColor" stroke-width="1.700"/><path d="M4.500 20c.8-4 3.600-6 7.500-6s6.700 2 7.500 6" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.500 4.500" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.500" width="16" height="14.500" rx="3" fill="none" stroke="currentColor" stroke-width="1.800"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-plan" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="1.800"/><path d="m8.500 10 1.500 1.500L13 8.500M8.500 16h7" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.500 5a4.500 4.500 0 0 0-4 6.200L4.500 17.200 6.800 19.500l6-6A4.500 4.500 0 0 0 19 9l-2.500 2.500-2-.5-.5-2L16.500 6.500A4.500 4.500 0 0 0 14.500 5z" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round"/></symbol>
   </defs>
 </svg>
 
 <div class="device" id="device">
-  <div class="concept">Concept prototype. Not connected to a real Urban Company account.</div>
+  <div class="concept">Concept prototype, independent of Urban Company</div>
 
   <!-- ================= CONCEPT HOME (an Urban Company style home screen) ================= -->
   <section id="ucHome" class="uc" aria-label="Home screen concept">
-    <header class="uc-top">
-      <div class="wrap">
-        <div class="uc-row">
-          <div><p class="uc-hi">Home</p><button class="uc-loc" type="button" data-toast="Concept screen: location picker not included">Pune <span aria-hidden="true">&#9662;</span></button></div>
-          <nav class="uc-nav" aria-label="Concept navigation">
-            <button type="button" class="on">Home</button>
-            <button type="button" data-toast="Concept screen: Rewards not included">Rewards</button>
-            <button type="button" data-toast="Concept screen: Native not included">Native</button>
-          </nav>
-          <button class="uc-avatar" type="button" aria-label="Profile" data-toast="Concept screen: profile not included"><svg class="ico"><use href="#i-user"/></svg></button>
-        </div>
-        <button class="uc-search" type="button" id="searchBar" aria-label="Search, or ask HomeCue"><svg class="ico"><use href="#i-search"/></svg><span>Search for a service, or ask HomeCue</span></button>
-        <div class="uc-promo" id="promo">
-          <div>
-            <p class="uc-tag">NEW</p>
-            <h2>HomeCue plans your home's care</h2>
-            <p>Reminders before jobs are due. Help the moment something breaks.</p>
-            <button class="uc-cta" type="button" data-open-hc="chat">Try HomeCue &rarr;</button>
-          </div>
-          <div class="uc-promo-art" aria-hidden="true"><svg class="art"><use href="#i-hc"/></svg></div>
-        </div>
-      </div>
-    </header>
+    <a class="strip" id="strip" href="#homecue" data-open-hc="plan" role="button">
+      <span class="strip-logo"><svg class="ico"><use href="#i-hc"/></svg>homecue</span>
+      <span id="stripText" class="strip-text">New: plan your home's care</span>
+      <svg class="ico chev"><use href="#i-chev"/></svg>
+    </a>
 
     <div class="wrap">
-      <div id="yourHome" class="your-home" hidden>
-        <div class="yh-text"><p class="yh-k">Next for your home</p><p id="yhLine" class="yh-line"></p></div>
-        <button class="uc-cta dark" type="button" data-open-hc="plan">View plan</button>
+      <div class="uc-head">
+        <div>
+          <p class="uc-home">Home</p>
+          <button class="uc-loc" type="button" data-toast="Concept screen: location picker not included">Hinjewadi, Pune <svg class="ico"><use href="#i-down"/></svg></button>
+        </div>
+        <nav class="uc-nav" aria-label="Concept navigation">
+          <button type="button" class="on">Home</button>
+          <button type="button" data-toast="Concept screen: Native not included">Native</button>
+          <button type="button" data-toast="Concept screen: Rewards not included">Rewards</button>
+          <button type="button" data-toast="Concept screen: Account not included">Account</button>
+        </nav>
       </div>
+      <button class="uc-search" type="button" id="searchBar" aria-label="Search, or ask HomeCue"><svg class="ico"><use href="#i-search"/></svg><span>Search for &lsquo;AC service&rsquo; or ask HomeCue</span></button>
+
+      <div class="grid3" role="list">
+        <a class="tile" role="listitem" href="https://www.urbancompany.com/near-me/salons-near-me" target="_blank" rel="noopener noreferrer"><span class="ti"><svg class="ico"><use href="#i-salon"/></svg></span><span class="tl">Women's Salon &amp; Spa</span></a>
+        <a class="tile" role="listitem" href="https://www.urbancompany.com/massage-for-men-near-me" target="_blank" rel="noopener noreferrer"><span class="ti"><svg class="ico"><use href="#i-spa"/></svg></span><span class="tl">Men's Salon &amp; Massage</span></a>
+        <a class="tile" role="listitem" href="https://www.urbancompany.com/near-me/ac-repair-near-me" target="_blank" rel="noopener noreferrer"><span class="ti"><svg class="ico"><use href="#i-repair"/></svg></span><span class="tl">Appliance Repair &amp; Service</span></a>
+        <a class="tile" role="listitem" href="https://www.urbancompany.com/near-me/cleaning-services-near-me" target="_blank" rel="noopener noreferrer"><span class="ti"><svg class="ico"><use href="#i-vac"/></svg></span><span class="tl">Cleaning &amp; Pest Control</span></a>
+        <a class="tile" role="listitem" href="https://www.urbancompany.com/near-me/electricians-near-me" target="_blank" rel="noopener noreferrer"><span class="ti"><svg class="ico"><use href="#i-elec"/></svg></span><span class="tl">Electrician, Plumber &amp; Carpenter</span></a>
+        <a class="tile" role="listitem" href="https://www.urbancompany.com/pune-painting-shp-sku" target="_blank" rel="noopener noreferrer"><span class="ti"><svg class="ico"><use href="#i-paint"/></svg></span><span class="tl">Home Painting</span></a>
+      </div>
+
+      <button class="promo" type="button" data-open-hc="chat">
+        <span class="new">New</span>
+        <span class="promo-t"><b>HomeCue <svg class="ico chev"><use href="#i-chev"/></svg></b><span>Plans your home's care. Reminds you before jobs are due.</span></span>
+        <span class="promo-art" aria-hidden="true"><svg class="ico"><use href="#i-hc"/></svg></span>
+      </button>
 
       <h3 class="uc-h">Your bookings</h3>
       <div class="rb" id="recent">
         <span class="rb-ic"><svg class="ico"><use href="#i-ac"/></svg></span>
         <div class="rb-t"><b>AC service and repair</b><small>Sample booking &middot; completed this week</small>
-          <p id="rbLine">Happy with it? HomeCue can remind you before the next service, so you don't have to remember.</p></div>
-        <button class="uc-cta dark" type="button" id="rbBtn">Remind me</button>
-      </div>
-
-      <div class="grid3" role="list">
-        <a class="tile" role="listitem" href="https://www.urbancompany.com/near-me/salons-near-me" target="_blank" rel="noopener noreferrer"><span class="ti"><svg class="ico"><use href="#i-salon"/></svg></span><span>Women's Salon &amp; Spa</span></a>
-        <a class="tile" role="listitem" href="https://www.urbancompany.com/massage-for-men-near-me" target="_blank" rel="noopener noreferrer"><span class="ti"><svg class="ico"><use href="#i-spa"/></svg></span><span>Men's Salon &amp; Massage</span></a>
-        <a class="tile" role="listitem" href="https://www.urbancompany.com/near-me/cleaning-services-near-me" target="_blank" rel="noopener noreferrer"><span class="ti"><svg class="ico"><use href="#i-clean"/></svg></span><span>Cleaning &amp; Pest Control</span></a>
-        <a class="tile" role="listitem" href="https://www.urbancompany.com/near-me/ac-repair-near-me" target="_blank" rel="noopener noreferrer"><span class="ti"><svg class="ico"><use href="#i-repair"/></svg></span><span>AC &amp; Appliance Repair</span></a>
-        <a class="tile" role="listitem" href="https://www.urbancompany.com/near-me/electricians-near-me" target="_blank" rel="noopener noreferrer"><span class="ti"><svg class="ico"><use href="#i-elec"/></svg></span><span>Electrician, Plumber &amp; Carpenters</span></a>
-        <a class="tile" role="listitem" href="https://www.urbancompany.com/near-me" target="_blank" rel="noopener noreferrer"><span class="ti"><svg class="ico"><use href="#i-all"/></svg></span><span>All services</span></a>
+          <p id="rbLine">Happy with it? HomeCue can remind you before the next service.</p></div>
+        <button class="btn primary sm" type="button" id="rbBtn">Remind me</button>
       </div>
 
       <h3 class="uc-h">New and noteworthy</h3>
       <div class="rail">
-        <button class="card-s hc-card" type="button" data-open-hc="chat"><span class="new">New</span><span class="cs-img cs-hcimg"><svg class="ico big"><use href="#i-hc"/></svg></span><span class="cs-t">HomeCue<br><small>AI home care planner</small></span></button>
         <a class="card-s" href="https://www.urbancompany.com/near-me/ac-repair-near-me" target="_blank" rel="noopener noreferrer"><span class="cs-img"><svg class="ico big"><use href="#i-ac"/></svg></span><span class="cs-t">AC Service &amp; Repair</span></a>
         <a class="card-s" href="https://www.urbancompany.com/near-me/bathroom-cleaning-services-near-me" target="_blank" rel="noopener noreferrer"><span class="cs-img"><svg class="ico big"><use href="#i-clean"/></svg></span><span class="cs-t">Bathroom &amp; Kitchen Cleaning</span></a>
         <a class="card-s" href="https://www.urbancompany.com/near-me/plumbers-near-me" target="_blank" rel="noopener noreferrer"><span class="cs-img"><svg class="ico big"><use href="#i-plumb"/></svg></span><span class="cs-t">Plumbers</span></a>
         <a class="card-s" href="https://www.urbancompany.com/near-me/pest-control-near-me" target="_blank" rel="noopener noreferrer"><span class="cs-img"><svg class="ico big"><use href="#i-pest"/></svg></span><span class="cs-t">Pest Control</span></a>
+        <a class="card-s" href="https://www.urbancompany.com/near-me/ro-service-near-me" target="_blank" rel="noopener noreferrer"><span class="cs-img"><svg class="ico big"><use href="#i-ro"/></svg></span><span class="cs-t">Water Purifier Service</span></a>
       </div>
-      <p class="uc-note">This screen is a concept made for a product-management project. Tiles open Urban Company's public pages.</p>
     </div>
   </section>
 
   <nav class="bottom" aria-label="Concept navigation">
     <button type="button" class="on"><svg class="ico"><use href="#i-home"/></svg><span>Home</span></button>
-    <button type="button" data-toast="Concept screen: Rewards not included"><svg class="ico"><use href="#i-gift"/></svg><span>Rewards</span></button>
     <button type="button" data-toast="Concept screen: Native not included"><svg class="ico"><use href="#i-native"/></svg><span>Native</span></button>
+    <button type="button" data-toast="Concept screen: Rewards not included"><svg class="ico"><use href="#i-gift"/></svg><span>Rewards</span></button>
+    <button type="button" data-toast="Concept screen: Account not included"><svg class="ico"><use href="#i-account"/></svg><span>Account</span></button>
   </nav>
 
   <!-- ================= THE FLOATING HOMECUE BUTTON ================= -->
@@ -126,46 +129,58 @@
   </button>
   <div id="fabTip" class="fab-tip" hidden>Ask HomeCue</div>
 
-  <!-- ================= HOMECUE (the AI screen) ================= -->
+  <!-- ================= HOMECUE (the AI screen: a full app screen on phone and laptop) ================= -->
   <section id="hc" class="hc" hidden role="dialog" aria-modal="true" aria-labelledby="hcTitle">
     <header class="hc-top">
-      <div class="hc-bar">
-        <button class="hc-back" id="hcBack" type="button" aria-label="Close HomeCue"><svg class="ico i-b"><use href="#i-back"/></svg><svg class="ico i-x"><use href="#i-close"/></svg></button>
-        <span class="hc-logo"><svg class="ico"><use href="#i-hc"/></svg></span>
-        <div><h1 id="hcTitle">HomeCue</h1><p>AI home care planner</p></div>
+      <div class="hc-in">
+        <div class="hc-bar">
+          <button class="hc-back" id="hcBack" type="button" aria-label="Back to home"><svg class="ico"><use href="#i-back"/></svg></button>
+          <span class="hc-logo"><svg class="ico"><use href="#i-hc"/></svg></span>
+          <div><h1 id="hcTitle">HomeCue</h1><p>AI home care planner</p></div>
+        </div>
+        <nav class="tabs" role="tablist" aria-label="Sections">
+          <button role="tab" id="tab-chat" aria-selected="true" data-tab="chat">Chat</button>
+          <button role="tab" id="tab-plan" aria-selected="false" data-tab="plan">My plan <span id="planCount" class="pill" hidden></span></button>
+          <button role="tab" id="tab-home" aria-selected="false" data-tab="home">My home</button>
+        </nav>
       </div>
-      <nav class="tabs" role="tablist" aria-label="Sections">
-        <button role="tab" id="tab-chat" aria-selected="true" data-tab="chat">Chat</button>
-        <button role="tab" id="tab-plan" aria-selected="false" data-tab="plan">My plan <span id="planCount" class="pill" hidden></span></button>
-        <button role="tab" id="tab-home" aria-selected="false" data-tab="home">My home</button>
-      </nav>
     </header>
 
     <main id="main" class="hc-main">
+      <div class="hc-in hc-body">
       <!-- CHAT -->
       <section id="view-chat" class="view" aria-labelledby="tab-chat">
         <div id="intro" class="intro">
-          <div class="intro-hero">
-            <p class="eyebrow">Hi, I'm HomeCue</p>
-            <h2>Never wonder what your home needs next.</h2>
-            <p>I plan your home's care for the year, remind you before jobs are due, and help when something breaks.</p>
+          <div id="introHero" class="intro-hero">
+            <div><h2>Hi, I'm HomeCue</h2><p>I plan your home's care for the year and help when something breaks.</p></div>
+            <button class="btn primary" id="startSetup" type="button">Plan my home's care <span class="sub">30 seconds</span></button>
           </div>
-          <div class="qa-list">
-            <button class="qa" id="startSetup" type="button"><span class="qa-ic"><svg class="ico"><use href="#i-plan"/></svg></span><span class="qa-t"><b>Plan my home's care</b><small>Pick what your home has, 30 seconds</small></span></button>
-            <button class="qa" id="startProblem" type="button"><span class="qa-ic"><svg class="ico"><use href="#i-wrench"/></svg></span><span class="qa-t"><b>Something's wrong at home</b><small>For example: my AC is not cooling</small></span></button>
+          <div id="brief" class="brief" hidden></div>
+          <div id="symWrap">
+            <h3 class="sec-h">Something wrong at home?</h3>
+            <div class="sym-grid" id="symGrid">
+              <button class="sym" type="button" data-q="My AC is not cooling"><span><svg class="ico"><use href="#i-ac"/></svg></span>AC not cooling</button>
+              <button class="sym" type="button" data-q="My bathroom tap is leaking"><span><svg class="ico"><use href="#i-plumb"/></svg></span>Tap leaking</button>
+              <button class="sym" type="button" data-q="My geyser is making noise"><span><svg class="ico"><use href="#i-geyser"/></svg></span>Geyser noise</button>
+              <button class="sym" type="button" data-q="The switch board is sparking"><span><svg class="ico"><use href="#i-elec2"/></svg></span>Switch sparking</button>
+              <button class="sym" type="button" data-q="My washing machine is not draining water"><span><svg class="ico"><use href="#i-wm"/></svg></span>Washer not draining</button>
+              <button class="sym" type="button" data-q="My fridge is not cooling"><span><svg class="ico"><use href="#i-fridge"/></svg></span>Fridge not cooling</button>
+              <button class="sym" type="button" data-q="My RO has very low water flow"><span><svg class="ico"><use href="#i-ro"/></svg></span>RO low flow</button>
+              <button class="sym" type="button" data-q="I see cockroaches in my kitchen"><span><svg class="ico"><use href="#i-pest"/></svg></span>Cockroaches</button>
+            </div>
           </div>
         </div>
         <div id="log" class="log" role="log" aria-live="polite" aria-label="Conversation"></div>
         <div class="chat-foot">
           <div id="chips" class="chips" aria-label="Things you can ask">
-            <button class="chip" data-q="My AC is not cooling">My AC is not cooling</button>
-            <button class="chip" data-q="My bathroom tap is leaking, what do I need?">Tap is leaking</button>
-            <button class="chip" data-q="My geyser is making noise">Geyser making noise</button>
             <button class="chip" data-q="What should I maintain this month?">What's due this month?</button>
+            <button class="chip" data-q="Which Urban Company service fixes a TV?">Which service fixes a TV?</button>
+            <button class="chip" data-q="Remind me when things are due">Remind me when jobs are due</button>
+            <button class="chip" data-q="mera geyser awaaz kar raha hai">Hindi works too</button>
           </div>
           <form id="composer" class="composer" autocomplete="off">
             <label class="sr" for="msg">Message HomeCue</label>
-            <input id="msg" type="text" maxlength="600" placeholder="Tell me what's going on at home…" enterkeyhint="send">
+            <input id="msg" type="text" maxlength="600" placeholder="Tell me what's wrong, in English or Hindi…" enterkeyhint="send">
             <button class="btn primary send" type="submit" id="send">Send</button>
           </form>
         </div>
@@ -187,8 +202,7 @@
               <div><b id="stPro">0</b><span>for a professional</span></div>
               <div><b id="stDiy">0</b><span>do it yourself</span></div>
             </div>
-            <button class="btn light" id="icsAll"><svg class="ico"><use href="#i-cal"/></svg>Save all reminders to my calendar</button>
-            <p class="ph-note">The reminders go into your own phone calendar. HomeCue never messages you.</p>
+            <button class="btn primary" id="icsAll"><svg class="ico"><use href="#i-cal"/></svg>Save all reminders to my calendar</button>
           </div>
           <div class="seg" role="group" aria-label="Filter plan">
             <button class="segbtn on" data-filter="all">All</button>
@@ -196,7 +210,6 @@
             <button class="segbtn" data-filter="diy">Do it yourself</button>
           </div>
           <div id="planList"></div>
-          <p class="muted small note">Timings are typical manufacturer and public guidance, not guarantees. Your brand, water quality and usage can change them.</p>
         </div>
       </section>
 
@@ -204,20 +217,12 @@
       <section id="view-home" class="view" hidden aria-labelledby="tab-home">
         <div class="hh">
           <h2>My home</h2>
-          <p class="muted">Saved only in this browser. Change a date and your plan updates.</p>
+          <p class="muted">Change a date and your plan updates.</p>
         </div>
         <div id="homeList" class="hgrid"></div>
         <p id="homeMeta" class="home-meta"></p>
-        <details class="how">
-          <summary>How HomeCue works</summary>
-          <ul>
-            <li><b>An AI agent</b> reads what you type and picks the right tool: home profile, plan builder, problem helper, service matcher or calendar file.</li>
-            <li><b>Dates, safety steps and links come from fixed rules</b>, not from the AI, so they can't be made up.</li>
-            <li><b>It never books, calls or messages anyone.</b> When a professional is needed it links to the service's public page and you book there yourself.</li>
-          </ul>
-        </details>
-        <button class="linkbtn" id="resetAll" type="button">Erase everything saved in this browser</button>
       </section>
+      </div>
     </main>
   </section>
 
@@ -229,6 +234,7 @@
         <button class="x" id="closeSheet" aria-label="Close">&times;</button>
       </div>
       <p class="muted">Tap everything that applies. If you remember when it was last serviced, add the month; it's optional.</p>
+      <button class="btn sm" id="usual" type="button">Pick the usual five for a flat</button>
       <div id="itemChips" class="item-chips"></div>
       <div class="two">
         <label>City

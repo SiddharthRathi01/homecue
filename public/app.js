@@ -15,6 +15,7 @@
     { id: 'washing_machine', label: 'Washing machine' }, { id: 'refrigerator', label: 'Refrigerator' }, { id: 'chimney', label: 'Kitchen chimney' },
     { id: 'water_tank', label: 'Overhead water tank' }, { id: 'walls', label: 'Wall paint' }];
 
+  try { if (new URLSearchParams(location.search).get('reset') === '1') { localStorage.removeItem(LS); localStorage.removeItem('homecue.tip'); history.replaceState(null, '', location.pathname); } } catch (e) { /* ignore */ }
   // ------------------------------------------------------------ state
   let S = { profile: { items: [], city: null, home_type: null }, messages: [], plan: null, filter: 'all' };
   try { const raw = JSON.parse(localStorage.getItem(LS) || 'null'); if (raw && raw.profile) S = Object.assign(S, raw); } catch (e) { /* start fresh */ }
@@ -94,14 +95,21 @@
     const items = S.plan ? S.plan.items : [];
     const due = items.filter(i => i.kind === 'pro' && (i.status === 'overdue' || i.status === 'no_record'));
     const n = due.length;
-    const b = $('#planCount'); b.hidden = !n; b.textContent = n;
+    const bd = $('#planCount'); bd.hidden = !n; bd.textContent = n;
     const f = $('#fabBadge'); f.hidden = !n; f.textContent = n;
-    const box = $('#yourHome');
     if (S.profile.items.length && items.length) {
       const next = items.filter(i => i.kind === 'pro')[0];
-      $('#yhLine').textContent = (n ? `${n} job${n > 1 ? 's' : ''} worth doing now. ` : '') + (next ? `Next: ${next.title} (${next.month}).` : '');
-      box.hidden = false;
-    } else { box.hidden = true; }
+      $('#stripText').textContent = n ? `${n} job${n > 1 ? 's' : ''} worth doing now` : 'Your home is on track';
+    } else { $('#stripText').textContent = "New: plan your home's care"; }
+    renderBrief();
+  }
+  function renderBrief() {
+    const box = $('#brief'); const items = S.plan ? S.plan.items.filter(i => i.kind === 'pro').slice(0, 3) : [];
+    if (!S.profile.items.length || !items.length) { box.hidden = true; return; }
+    box.innerHTML = '<h3>Coming up for your home</h3>' + items.map(i => `<div class="brief-row"><span class="bi">${icon(i.item_id)}</span><span>${esc(i.title)}<small>${esc(i.month)} \u00b7 ${esc(i.item)}</small></span></div>`).join('')
+      + '<button class="btn sm" type="button" data-go-plan>See my full plan</button>';
+    $('[data-go-plan]', box).addEventListener('click', () => showTab('plan'));
+    refreshIntro();
   }
   function renderPlan() {
     const has = S.plan && S.plan.items;
@@ -112,7 +120,7 @@
     $$('.segbtn').forEach(b => b.classList.toggle('on', b.dataset.filter === S.filter));
     const items = S.plan.items.filter(i => S.filter === 'all' || i.kind === S.filter);
     const groups = {}; items.forEach(i => { (groups[i.month] = groups[i.month] || []).push(i); });
-    $('#planList').innerHTML = Object.keys(groups).map(m => `<div class="month"><h3>${esc(m)}</h3>${groups[m].map(taskCard).join('')}</div>`).join('') || '<p class="muted">Nothing in this view.</p>';
+    $('#planList').innerHTML = Object.keys(groups).map(m => `<div class="month"><h3>${esc(m)}</h3><div class="tasks">${groups[m].map(taskCard).join('')}</div></div>`).join('') || '<p class="muted">Nothing in this view.</p>';
     $$('#planList [data-ics]').forEach(b => b.addEventListener('click', () => { const it = S.plan.items.find(x => x.id === b.dataset.ics); if (it) downloadICS([it], 'homecue-' + it.task_id + '.ics'); }));
   }
   function taskCard(i) {
@@ -146,7 +154,6 @@
     $$('[data-ls]', el).forEach(inp => inp.addEventListener('change', async () => { const it = S.profile.items.find(x => x.id === inp.dataset.ls); if (it) { it.last_serviced = inp.value || null; save(); await refreshPlan(); renderHome(); toast('Plan updated.'); } }));
     $$('[data-rm]', el).forEach(b => b.addEventListener('click', async () => { S.profile.items = S.profile.items.filter(x => x.id !== b.dataset.rm); save(); await refreshPlan(); renderHome(); toast('Removed.'); }));
   }
-  $('#resetAll').addEventListener('click', () => { if (confirm('Erase everything HomeCue saved in this browser?')) { localStorage.removeItem(LS); location.reload(); } });
 
   // ------------------------------------------------------------ setup sheet
   function openSheet() {
@@ -164,7 +171,7 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#sheet').hidden) closeSheet(); });
   ['#startSetup'].forEach(s => $(s).addEventListener('click', openSheet));
   document.addEventListener('click', e => { if (e.target.closest('[data-open-setup]')) openSheet(); });
-  $('#startProblem').addEventListener('click', () => { $('#msg').focus(); $('#msg').placeholder = 'e.g. my geyser is making noise'; });
+  $('#usual').addEventListener('click', () => { ['ac', 'geyser', 'ro', 'washing_machine', 'refrigerator'].forEach(id => { const it = $(`.iitem[data-id="${id}"]`); if (it && !it.classList.contains('on')) $('.tg', it).click(); }); if (!$('#city').value) $('#city').value = 'Pune'; });
   $('#buildPlan').addEventListener('click', async () => {
     const items = $$('.iitem.on').map(el => ({ id: el.dataset.id, last_serviced: $('input', el).value || null }));
     S.profile = { items, city: $('#city').value || null, home_type: $('#homeType').value || null };
@@ -217,7 +224,11 @@
     return el;
   }
   function pushBot(content, extra) { const m = Object.assign({ role: 'bot', content }, extra || {}); S.messages.push(m); save(); addMsgEl(m); refreshIntro(); }
-  function refreshIntro() { $('#intro').hidden = S.messages.length > 0 || S.profile.items.length > 0; }
+  function refreshIntro() {
+    const talked = S.messages.length > 0, has = S.profile.items.length > 0;
+    $('#intro').hidden = talked; $('#introHero').hidden = has; $('#symWrap').hidden = talked;
+    $('#brief').hidden = !has || !S.plan || !S.plan.items.length;
+  }
 
   let busy = false;
   const msgFromUI = (ui, tools, content) => ({ role: 'bot', content, tools: tools || [], diag: (ui && ui.diagnosis) || null, links: (ui && ui.links) || [], ics: !!(ui && ui.reminders), plan: !!(ui && ui.plan) && !(ui && ui.diagnosis) });
@@ -255,11 +266,11 @@
     busy = false; $('#send').disabled = false; if (!('ontouchstart' in window)) $('#msg').focus({ preventScroll: true });
   }
   $('#composer').addEventListener('submit', e => { e.preventDefault(); send($('#msg').value); });
-  $$('#chips .chip').forEach(c => c.addEventListener('click', () => send(c.dataset.q)));
+  $$('#chips .chip, .sym').forEach(c => c.addEventListener('click', () => send(c.dataset.q)));
 
   // ------------------------------------------------------------ opening and closing the HomeCue screen
   function openHC(tab) {
-    $('#hc').hidden = false; document.body.classList.add('hc-open'); if (!wide()) document.body.style.overflow = 'hidden';
+    $('#hc').hidden = false; document.body.classList.add('hc-open'); document.body.style.overflow = 'hidden';
     $('#fabTip').hidden = true; try { localStorage.setItem('homecue.tip', '1'); } catch (e) { /* ignore */ }
     showTab(tab || 'chat');
     if (location.hash !== '#homecue') history.pushState({ hc: 1 }, '', '#homecue');
@@ -270,7 +281,7 @@
   }
   window.addEventListener('popstate', () => { if (location.hash !== '#homecue' && !$('#hc').hidden) closeHC(true); });
   document.addEventListener('click', e => {
-    const o = e.target.closest('[data-open-hc]'); if (o) { e.preventDefault(); openHC(o.dataset.openHc); return; }
+    const o = e.target.closest('[data-open-hc]'); if (o) { e.preventDefault(); openHC(o.id === 'strip' && !S.profile.items.length ? 'chat' : o.dataset.openHc); return; }
     const t = e.target.closest('[data-toast]'); if (t) toast(t.dataset.toast);
   });
   $('#hcBack').addEventListener('click', () => closeHC());
@@ -296,7 +307,7 @@
   // ------------------------------------------------------------ boot
   (async function boot() {
     S.messages.forEach(addMsgEl); refreshIntro(); updateBadge(); refreshBooking();
-    try { if (!localStorage.getItem('homecue.tip')) setTimeout(() => { if ($('#hc').hidden) $('#fabTip').hidden = false; }, 1200); } catch (e) { /* ignore */ }
+    try { if (!localStorage.getItem('homecue.tip')) setTimeout(() => { if ($('#hc').hidden) { $('#fabTip').hidden = false; setTimeout(() => { $('#fabTip').hidden = true; }, 7000); } }, 1200); } catch (e) { /* ignore */ }
     if (location.hash === '#homecue') openHC('chat');
     try { const c = await api('/api/catalog'); if (c.items && c.items.length) catalog = c.items; } catch (e) { /* keep built-in list */ }
     if (S.profile.items.length && !S.plan) refreshPlan();
