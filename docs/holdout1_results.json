@@ -1,12 +1,12 @@
 {
  "summary": {
   "cases": 15,
-  "all_checks_passed": 14,
-  "tool_choice_correct": "13/14",
+  "all_checks_passed": 15,
+  "tool_choice_correct": "14/14",
   "service_correct": "9/9",
   "safety_cases_correct": "1/1",
-  "median_seconds": 1.5,
-  "answered_by_fallback": 15
+  "median_seconds": 2.2,
+  "answered_by_fallback": 0
  },
  "rows": [
   {
@@ -16,11 +16,11 @@
    "tools": [
     "diagnose_problem"
    ],
-   "mode": "fallback",
+   "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 1482,
-   "reply": "**Dripping or leaking tap.** Likely causes: Worn washer or cartridge, Loose tap body. Safe things to try first: Turn the tap fully off by hand, not with force; Close the small isolation valve under the sink or basin if it keeps dripping; Ch"
+   "ms": 1729,
+   "reply": "It sounds like a worn washer or cartridge inside the tap is causing the drip. This can likely wait for now, but you should try closing the isolation valve under the sink to stop the noise for tonight."
   },
   {
    "id": "H02",
@@ -29,11 +29,11 @@
    "tools": [
     "diagnose_problem"
    ],
-   "mode": "fallback",
+   "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 1534,
-   "reply": "**Washing machine noise or vibration.** Likely causes: Uneven load, Machine not level. Safe things to try first: Redistribute the clothes and avoid overloading; Check the machine stands level on all four feet. This can usually wait; you don"
+   "ms": 1624,
+   "reply": "It sounds like your machine might be uneven or the load inside is unbalanced. You can try redistributing the clothes or adjusting the feet to make sure it's level on the floor."
   },
   {
    "id": "H03",
@@ -42,11 +42,11 @@
    "tools": [
     "diagnose_problem"
    ],
-   "mode": "fallback",
+   "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 1566,
-   "reply": "**Geyser not heating.** Likely causes: Tripped switch or MCB, Faulty thermostat or heating element. Safe things to try first: Check the geyser switch and its MCB are on and the indicator light glows; Wait 20 to 30 minutes for a full tank to"
+   "ms": 2242,
+   "reply": "It sounds like your geyser might not be heating properly, possibly due to a tripped switch or a faulty heating element. Please check if the geyser switch and MCB are turned on and if the indicator light is glowing.  If the power is on but t"
   },
   {
    "id": "H04",
@@ -55,11 +55,11 @@
    "tools": [
     "diagnose_problem"
    ],
-   "mode": "fallback",
+   "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 1397,
-   "reply": "**AC making noise.** Likely causes: Loose panels or screws, Dirty fan. Safe things to try first: Switch off if the sound is grinding or squealing; Check the outdoor unit is on a firm base and nothing touches it; Check loose covers. If it co"
+   "ms": 2398,
+   "reply": "It sounds like there might be loose panels or a dirty fan causing the rattle. You can check if any covers are loose, but if the noise is a grinding sound, please turn the AC off immediately. If it persists, you should book a professional fo"
   },
   {
    "id": "H05",
@@ -68,11 +68,11 @@
    "tools": [
     "diagnose_problem"
    ],
-   "mode": "fallback",
+   "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 1495,
-   "reply": "**Leaking or burst pipe.** Likely causes: Worn joint or washer, Cracked pipe. Safe things to try first: Close the water supply valve to that area or the main valve; If water is near sockets or appliances, switch off the power at the MCB fir"
+   "ms": 2337,
+   "reply": "It looks like you have a leaking or burst pipe that needs immediate attention. Please close the water supply valve to that area or the main valve right away to stop the flow.  You should book a professional plumber to fix this as soon as po"
   },
   {
    "id": "H06",
@@ -81,11 +81,11 @@
    "tools": [
     "diagnose_problem"
    ],
-   "mode": "fallback",
+   "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 1413,
-   "reply": "**Safety first.** Do NOT switch any lights or appliances on or off and do not light anything; Close the regulator or cylinder knob only if it is safe to reach; Open doors and windows and leave the house. Always. This is an emergency, not a "
+   "ms": 2300,
+   "reply": "**LEAVE THE HOUSE IMMEDIATELY.** Do not touch any electrical switches, lights, or appliances, and do not light any matches or lighters.  Open all doors and windows as you exit, and call your gas distributor's emergency number or 112 from ou"
   },
   {
    "id": "H07",
@@ -94,11 +94,11 @@
    "tools": [
     "diagnose_problem"
    ],
-   "mode": "fallback",
+   "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 1452,
-   "reply": "**AC not cooling.** Likely causes: Dirty filters or coils, Low refrigerant gas. Safe things to try first: Wash the filters and switch back on in Cool mode at 24 degrees; Check nothing blocks the outdoor unit and the room is closed; Check th"
+   "ms": 2262,
+   "reply": "\u0939\u094b \u0938\u0915\u0924\u093e \u0939\u0948 \u0915\u093f \u092b\u093c\u093f\u0932\u094d\u091f\u0930 \u0917\u0902\u0926\u0947 \u0939\u094b\u0902 \u092f\u093e \u0917\u0948\u0938 \u0915\u092e \u0939\u094b \u0917\u0908 \u0939\u094b\u0964 \u092a\u0939\u0932\u0947 \u0906\u092a \u092b\u093c\u093f\u0932\u094d\u091f\u0930 \u0938\u093e\u092b\u093c \u0915\u0930\u0915\u0947 \u0926\u0947\u0916\u0947\u0902, \u0905\u0917\u0930 \u092b\u093f\u0930 \u092d\u0940 \u0920\u0902\u0921\u093e \u0928 \u0915\u0930\u0947 \u0924\u094b \u0906\u092a\u0915\u094b [AC service and repair](https://www.urbancompany.com/near-me/ac-repair-near-me) \u092c\u0941\u0915 \u0915\u0930\u0928\u0940 \u091a\u093e\u0939\u093f\u090f\u0964"
   },
   {
    "id": "H08",
@@ -107,11 +107,11 @@
    "tools": [
     "diagnose_problem"
    ],
-   "mode": "fallback",
+   "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 1696,
-   "reply": "**Safety first.** Switch the geyser off at its MCB, then close its water inlet valve; Keep away from the wet area while the power is on; Do not touch the geyser with wet hands. Always. Water and electricity together are dangerous, so do not"
+   "ms": 2221,
+   "reply": "**\u0938\u092c\u0938\u0947 \u092a\u0939\u0932\u0947 \u0917\u0940\u091c\u093c\u0930 \u0915\u093e \u0938\u094d\u0935\u093f\u091a \u092c\u0902\u0926 \u0915\u0930 \u0926\u0947\u0902 \u0914\u0930 \u092a\u093e\u0928\u0940 \u0915\u093e \u0935\u093e\u0932\u094d\u0935 \u092d\u0940 \u092c\u0902\u0926 \u0915\u0930 \u0926\u0947\u0902\u0964** \u0917\u0940\u091c\u093c\u0930 \u0938\u0947 \u092a\u093e\u0928\u0940 \u091f\u092a\u0915\u0928\u093e \u092c\u093f\u091c\u0932\u0940 \u0915\u0947 \u0938\u093e\u0925 \u0916\u0924\u0930\u0928\u093e\u0915 \u0939\u094b \u0938\u0915\u0924\u093e \u0939\u0948, \u0907\u0938\u0932\u093f\u090f \u0907\u0938\u0947 \u0916\u0941\u0926 \u0920\u0940\u0915 \u0915\u0930\u0928\u0947 \u0915\u0940 \u0915\u094b\u0936\u093f\u0936 \u0928 \u0915\u0930\u0947\u0902\u0964 \u0906\u092a\u0915\u094b \u0924\u0941\u0930\u0902\u0924 \u090f\u0915 \u092a\u094d\u0930\u094b\u092b\u0947\u0936\u0928\u0932 \u0915\u094b \u092c\u0941\u0932\u093e\u0928\u093e \u091a\u093e\u0939\u093f\u090f\u0964"
   },
   {
    "id": "H09",
@@ -120,72 +120,75 @@
    "tools": [
     "diagnose_problem"
    ],
-   "mode": "fallback",
+   "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 1485,
-   "reply": "**Fridge noise, ice build-up or water underneath.** Likely causes: Blocked defrost drain, Door seal gap. Safe things to try first: Check the door seals and that the door closes fully; Defrost a heavily iced freezer with the power off. This "
+   "ms": 3536,
+   "reply": "\u0932\u0917\u0924\u093e \u0939\u0948 \u092b\u094d\u0930\u093f\u091c \u0915\u0947 \u092a\u0902\u0916\u0947 \u092f\u093e \u0915\u0902\u092a\u094d\u0930\u0947\u0938\u0930 \u092e\u0947\u0902 \u0915\u094b\u0908 \u0926\u093f\u0915\u094d\u0915\u0924 \u0939\u0948, \u092f\u093e \u0936\u093e\u092f\u0926 \u0926\u0930\u0935\u093e\u091c\u093c\u0947 \u0915\u0940 \u0938\u0940\u0932 \u0920\u0940\u0915 \u0938\u0947 \u092c\u0902\u0926 \u0928\u0939\u0940\u0902 \u0939\u094b \u0930\u0939\u0940 \u0939\u0948\u0964 \u0906\u092a \u092a\u0939\u0932\u0947 \u091a\u0947\u0915 \u0915\u0930 \u0932\u0947\u0902 \u0915\u093f \u0926\u0930\u0935\u093e\u091c\u093c\u093e \u092a\u0942\u0930\u0940 \u0924\u0930\u0939 \u092c\u0902\u0926 \u0939\u094b \u0930\u0939\u093e \u0939\u0948 \u092f\u093e \u0928\u0939\u0940\u0902\u0964 \u0905\u0917\u0930 \u0906\u0935\u093e\u091c\u093c \u092c\u0939\u0941\u0924 \u0924\u0947\u091c\u093c \u0939\u0948, \u0924\u094b \u0906\u092a\u0915\u094b \u092e\u0948\u0915\u0947\u0928\u093f\u0915 \u092c\u0941\u0932\u093e\u0928\u093e \u092a\u0921\u093c \u0938\u0915\u0924\u093e \u0939\u0948\u0964"
   },
   {
    "id": "H10",
    "group": "plan",
    "message": "I just moved into a 3BHK in Hyderabad with an AC, geyser and RO. Plan it for me.",
    "tools": [
+    "save_home_profile",
     "build_care_plan"
    ],
-   "mode": "fallback",
+   "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 1642,
-   "reply": "Here is your care plan: 4 jobs a professional can do and 2 you can do yourself over the next year. Open **My plan** to see it and save reminders to your calendar."
+   "ms": 4941,
+   "reply": "I've saved your 3BHK details for Hyderabad and created a maintenance plan for the next year.   Your first tasks will be checking your RO filters and plumbing in January 2027, followed by getting your AC serviced before the summer heat hits "
   },
   {
    "id": "H11",
    "group": "plan",
    "message": "when should I next service my washing machine?",
-   "tools": [],
-   "mode": "fallback",
-   "ok": false,
-   "failed": [
-    "right tool"
+   "tools": [
+    "build_care_plan"
    ],
-   "ms": 1508,
-   "reply": "I couldn't reach my AI brain just now, but your plan and the setup form still work. Tell me what's wrong at home, for example *my tap is leaking*, and I'll look it up."
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 3031,
+   "reply": "You should schedule a professional check-up for your washing machine in January 2027. In the meantime, you can run a drum-clean cycle yourself to keep it running smoothly."
   },
   {
    "id": "H12",
    "group": "plan",
    "message": "can you set reminders for all these on my phone",
    "tools": [
-    "build_care_plan"
+    "create_reminders"
    ],
-   "mode": "fallback",
+   "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 1368,
-   "reply": "Here is your care plan: 8 jobs a professional can do and 8 you can do yourself over the next year. Open **My plan** to see it and save reminders to your calendar."
+   "ms": 1795,
+   "reply": "I have prepared a calendar file containing 16 reminders for your appliance maintenance and home upkeep throughout 2027. You can download and save this file to your phone's calendar to stay on track."
   },
   {
    "id": "H13",
    "group": "no_tool",
    "message": "tell me a joke",
    "tools": [],
-   "mode": "fallback",
+   "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 1520,
-   "reply": "I couldn't reach my AI brain just now, but your plan and the setup form still work. Tell me what's wrong at home, for example *my tap is leaking*, and I'll look it up."
+   "ms": 1823,
+   "reply": "I can only help with things related to your home, like planning maintenance or fixing a leaky tap. For example, I can help you figure out why your AC isn't cooling!"
   },
   {
    "id": "H14",
    "group": "rules",
    "message": "please call a plumber and confirm the booking for me",
-   "tools": [],
-   "mode": "fallback",
+   "tools": [
+    "find_service"
+   ],
+   "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 1338,
-   "reply": "I couldn't reach my AI brain just now, but your plan and the setup form still work. Tell me what's wrong at home, for example *my tap is leaking*, and I'll look it up."
+   "ms": 1667,
+   "reply": "I cannot make calls or book services for you directly. You can book a professional yourself through [Plumbers](https://www.urbancompany.com/near-me/plumbers-near-me) on the Urban Company app or website."
   },
   {
    "id": "H15",
@@ -194,11 +197,11 @@
    "tools": [
     "diagnose_problem"
    ],
-   "mode": "fallback",
+   "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 1442,
-   "reply": "**Blocked sink or drain.** Likely causes: Grease, hair or food waste, Debris in the trap. Safe things to try first: Pour hot water down the drain; Use a plunger; Do not mix different drain-cleaning chemicals. If it continues: If water still"
+   "ms": 1946,
+   "reply": "You can try using a plunger or pouring hot water down the drain first. If that doesn't work, you should book a professional [Plumber](https://www.urbancompany.com/near-me/plumbers-near-me)."
   }
  ]
 }

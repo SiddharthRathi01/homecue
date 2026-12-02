@@ -21,5 +21,5 @@ The browser records a short clip, the server sends it to Whisper (Cloudflare) wi
 ## 4. Hindi text quality
 Replies: Gemma 4 writes natural Hindi; the old backup model (Llama 3.3) did not ("tap" became "टेप"), so the backup is now Llama 4 Scout. Cards: the guide was translated once with the AI, the safety entries were read by hand, English glosses were removed and English nouns written in Devanagari (only AC, MCB, RO, LPG and the brand name stay in Roman letters). A test checks that no safety step is dropped or added in translation.
 
-## Not yet re-run
-The 60-message evaluation with the AI could not be re-run after these changes because the free daily AI allowance (10,000 neurons) was used up by testing. The no-AI fallback still answered from the guide in the right language.
+## Re-run of the 60-message evaluation with the AI (after all these changes)
+Dev set 31 of 31, hold-out 1 15 of 15, hold-out 2 14 of 14; median 1.9 to 2.4 s per answer. These sets were tuned against earlier, so this shows nothing got worse; the honest unseen-wording figures remain in `EVALUATION_NOTES.md` and section 1 above. Speech to text was re-checked on the new Cloudflare account and gave the same results.
