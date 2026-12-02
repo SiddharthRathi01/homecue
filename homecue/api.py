@@ -2,9 +2,14 @@
 import time
 from datetime import date
 
-from . import agent, kb, lang, llm, tools
+from . import agent, kb, lang, llm, speech, tools
 
 MAX_BODY = 24_000
+MAX_BODY_AUDIO = 2_000_000   # a short voice clip, sent as text
+
+
+def max_body(route):
+    return MAX_BODY_AUDIO if route.rstrip('/').endswith('/transcribe') else MAX_BODY
 RATE_WINDOW, RATE_MAX = 600, 40      # at most 40 chat messages per visitor per 10 minutes (protects the free AI allowance)
 _hits = {}
 
@@ -35,6 +40,13 @@ def handle(method, path, body=None, ip="local"):
             return 200, lang.localize_plan(tools.build_care_plan(body.get("profile")), body.get("lang") if body.get("lang") in ("hi", "hing") else "en")
         if method == "POST" and path == "/api/lookup":   # the instant, no-AI half of a chat turn
             return 200, agent.lookup(body.get("message"), body.get("profile"), lang=body.get("lang") or "auto")
+        if method == "POST" and path == "/api/transcribe":   # the mic button: speech to text in Hindi or English
+            if not _rate_ok(ip):
+                return 429, {"error": "You're sending messages very quickly. Please wait a few minutes and try again."}
+            try:
+                return 200, speech.transcribe(body.get("audio"), body.get("lang") or "auto")
+            except speech.SpeechError:
+                return 502, {"error": "I could not understand the audio. Please try again, or type your question."}
         if method == "POST" and path == "/api/chat":
             if not _rate_ok(ip):
                 return 429, {"error": "You're sending messages very quickly. Please wait a few minutes and try again."}

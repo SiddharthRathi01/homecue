@@ -28,7 +28,7 @@ def make(route):
                 n = int(self.headers.get("content-length") or 0)
             except ValueError:
                 n = 0
-            if n > api.MAX_BODY:
+            if n > api.max_body(route):
                 return self._send(413, {"error": "That message is too long."})
             try:
                 body = json.loads(self.rfile.read(n) or b"{}")

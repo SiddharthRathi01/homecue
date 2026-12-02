@@ -358,3 +358,7 @@ button { font-family: inherit; }
 .mapdetail .ht { gap: 8px; }
 .mapdetail .acts { display: flex; gap: 8px; flex-wrap: wrap; }
 @media (min-width: 900px) { .homemap { max-width: 640px; } .mapdetail { max-width: 640px; } }
+
+.voice-hint { font-size: 12.5px; color: var(--soft); }
+.mic.busy { background: var(--brand-t); border-color: var(--brand); color: var(--brand); animation: micpulse2 1.2s ease-in-out infinite; }
+@keyframes micpulse2 { 50% { box-shadow: 0 0 0 8px rgba(111,66,229,.15); } }

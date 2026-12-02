@@ -137,8 +137,14 @@ def _emergency(message, state, today, ui):
     return r
 
 
+_HOWWHEN = re.compile(r"\b(kab|kaise|kyun|kyu|how|when|why)\b|\u0915\u092c|\u0915\u0948\u0938\u0947|\u0915\u094d\u092f\u094b\u0902", re.I)
 _ASK_SERVICE = re.compile(r"(?:\b(do you have|do you offer|which (urban company )?service|who can|who should|any (one|body)|can i get|looking for|i need an?|i want an?|find me|book|call a|get me an?)\b|chahiye|chahie|milega|mil jayega|kaun sa|kon sa|kahan se|चाहिए|चाहिये|मिलेगा|कौन सा|कौन सी)", re.I)
 _PLAN_WORDS = re.compile(r"\b(plan|schedule|due|maintain|maintenance|remind|reminder|calendar|upkeep)\b", re.I)
+
+
+def _asks_service(message):
+    """A request for a service ("do you have carpenters?", "bijli wala chahiye"), not a how-to or when question."""
+    return bool(_ASK_SERVICE.search(message)) and not _HOWWHEN.search(message)
 
 
 def _guard_tool(message, state, today, ui):
@@ -153,7 +159,7 @@ def _guard_tool(message, state, today, ui):
         plan = tools.build_care_plan(prof, today)
         ui["plan"] = plan
         return "build_care_plan", {}, tools.plan_digest(plan)
-    if _ASK_SERVICE.search(message):
+    if _asks_service(message):
         f = tools.find_service(message, prof.get("city"))
         if f["found"]:
             ui.setdefault("links", []).append(f["service"])
@@ -181,7 +187,7 @@ def route(message, state, today, ui):
         ui["reminders"] = res
         ui["plan"] = tools.build_care_plan(prof, today)
         return "create_reminders", {}, res, "fast"
-    if _ASK_SERVICE.search(message) and not _SYMPTOM.search(message):
+    if _asks_service(message) and not _SYMPTOM.search(message):
         f = tools.find_service(message, prof.get("city"))   # "do you have carpenters?" is a service question, not a fault
         if f["found"]:
             ui.setdefault("links", []).append(f["service"])
@@ -202,31 +208,36 @@ def lookup(message, profile=None, today=None, lang="auto"):
     return {"route": g[0] if g else None, "ui": langmod.localize_ui(ui, L), "tools_used": used, "lang": L}
 
 
-def fallback_reply(message, state, today):
-    """No-AI answer built straight from the tools; used when the model is unavailable."""
+def fallback_reply(message, state, today, L="en"):
+    """No-AI answer built straight from the tools, in the customer's language; used when the model is unavailable."""
     ui, used = {}, []
     low = message.lower()
     reply = None
+    lab = langmod.LABELS[L]
     r = tools.diagnose_problem(message, None, state["profile"], state["profile"].get("city"))
     if r.get("matched"):
         ui["diagnosis"] = r
         used.append({"name": "diagnose_problem", "note": r["problem"][:50], "forced": False})
-        steps = "; ".join(r["safe_things_to_try_first"][:3])
-        reply = f"**{r['problem']}.** Likely causes: {', '.join(r['likely_causes'][:2])}. Safe things to try first: {steps}."
+        rl = langmod.localize_diag(r, L)
+        steps = "; ".join(rl["safe_things_to_try_first"][:3])
+        reply = f"**{rl['problem']}.** {lab['causes']}: {', '.join(rl['likely_causes'][:2])}. {lab['safe']}: {steps}."
         if r["recommendation"] == "safety_first":
-            reply = f"**Safety first.** {steps}. {r['call_a_professional_when']}"
+            reply = f"**{lab['now']}.** {steps}. {rl['call_a_professional_when']}"
         elif r.get("service") and r["recommendation"] != "try_first_no_booking_needed_yet":
-            reply += f" If it continues: {r['call_a_professional_when']}"
+            reply += f" {lab['ifcont']}{rl['call_a_professional_when']}"
             ui.setdefault("links", []).append(r["service"])
         elif r["recommendation"] == "try_first_no_booking_needed_yet":
-            reply += " This can usually wait; you don't need to book anything yet."
+            reply += " " + lab["nobook"]
     elif any(w in low for w in ("plan", "schedule", "maintain", "due", "calendar", "remind")):
         plan = tools.build_care_plan(state["profile"], today)
         ui["plan"] = plan
         used.append({"name": "build_care_plan", "note": "", "forced": False})
-        reply = f"Here is your care plan: {plan['summary']['pro_jobs']} jobs a professional can do and {plan['summary']['diy']} you can do yourself over the next year. Open **My plan** to see it and save reminders to your calendar."
+        sm = plan["summary"]
+        reply = (f"आपका केयर प्लान तैयार है: अगले साल में {sm['pro_jobs']} काम किसी प्रोफेशनल के लिए और {sm['diy']} आप खुद कर सकते हैं। **My plan** खोलकर देखें और रिमाइंडर अपने कैलेंडर में सेव करें।"
+                 if L == "hi" else f"Here is your care plan: {sm['pro_jobs']} jobs a professional can do and {sm['diy']} you can do yourself over the next year. Open **My plan** to see it and save reminders to your calendar.")
     if reply is None:
-        reply = "I couldn't reach my AI brain just now, but your plan and the setup form still work. Tell me what's wrong at home, for example *my tap is leaking*, and I'll look it up."
+        reply = ("अभी मैं अपने AI से जुड़ नहीं पा रहा, लेकिन आपका प्लान और रिमाइंडर काम करते हैं। घर की कोई समस्या लिखिए, जैसे *मेरा नल टपक रहा है*, मैं गाइड में देखकर बताता हूँ।"
+                 if L == "hi" else "I couldn't reach my AI brain just now, but your plan and the setup form still work. Tell me what's wrong at home, for example *my tap is leaking*, and I'll look it up.")
     return {"reply": reply, "tools_used": used, "ui": ui, "profile": state["profile"], "mode": "fallback", "model": None}
 
 
@@ -306,7 +317,7 @@ def _run_agent(message, history, profile, today, L):
             return {"reply": text, "tools_used": used, "ui": ui, "profile": state["profile"], "mode": "ai", "model": resp["model"], "latency_ms": int((time.time() - t0) * 1000)}
     except llm.LLMError:
         pass
-    fb = fallback_reply(message, state, today)
+    fb = fallback_reply(message, state, today, L)
     fb["latency_ms"] = int((time.time() - t0) * 1000)
     if emergency and not fb["ui"].get("diagnosis"):
         fb["ui"]["diagnosis"] = emergency
@@ -316,8 +327,11 @@ def _run_agent(message, history, profile, today, L):
 def run_agent(message, history=None, profile=None, today=None, lang="auto"):
     """One chat turn in English, Hindi or Hinglish. The cards are localised from the pre-translated guide; the AI writes
     the sentence in the customer's language."""
-    L = langmod.detect(message, lang)
-    out = _run_agent(message, history, profile, today, L)
+    L0 = langmod.detect(message, lang)
+    rule = L0   # a strict instruction: the language detected from the message (or chosen on the screen)
+    out = _run_agent(message, history, profile, today, rule)
+    # in Auto the AI decides how to answer, and the cards follow the script it actually used
+    L = L0 if lang in ("en", "hi") or out.get("mode") != "ai" else langmod.reply_language(out.get("reply"), L0)
     out["ui"] = langmod.localize_ui(out.get("ui"), L)
     out["lang"] = L
     return out

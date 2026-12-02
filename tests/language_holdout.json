@@ -1,0 +1,13 @@
+{"_about": "30 new phrasings written after the main set was tuned. First-run results are the honest measure.",
+"cases": [
+["एसी से ठंडी हवा नहीं आ रही","hi","ac_not_cooling","hindi"],["नल लगातार टपकता रहता है","hi","tap_leak","hindi"],["गीज़र में पानी गरम नहीं हो रहा","hi","geyser_not_heating","hindi"],
+["फ्रिज की कूलिंग कम हो गई है","hi","fridge_not_cooling","hindi"],["वॉशिंग मशीन पानी नहीं निकाल रही","hi","wm_not_draining","hindi"],["रसोई में चूहे घूम रहे हैं","hi","pests_general","hindi"],
+["छत से पानी टपक रहा है","hi","damp_seepage","hindi"],["पंखा बहुत धीरे चल रहा है","hi","light_fan","hindi"],["बिजली का स्विच गरम हो गया है","hi","electrical_danger","hindi"],
+["घर में बहुत चींटियाँ आ गई हैं","hi","pests_general","hindi"],["आरओ का पानी कड़वा लग रहा है","hi","ro_taste","hindi"],["दरवाज़ा टूट गया है","hi","carpentry","hindi"],
+["पूरे घर की सफाई करवानी है","hi","dirty_home","hindi"],["टंकी की सफाई करवानी है","hi","water_tank_dirty","hindi"],
+["ac ki hawa garam aa rahi hai","hi","ac_not_cooling","roman"],["nal band nahi ho raha pani tapakta rehta hai","hi","tap_leak","roman"],["fridge ka paani niche aa raha hai","hi","fridge_noise_leak","roman"],
+["washing machine bahut shor kar rahi hai","hi","wm_noise","roman"],["bathroom ka flush kaam nahi kar raha","hi","flush_problem","roman"],["ghar mein cheentiyan bahut hain","hi","pests_general","roman"],
+["geyser se paani leak ho raha hai","hi","geyser_leak","roman"],["bijli ka switch garam ho raha hai","hi","electrical_danger","roman"],["chhat se paani tapak raha hai","hi","damp_seepage","roman"],
+["air conditioner isn't cooling the room","en","ac_not_cooling","english"],["water is coming out of the tap very slowly","en","low_pressure","english"],["toilet flush keeps running","en","flush_problem","english"],
+["ants everywhere in the kitchen","en","pests_general","english"],["fridge is making a loud noise","en","fridge_noise_leak","english"],["I need an electrician","en","find_service","english"],["how often should I service my AC","en",null,"english"]
+]}

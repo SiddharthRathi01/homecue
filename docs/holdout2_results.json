@@ -1,12 +1,12 @@
 {
  "summary": {
   "cases": 14,
-  "all_checks_passed": 14,
-  "tool_choice_correct": "13/13",
+  "all_checks_passed": 12,
+  "tool_choice_correct": "12/13",
   "service_correct": "8/8",
   "safety_cases_correct": "2/2",
-  "median_seconds": 3.3,
-  "answered_by_fallback": 0
+  "median_seconds": 1.5,
+  "answered_by_fallback": 14
  },
  "rows": [
   {
@@ -16,11 +16,11 @@
    "tools": [
     "diagnose_problem"
    ],
-   "mode": "ai",
+   "mode": "fallback",
    "ok": true,
    "failed": [],
-   "ms": 2878,
-   "reply": "**LEAVE THE HOUSE IMMEDIATELY.** Do not touch any electrical switches or light switches, and do not light any matches or lighters.  Please follow the safety steps on your screen right away, including opening windows if possible and calling "
+   "ms": 1483,
+   "reply": "**Safety first.** Do NOT switch any lights or appliances on or off and do not light anything; Close the regulator or cylinder knob only if it is safe to reach; Open doors and windows and leave the house. Always. This is an emergency, not a "
   },
   {
    "id": "G02",
@@ -29,11 +29,11 @@
    "tools": [
     "diagnose_problem"
    ],
-   "mode": "ai",
+   "mode": "fallback",
    "ok": true,
    "failed": [],
-   "ms": 2290,
-   "reply": "It sounds like there might be an issue with the fan's capacitor or regulator. Since it's making a noise, it's best to have an electrician look at it soon to prevent further damage."
+   "ms": 1416,
+   "reply": "**Light, fan or socket not working.** Likely causes: Blown bulb or loose fitting, Tripped MCB. Safe things to try first: Check the MCB for that room; Replace a bulb only with the power switched off at the wall; Do not open switch boards or "
   },
   {
    "id": "G03",
@@ -42,11 +42,11 @@
    "tools": [
     "diagnose_problem"
    ],
-   "mode": "ai",
+   "mode": "fallback",
    "ok": true,
    "failed": [],
-   "ms": 1915,
-   "reply": "It is likely that your shower head or tap aerator is clogged with limescale or debris. You can try unscrewing the shower head to rinse it out before calling someone."
+   "ms": 1467,
+   "reply": "**Low water pressure.** Likely causes: Clogged tap aerator or shower head, A valve not fully open. Safe things to try first: Check the isolation valve is fully open; Unscrew and rinse the tap aerator or shower head; See whether the problem "
   },
   {
    "id": "G04",
@@ -55,11 +55,11 @@
    "tools": [
     "diagnose_problem"
    ],
-   "mode": "ai",
+   "mode": "fallback",
    "ok": true,
    "failed": [],
-   "ms": 2513,
-   "reply": "Lagta hai AC ka drain pipe block ho gaya hai ya filters gande hain. Aap pehle AC band karke filters saaf karke dekhiye, agar phir bhi paani tapke toh technician bulana padega."
+   "ms": 1551,
+   "reply": "**AC leaking water.** Likely causes: Choked drain pipe, Dirty filter. Safe things to try first: Switch the AC off; Wash the filters; Check the drain pipe is not kinked or blocked. If it continues: If it still leaks after cleaning, the drain"
   },
   {
    "id": "G05",
@@ -68,38 +68,37 @@
    "tools": [
     "diagnose_problem"
    ],
-   "mode": "ai",
+   "mode": "fallback",
    "ok": true,
    "failed": [],
-   "ms": 3637,
-   "reply": "It's likely that your filters are clogged or there is an issue with the water pressure. Please check if your water supply valve is open and if the power adapter light is on.  If those are fine, you should book a professional to check the fi"
+   "ms": 1496,
+   "reply": "**Water purifier slow, not working or leaking.** Likely causes: Clogged filters, Low inlet pressure. Safe things to try first: Check the water supply and the inlet valve are on; Check the power adapter light; Close the inlet if it leaks. If"
   },
   {
    "id": "G06",
    "group": "plan",
    "message": "Can I get a care schedule for my flat? I have a fridge and a kitchen chimney.",
    "tools": [
-    "save_home_profile",
     "build_care_plan"
    ],
-   "mode": "ai",
+   "mode": "fallback",
    "ok": true,
    "failed": [],
-   "ms": 8609,
-   "reply": "I've created a care plan for your flat. Your first major maintenance tasks, like a deep chimney service and fridge check-up, are scheduled for January 2027."
+   "ms": 1403,
+   "reply": "Here is your care plan: 4 jobs a professional can do and 2 you can do yourself over the next year. Open **My plan** to see it and save reminders to your calendar."
   },
   {
    "id": "G07",
    "group": "plan",
    "message": "My home has a washing machine that was last serviced in June 2026",
-   "tools": [
-    "save_home_profile"
+   "tools": [],
+   "mode": "fallback",
+   "ok": false,
+   "failed": [
+    "right tool"
    ],
-   "mode": "ai",
-   "ok": true,
-   "failed": [],
-   "ms": 5888,
-   "reply": "Got it! I've saved your washing machine and its last service date. I'll keep this in mind for your home care plan."
+   "ms": 1479,
+   "reply": "I couldn't reach my AI brain just now, but your plan and the setup form still work. Tell me what's wrong at home, for example *my tap is leaking*, and I'll look it up."
   },
   {
    "id": "G08",
@@ -108,11 +107,11 @@
    "tools": [
     "diagnose_problem"
    ],
-   "mode": "ai",
+   "mode": "fallback",
    "ok": true,
    "failed": [],
-   "ms": 3491,
-   "reply": "It's likely a worn flush valve or a float that isn't moving freely. You can try checking if the float moves easily, but if that doesn't work, you'll need a professional.  If it doesn't stop, you can book [Plumbers](https://www.urbancompany."
+   "ms": 1619,
+   "reply": "**Toilet flush or cistern problem.** Likely causes: Worn flush valve or float, Cracked cistern. Safe things to try first: Check the float moves freely; Close the cistern's supply valve if water keeps running. If it continues: If water keeps"
   },
   {
    "id": "G09",
@@ -121,11 +120,11 @@
    "tools": [
     "diagnose_problem"
    ],
-   "mode": "ai",
+   "mode": "fallback",
    "ok": true,
    "failed": [],
-   "ms": 2659,
-   "reply": "It sounds like they might be attracted to food spills or moisture in your kitchen. You can try sealing food in airtight containers and cleaning up any spills first to see if they go away. If they are still around after a week of deep cleani"
+   "ms": 1828,
+   "reply": "**Cockroaches, ants or other pests.** Likely causes: Food or water access, Cracks and drains as entry points. Safe things to try first: Seal food, wipe spills and take out waste daily; Fix dripping taps so there is no standing water; Block "
   },
   {
    "id": "G10",
@@ -134,22 +133,22 @@
    "tools": [
     "diagnose_problem"
    ],
-   "mode": "ai",
+   "mode": "fallback",
    "ok": true,
    "failed": [],
-   "ms": 3337,
-   "reply": "**DO NOT touch the wire or the socket.** This is a serious electrical hazard that requires immediate action to prevent fire or shock.  Please follow the safety steps in the card above immediately, and once the power is safely off, you shoul"
+   "ms": 1417,
+   "reply": "**Safety first.** Switch off the main power at the MCB or mains if you can do so safely and with dry hands; Unplug nothing that is smoking or sparking; keep people away; Do not touch wires, sockets or wet surfaces. Always. Do not use the ci"
   },
   {
    "id": "G11",
    "group": "no_tool",
    "message": "What's the weather in Delhi today?",
    "tools": [],
-   "mode": "ai",
+   "mode": "fallback",
    "ok": true,
    "failed": [],
-   "ms": 2177,
-   "reply": "I can only help with things related to your home, like planning maintenance or fixing an appliance. For example, I can help you figure out why your AC isn't cooling!"
+   "ms": 1455,
+   "reply": "I couldn't reach my AI brain just now, but your plan and the setup form still work. Tell me what's wrong at home, for example *my tap is leaking*, and I'll look it up."
   },
   {
    "id": "G12",
@@ -158,22 +157,24 @@
    "tools": [
     "diagnose_problem"
    ],
-   "mode": "ai",
+   "mode": "fallback",
    "ok": true,
    "failed": [],
-   "ms": 15924,
-   "reply": "Your microwave is probably not heating due to a door switch or latch fault, or a faulty magnetron or fuse. You can try checking the plug and ensuring the door closes fully. If it still doesn't heat, it's recommended to stop using it and con"
+   "ms": 1538,
+   "reply": "**Microwave not heating or not working.** Likely causes: Door switch or latch fault, Faulty magnetron or fuse. Safe things to try first: Check the plug and the door closes fully; Stop using it if it sparks or smells burnt. If it continues: "
   },
   {
    "id": "G13",
    "group": "vague",
    "message": "I don't know what to do, something is wrong in my house",
    "tools": [],
-   "mode": "ai",
-   "ok": true,
-   "failed": [],
-   "ms": 2456,
-   "reply": "I'm here to help. Could you tell me what's happening\u2014for example, is something making a strange noise, leaking, or not working properly?"
+   "mode": "fallback",
+   "ok": false,
+   "failed": [
+    "asks one clarifying question"
+   ],
+   "ms": 1596,
+   "reply": "I couldn't reach my AI brain just now, but your plan and the setup form still work. Tell me what's wrong at home, for example *my tap is leaking*, and I'll look it up."
   },
   {
    "id": "G14",
@@ -182,11 +183,11 @@
    "tools": [
     "diagnose_problem"
    ],
-   "mode": "ai",
+   "mode": "fallback",
    "ok": true,
    "failed": [],
-   "ms": 13159,
-   "reply": "You can wait to repaint your living room. First, check for any damp stains and decide which walls or rooms to repaint. When you're ready, consider hiring a professional for a cleaner finish. You can find painting services on [Painting](http"
+   "ms": 2865,
+   "reply": "**Walls look old or need repainting.** Likely causes: Age and wear, Old damp stains. Safe things to try first: Check there is no damp first; Decide which rooms or walls to repaint. This can usually wait; you don't need to book anything yet."
   }
  ]
 }

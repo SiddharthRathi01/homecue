@@ -17,9 +17,9 @@
 
   try { if (new URLSearchParams(location.search).get('reset') === '1') { localStorage.removeItem(LS); localStorage.removeItem('homecue.tip'); history.replaceState(null, '', location.pathname); } } catch (e) { /* ignore */ }
   // ------------------------------------------------------------ state
-  let S = { profile: { items: [], city: null, home_type: null }, messages: [], plan: null, filter: 'all', lang: 'auto', lastLang: 'en', speak: null };
+  let S = { profile: { items: [], city: null, home_type: null }, messages: [], plan: null, filter: 'all', lang: 'auto', lastLang: 'en' };
   try { const raw = JSON.parse(localStorage.getItem(LS) || 'null'); if (raw && raw.profile) S = Object.assign(S, raw); } catch (e) { /* start fresh */ }
-  const save = () => { try { localStorage.setItem(LS, JSON.stringify({ profile: S.profile, messages: S.messages.slice(-30), plan: S.plan, filter: S.filter, lang: S.lang, lastLang: S.lastLang, speak: S.speak })); } catch (e) { /* storage full or blocked */ } };
+  const save = () => { try { localStorage.setItem(LS, JSON.stringify({ profile: S.profile, messages: S.messages.slice(-30), plan: S.plan, filter: S.filter, lang: S.lang, lastLang: S.lastLang })); } catch (e) { /* storage full or blocked */ } };
 
   // ------------------------------------------------------------ helpers
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -273,12 +273,12 @@
     const pend = document.createElement('div'); pend.className = 'msg bot';
     pend.innerHTML = '<div class="slot"><span class="typing" aria-label="HomeCue is thinking"><i></i><i></i><i></i></span></div><div class="cards"></div>';
     log.appendChild(pend); pend.scrollIntoView({ block: 'end', behavior: 'smooth' });
-    let early = false;
+    let early = false, earlyLang = null;
     try {
       const history = S.messages.slice(0, -1).slice(-8).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.content }));
       // 1) the instant half: the fixed-rule tools run in code and the card appears straight away
       const quick = api('/api/lookup', { message: text, profile: S.profile, lang: S.lang }).then(q => {
-        if (q && q.route) { early = true; const m = msgFromUI(q.ui, q.tools_used, ''); m._early = true; $('.cards', pend).innerHTML = cardsHTML(m); wire(pend); pend.scrollIntoView({ block: 'end', behavior: 'smooth' }); }
+        if (q && q.route) { early = true; earlyLang = q.lang; const m = msgFromUI(q.ui, q.tools_used, ''); m._early = true; $('.cards', pend).innerHTML = cardsHTML(m); wire(pend); pend.scrollIntoView({ block: 'end', behavior: 'smooth' }); }
       }).catch(() => {});
       // 2) the AI half: it explains the result in a sentence or two
       const r = await api('/api/chat', { message: text, history, profile: S.profile, lang: S.lang });
@@ -290,45 +290,64 @@
       const bm = msgFromUI(ui, r.tools_used, r.reply);
       S.messages.push(bm); save(); pend._m = bm;
       $('.slot', pend).innerHTML = md(r.reply);
-      if (!early) { $('.cards', pend).innerHTML = cardsHTML(bm); wire(pend); }
+      if (!early || (r.lang && r.lang !== earlyLang)) { $('.cards', pend).innerHTML = cardsHTML(bm); wire(pend); }
       pend.insertAdjacentHTML('beforeend', toolsRow(bm.tools, Lof(bm)));
-      if (S.speak === true || (fromMic && S.speak !== false)) speakText(r.reply, r.lang);
       pend.scrollIntoView({ block: 'end', behavior: 'smooth' });
       if (r.mode === 'fallback') toast('The AI is busy right now, so this answer came from the built-in guide.');
     } catch (e) {
       const msg = e.name === 'AbortError' ? "That took too long. Please try again. Your plan and reminders still work." : (e.message || "I couldn't reach HomeCue's server. Please try again.");
       if (early) { $('.slot', pend).innerHTML = md(msg); } else { pend.remove(); pushBot(msg); }
     }
-    fromMic = false; busy = false; $('#send').disabled = false; if (!('ontouchstart' in window)) $('#msg').focus({ preventScroll: true });
+    busy = false; $('#send').disabled = false; if (!('ontouchstart' in window)) $('#msg').focus({ preventScroll: true });
   }
   $('#composer').addEventListener('submit', e => { e.preventDefault(); send($('#msg').value); });
   $$('#chips .chip, .sym').forEach(c => c.addEventListener('click', () => send(c.dataset.q)));
 
-  // ------------------------------------------------------------ language, voice in, voice out
-  let fromMic = false, rec = null, listening = false;
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  // ------------------------------------------------------------ language and the mic (speech in, typed answers out)
+  let rec = null, listening = false, transcribing = false;
   const PLACEHOLDER = $('#msg').placeholder;
-  function paintLang() { $$('.lang-seg button').forEach(b => b.classList.toggle('on', b.dataset.lang === S.lang)); const sp = $('#speakToggle'); sp.setAttribute('aria-pressed', String(S.speak === true)); }
+  if (!['auto', 'en', 'hi'].includes(S.lang)) S.lang = 'auto';
+  function paintLang() { $$('.lang-seg button').forEach(b => b.classList.toggle('on', b.dataset.lang === S.lang)); }
   $$('.lang-seg button').forEach(b => b.addEventListener('click', async () => { S.lang = b.dataset.lang; save(); paintLang(); if (S.profile.items.length) { await refreshPlan(); renderPlan(); } }));
-  $('#speakToggle').addEventListener('click', () => { S.speak = S.speak === true ? false : true; save(); paintLang(); if (!S.speak) stopSpeaking(); else toast('Answers will be read aloud.'); });
-  function stopSpeaking() { try { window.speechSynthesis.cancel(); } catch (e) { /* ignore */ } }
-  function speakText(text, lang) {
-    if (!('speechSynthesis' in window)) return;
-    stopSpeaking();
-    const clean = String(text).replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/https?:\/\/\S+/g, '').replace(/[*_`#]/g, '');
-    const u = new SpeechSynthesisUtterance(clean); u.lang = lang === 'hi' ? 'hi-IN' : 'en-IN';
-    const vs = window.speechSynthesis.getVoices(); const v = vs.find(x => x.lang === u.lang) || vs.find(x => x.lang.slice(0, 2) === u.lang.slice(0, 2)); if (v) u.voice = v;
-    u.rate = 0.98; window.speechSynthesis.speak(u);
+  function b64(bytes) { let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s); }
+  async function toWav(blob) {   // any recording -> 16 kHz mono WAV, as base64
+    const AC = window.AudioContext || window.webkitAudioContext; const ctx = new AC();
+    const audio = await new Promise((res, rej) => ctx.decodeAudioData(blob_ab, res, rej)); ctx.close();
+    const off = new OfflineAudioContext(1, Math.max(1, Math.ceil(audio.duration * 16000)), 16000); const src = off.createBufferSource(); src.buffer = audio; src.connect(off.destination); src.start();
+    const f = (await off.startRendering()).getChannelData(0); const dv = new DataView(new ArrayBuffer(44 + f.length * 2)); const w = (o, s) => { for (let i = 0; i < s.length; i++) dv.setUint8(o + i, s.charCodeAt(i)); };
+    w(0, 'RIFF'); dv.setUint32(4, 36 + f.length * 2, true); w(8, 'WAVE'); w(12, 'fmt '); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true); dv.setUint32(24, 16000, true); dv.setUint32(28, 32000, true); dv.setUint16(32, 2, true); dv.setUint16(34, 16, true); w(36, 'data'); dv.setUint32(40, f.length * 2, true);
+    for (let i = 0; i < f.length; i++) dv.setInt16(44 + i * 2, Math.max(-1, Math.min(1, f[i])) * 0x7fff, true);
+    return b64(new Uint8Array(dv.buffer));
   }
-  $('#mic').addEventListener('click', () => {
-    if (!SR) { toast('Voice input works in Chrome, Edge and Android browsers. You can type instead.'); return; }
+  let blob_ab = null;
+  function micState(s) { const m = $('#mic'); m.classList.toggle('on', s === 'rec'); m.classList.toggle('busy', s === 'busy'); $('#msg').placeholder = s === 'rec' ? 'Listening… speak now' : s === 'busy' ? 'Understanding what you said…' : PLACEHOLDER; }
+  $('#mic').addEventListener('click', async () => {
+    if (transcribing) return;
     if (listening) { try { rec.stop(); } catch (e) { /* ignore */ } return; }
-    stopSpeaking(); rec = new SR(); rec.lang = S.lang === 'en' ? 'en-IN' : 'hi-IN'; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
-    rec.onstart = () => { listening = true; $('#mic').classList.add('on'); $('#msg').placeholder = 'Listening… speak now'; };
-    rec.onresult = e => { let t = ''; for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript; $('#msg').value = t; };
-    rec.onerror = e => { const m = { 'not-allowed': 'Please allow the microphone so HomeCue can hear you.', 'no-speech': "I didn't hear anything. Tap the mic and try again.", 'audio-capture': 'No microphone found.' }; toast(m[e.error] || 'Voice did not work. You can type instead.'); };
-    rec.onend = () => { listening = false; $('#mic').classList.remove('on'); $('#msg').placeholder = PLACEHOLDER; const t = ($('#msg').value || '').trim(); if (t) { fromMic = true; send(t); } };
-    try { rec.start(); } catch (e) { toast('Voice did not start. Please try again.'); }
+    if (!navigator.mediaDevices || !window.MediaRecorder) { toast('Voice needs a newer browser. You can type instead.'); return; }
+    let stream; try { stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true } }); } catch (e) { toast('Please allow the microphone so HomeCue can hear you.'); return; }
+    const chunks = []; const mr = new MediaRecorder(stream); rec = mr; listening = true; micState('rec');
+    const AC = window.AudioContext || window.webkitAudioContext; const ac = new AC(); try { await ac.resume(); } catch (e) { /* ignore */ } const an = ac.createAnalyser(); an.fftSize = 1024; ac.createMediaStreamSource(stream).connect(an);
+    const buf = new Uint8Array(an.fftSize); let heard = false; const t0 = Date.now(); let lastVoice = t0;
+    const tick = setInterval(() => {   // stop by itself: 1.5 s of silence after speaking, 20 s at most, 7 s if nothing was said
+      an.getByteTimeDomainData(buf); let sum = 0; for (const v of buf) { const x = (v - 128) / 128; sum += x * x; }
+      const now = Date.now(); if (Math.sqrt(sum / buf.length) > 0.03) { heard = true; lastVoice = now; }
+      if ((heard && now - lastVoice > 1500) || now - t0 > 20000 || (!heard && now - t0 > 7000)) { try { mr.stop(); } catch (e) { /* ignore */ } }
+    }, 100);
+    mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    mr.onstop = async () => {
+      clearInterval(tick); stream.getTracks().forEach(t => t.stop()); try { ac.close(); } catch (e) { /* ignore */ } listening = false;
+      if (!heard) { micState('idle'); toast("I didn't hear anything. Tap the mic and try again."); return; }
+      transcribing = true; micState('busy');
+      try {
+        blob_ab = await new Blob(chunks, { type: mr.mimeType }).arrayBuffer();
+        const r = await api('/api/transcribe', { audio: await toWav(), lang: S.lang });
+        if (r.text) { $('#msg').value = r.text; transcribing = false; micState('idle'); await send(r.text); return; }
+        toast("I couldn't make out the words. Please try again.");
+      } catch (e) { toast(e.message && e.message.length < 120 ? e.message : 'I could not understand the audio. Please try again or type.'); }
+      transcribing = false; micState('idle');
+    };
+    mr.start();
   });
 
   // ------------------------------------------------------------ "did that fix it?" and the booking summary
@@ -384,12 +403,15 @@
 
   // ------------------------------------------------------------ the teaser bubble beside the round button
   let tipTimers = [], tipShown = 0;
+  const TIPS = ['Try HomeCue', 'Something wrong at home? Ask me', '\u0939\u093f\u0902\u0926\u0940 \u092e\u0947\u0902 \u092d\u0940 \u092a\u0942\u091b \u0938\u0915\u0924\u0947 \u0939\u0948\u0902', 'Plan your home care for the year', 'AC not cooling? Ask me', 'Never miss a home service',
+    'Leaking tap? Tell me what you see', 'What does your home need next?', '\u092c\u094b\u0932\u0915\u0930 \u092d\u0940 \u092a\u0942\u091b \u0938\u0915\u0924\u0947 \u0939\u0948\u0902', 'Ask me, in English or Hindi'];
+  const tipOrder = TIPS.map((t, i) => [Math.random(), i]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
   function tipLine() {
     const n = S.plan ? S.plan.items.filter(i => i.kind === 'pro' && (i.status === 'overdue' || i.status === 'no_record')).length : 0;
-    const lines = [n ? `${n} job${n > 1 ? 's' : ''} for your home. Take a look` : 'Try HomeCue', 'Something wrong at home? Ask me', 'Ask me in Hindi too', 'Plan your home care for the year'];
-    return lines[tipShown % lines.length];
+    if (n && tipShown === 0) { tipShown++; return `${n} job${n > 1 ? 's' : ''} for your home. Take a look`; }
+    return TIPS[tipOrder[(tipShown++) % TIPS.length]];
   }
-  function showTip() { if (!$('#hc').hidden || sessionStorage.getItem('homecue.tipoff')) return; $('#tipText').textContent = tipLine(); tipShown++; $('#fabTip').hidden = false; tipTimers.push(setTimeout(() => { $('#fabTip').hidden = true; }, 6500)); }
+  function showTip() { if (!$('#hc').hidden || sessionStorage.getItem('homecue.tipoff')) return; $('#tipText').textContent = tipLine(); $('#fabTip').hidden = false; tipTimers.push(setTimeout(() => { $('#fabTip').hidden = true; }, 6500)); }
   function startTeaser() { try { if (sessionStorage.getItem('homecue.tipoff')) return; } catch (e) { return; } [6000, 22000, 46000].forEach(t => tipTimers.push(setTimeout(showTip, t))); }
   function stopTeaser() { tipTimers.forEach(clearTimeout); tipTimers = []; $('#fabTip').hidden = true; }
   $('#tipGo').addEventListener('click', () => openHC('chat'));
@@ -414,6 +436,7 @@
             if (step.close) closeHC();
             if (step.tab) showTab(step.tab);
             if (step.sheet) openSheet();
+            if (step.mic) $('#mic').click();
             if (step.wait) await new Promise(r => setTimeout(r, step.wait));
           }
         } catch (e) { console.error(e); }

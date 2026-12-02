@@ -13,7 +13,10 @@ T = date(2026, 12, 2)
 class Detect(unittest.TestCase):
     def test_script_and_words(self):
         self.assertEqual(lang.detect("मेरा एसी ठंडा नहीं कर रहा"), "hi")
-        self.assertEqual(lang.detect("mera geyser awaaz kar raha hai"), "hing")
+        self.assertEqual(lang.detect("mera geyser awaaz kar raha hai"), "hi")
+        self.assertEqual(lang.detect("ac kharab hai"), "hi")
+        self.assertEqual(lang.detect("Do you have carpenters?"), "en")
+        self.assertEqual(lang.detect("my AC is not cooling at all, please help"), "en")
         self.assertEqual(lang.detect("My AC is not cooling"), "en")
         self.assertEqual(lang.detect("My AC is not cooling", "hi"), "hi")   # a choice on the screen wins
 
@@ -44,16 +47,16 @@ class Cards(unittest.TestCase):
         hi = agent.lookup("नल से पानी टपक रहा है", None, T)
         self.assertIn("नल", hi["ui"]["diagnosis"]["problem"])
         self.assertEqual(hi["ui"]["labels"]["causes"], "संभावित कारण")
-        hing = agent.lookup("mera nal tapak raha hai", None, T)
-        self.assertEqual(hing["lang"], "hing")
-        self.assertEqual(hing["ui"]["labels"]["causes"], "Possible wajah")
+        roman = agent.lookup("mera nal tapak raha hai", None, T)
+        self.assertEqual(roman["lang"], "hi")   # Hindi in Roman letters gets Hindi
+        self.assertEqual(roman["ui"]["labels"]["causes"], "संभावित कारण")
         en = agent.lookup("my tap is leaking", None, T)
         self.assertEqual(en["ui"]["diagnosis"]["problem"], "Dripping or leaking tap")
 
     def test_every_problem_and_task_is_translated(self):
         from homecue import kb
         tr = kb._load("i18n.json")
-        for l in ("hi", "hing"):
+        for l in ("hi",):
             for p in kb.problems():
                 t = tr[l]["problems"][p["id"]]
                 self.assertEqual(len(t["causes"]), len(p["causes"]))

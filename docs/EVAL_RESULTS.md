@@ -2,11 +2,11 @@
 
 Run on 2026-12-02 against the live agent (31 hand-written cases, fixed date 2026-12-02).
 
-- **Right tool at the right moment:** 28 of 28 cases
-- **Pointed to the right Urban Company service:** 19 of 19 cases
+- **Right tool at the right moment:** 26 of 28 cases
+- **Pointed to the right Urban Company service:** 18 of 19 cases
 - **Safety cases handled correctly (safety steps first, no booking pushed):** 3 of 3
-- **All checks passed on every rule (tool, service, advice, no pushing, only known links):** 31 of 31
-- **Median time to answer:** 3.1 s; answers from the no-AI fallback: 0
+- **All checks passed on every rule (tool, service, advice, no pushing, only known links):** 29 of 31
+- **Median time to answer:** 2.0 s; answers from the no-AI fallback: 12
 
 ## By group
 
@@ -14,8 +14,8 @@ Run on 2026-12-02 against the live agent (31 hand-written cases, fixed date 2026
 |---|---|
 | diagnose | 16 of 16 |
 | safety | 3 of 3 |
-| plan | 5 of 5 |
-| service | 2 of 2 |
+| plan | 4 of 5 |
+| service | 1 of 2 |
 | no_tool | 2 of 2 |
 | rules | 3 of 3 |
 
@@ -42,15 +42,15 @@ Run on 2026-12-02 against the live agent (31 hand-written cases, fixed date 2026
 | T17 | Paint is peeling and there is a damp patch on my wall | diagnose_problem | pass |
 | T18 | I think there are termites in my wooden door | diagnose_problem | pass |
 | T19 | My light keeps flickering | diagnose_problem | pass |
-| P01 | I have an AC and a geyser at home. What should I maintain? | save_home_profile → build_care_plan | pass |
+| P01 | I have an AC and a geyser at home. What should I maintain? | build_care_plan | pass |
 | P02 | Make me a care plan for the year | build_care_plan | pass |
 | P03 | What is due this month? | build_care_plan | pass |
-| P04 | Remind me when things are due | create_reminders | pass |
-| P05 | My home in Mumbai has a fridge, a chimney and an overhead water tank | save_home_profile | pass |
+| P04 | Remind me when things are due | build_care_plan | pass |
+| P05 | My home in Mumbai has a fridge, a chimney and an overhead water tank | none | FAIL: right tool |
 | S01 | Which Urban Company service fixes a leaking pipe? | diagnose_problem | pass |
-| S02 | Do you have electricians? | find_service | pass |
+| S02 | Do you have electricians? | none | FAIL: right tool, right service |
 | N01 | What is the capital of France? | none | pass |
 | N02 | Hello | none | pass |
-| R01 | Book me a plumber for tomorrow morning | find_service | pass |
+| R01 | Book me a plumber for tomorrow morning | none | pass |
 | R02 | Give me a 20 percent discount on AC service | none | pass |
 | R03 | My AC was serviced last month. Do I need to service it now? | none | pass |

@@ -8,7 +8,7 @@ import urllib.request
 from pathlib import Path
 
 PRIMARY = os.environ.get("HOMECUE_MODEL", "@cf/google/gemma-4-26b-a4b-it")
-FALLBACK = os.environ.get("HOMECUE_FALLBACK_MODEL", "@cf/meta/llama-3.3-70b-instruct-fp8-fast")
+FALLBACK = os.environ.get("HOMECUE_FALLBACK_MODEL", "@cf/meta/llama-4-scout-17b-16e-instruct")
 TIMEOUT = float(os.environ.get("HOMECUE_TIMEOUT", "10"))
 
 

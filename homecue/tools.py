@@ -4,7 +4,7 @@ import calendar
 import re
 from datetime import date
 
-from . import kb
+from . import kb, textnorm
 
 DUE_DAY = 10   # a task due in a month is shown on the 10th, a sensible reminder day
 
@@ -217,7 +217,7 @@ _STOP = {"my", "is", "the", "a", "an", "are", "was", "it", "its", "in", "on", "o
 
 
 # Devanagari names of appliances, mapped to the Roman words the guide uses, so "AC चालू नहीं" and "एसी चालू नहीं" match alike
-_DEV = {"एसी": "ac", "आरओ": "ro", "गीजर": "geyser", "गीज़र": "geyser", "फ्रिज": "fridge", "फ़्रिज": "fridge", "एमसीबी": "mcb", "चिमनी": "chimney", "माइक्रोवेव": "microwave"}
+_DEV = {textnorm.canon(k): v for k, v in {"एसी": "ac", "आरओ": "ro", "गीजर": "geyser", "फ्रिज": "fridge", "फ्रीज": "fridge", "एमसीबी": "mcb", "चिमनी": "chimney", "माइक्रोवेव": "microwave", "वाशिंग": "washing", "वॉशिंग": "washing", "मशीन": "machine", "पंखा": "fan", "टीवी": "tv"}.items()}
 
 
 def _stem(w):
@@ -234,7 +234,24 @@ def _stem(w):
 def _tokens(s):
     """Lower-case words without filler words, stemmed, so 'my geyser is making a noise' matches 'geyser making noise'
     and 'shakes' matches 'shaking'."""
-    return {_stem(_DEV.get(w, w)) for w in re.findall(r"[a-z0-9\u0900-\u097F]+", str(s).lower()) if w not in _STOP}
+    out = set()
+    for w in re.findall(r"[a-z0-9\u0900-\u097F]+", textnorm.pre(s).lower()):
+        if w in _STOP:
+            continue
+        c = textnorm.canon(w)
+        if c in _DEV:
+            c = textnorm.canon_roman(_DEV[c])
+        out.add(_stem(c))
+    return out
+
+
+def _has(tok, words):
+    """A keyword word is found when the customer's word is the same, or one is the start of the other: tapak / tapakta,
+    चिंति / चिंतिया. Very short words must match exactly."""
+    if tok in words:
+        return True
+    n = 3 if any("\u0900" <= c <= "\u097f" for c in tok) else 4
+    return len(tok) >= n and any(len(w) >= n and (w.startswith(tok) or tok.startswith(w)) for w in words)
 
 
 def _score(problem, text):
@@ -243,7 +260,7 @@ def _score(problem, text):
     s = 0
     for kw in problem["keywords"]:
         kt = _tokens(kw)
-        if kt and kt <= words:
+        if kt and all(_has(t, words) for t in kt):
             s += 2 * len(kt) + 1
     return s
 
@@ -301,7 +318,7 @@ _ELEC = re.compile(r"(spark|sparking|chingari|short circuit|electric shock|got a
 
 
 # Hindi (Devanagari) versions of the two emergencies: any gas word with any smell or leak word, or any spark or shock word
-_GAS_HI = re.compile(r"(\u0917\u0948\u0938|\u0938\u093f\u0932\u0947\u0902\u0921\u0930|\u0938\u093f\u0932\u093f\u0902\u0921\u0930|\u090f\u0932\u092a\u0940\u091c\u0940)[\s\S]{0,25}(\u092c\u0926\u092c\u0942|\u0917\u0902\u0927|\u0932\u0940\u0915|\u092e\u0939\u0915|\u0930\u093f\u0938)")
+_GAS_HI = re.compile(r"(\u0917\u0948\u0938|\u0938\u093f\u0932\u0947\u0902\u0921\u0930|\u0938\u093f\u0932\u093f\u0902\u0921\u0930|\u090f\u0932\u092a\u0940\u091c\u0940)[\s\S]{0,25}(\u092c\u0926\u094d?\u092c[\u0942\u0941]?|\u0917[\u0902\u0928\u094d]+\u0927|\u0932\u0940\u0915|\u092e\u0939\u0915|\u0930\u093f\u0938)")
 _ELEC_HI = re.compile(r"(\u091a\u093f\u0902\u0917\u093e\u0930\u0940|\u0915\u0930\u0902\u091f|\u091d\u091f\u0915\u093e|\u0936\u0949\u0930\u094d\u091f \u0938\u0930\u094d\u0915\u093f\u091f)|(\u091c\u0932\u0928\u0947|\u091c\u0932 \u0930\u0939\u093e|\u0927\u0941\u0906\u0902)[\s\S]{0,25}(\u0938\u094d\u0935\u093f\u091a|\u0938\u0949\u0915\u0947\u091f|\u0924\u093e\u0930|\u092c\u094b\u0930\u094d\u0921|\u092a\u094d\u0932\u0917|\u090f\u092e\u0938\u0940\u092c\u0940|\u092c\u0926\u092c\u0942)")
 
 

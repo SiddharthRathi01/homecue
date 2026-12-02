@@ -26,7 +26,24 @@
       "सॉकेट गरम",
       "जलने बदबू",
       "short circuit",
-      "शॉर्ट सर्किट"
+      "शॉर्ट सर्किट",
+      "switch garam",
+      "स्विच गरम",
+      "स्विच गर्म",
+      "बिजली स्विच गरम",
+      "plug garam",
+      "प्लग गरम",
+      "प्लग गर्म",
+      "board garam",
+      "बोर्ड गरम",
+      "switch hot",
+      "hot switch",
+      "switch very hot",
+      "plug hot",
+      "hot plug",
+      "सॉकेट गर्म",
+      "switch jal",
+      "स्विच जल"
     ],
     "pipe_leak": [
       "pipe se paani",
@@ -59,7 +76,15 @@
       "पानी कम",
       "पानी दबाव कम",
       "पानी धीरे",
-      "प्रेशर कम"
+      "प्रेशर कम",
+      "tap slowly",
+      "water slowly",
+      "water slow",
+      "slow flow",
+      "low flow",
+      "tap slow",
+      "पानी धीरे आ",
+      "paani dheere aa"
     ],
     "drain_blocked": [
       "naali band",
@@ -109,7 +134,6 @@
       "geyser se paani",
       "geyser tapak",
       "गीजर लीक",
-      "गीजर पानी",
       "गीज़र लीक",
       "गीजर टपक"
     ],
@@ -135,7 +159,10 @@
       "एसी गर्म हवा",
       "एसी ठंडी नहीं",
       "एसी कम ठंडा",
-      "एसी गरम"
+      "एसी गरम",
+      "ac cooling",
+      "ac cool room",
+      "ac not cool"
     ],
     "ac_leaking": [
       "ac se paani",
@@ -233,7 +260,11 @@
       "फ्रिज ठंडा नहीं",
       "फ्रिज कूलिंग नहीं",
       "फ्रिज ठंडी नहीं",
-      "फ्रिज खराब"
+      "फ्रिज खराब",
+      "fridge cooling kam",
+      "fridge cooling less",
+      "फ्रिज कूलिंग कम",
+      "फ्रिज की कूलिंग कम"
     ],
     "fridge_noise_leak": [
       "fridge awaaz",

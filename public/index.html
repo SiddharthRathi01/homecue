@@ -176,9 +176,9 @@
         <div class="chat-foot">
           <div class="voice-row">
             <div class="lang-seg" role="group" aria-label="Language">
-              <button type="button" data-lang="auto" class="on">Auto</button><button type="button" data-lang="en">English</button><button type="button" data-lang="hi">&#2361;&#2367;&#2344;&#2381;&#2342;&#2368;</button><button type="button" data-lang="hing">Hinglish</button>
+              <button type="button" data-lang="auto" class="on">Auto</button><button type="button" data-lang="en">English</button><button type="button" data-lang="hi">&#2361;&#2367;&#2344;&#2381;&#2342;&#2368;</button>
             </div>
-            <button id="speakToggle" class="spk" type="button" aria-pressed="false" aria-label="Read answers aloud"><svg class="ico"><use href="#i-speaker"/></svg><span>Read aloud</span></button>
+            <span class="voice-hint">Tap the mic and speak</span>
           </div>
           <div id="chips" class="chips" aria-label="Things you can ask">
             <button class="chip" data-q="What should I maintain this month?">What's due this month?</button>
@@ -189,7 +189,7 @@
           <form id="composer" class="composer" autocomplete="off">
             <label class="sr" for="msg">Message HomeCue</label>
             <button id="mic" class="mic" type="button" aria-label="Speak your question"><svg class="ico"><use href="#i-mic"/></svg></button>
-            <input id="msg" type="text" maxlength="600" placeholder="Tell me what's wrong…" enterkeyhint="send">
+            <input id="msg" type="text" maxlength="600" placeholder="Tell me what's wrong, or tap the mic" enterkeyhint="send">
             <button class="btn primary send" type="submit" id="send">Send</button>
           </form>
         </div>

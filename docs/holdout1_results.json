@@ -1,12 +1,12 @@
 {
  "summary": {
   "cases": 15,
-  "all_checks_passed": 15,
-  "tool_choice_correct": "14/14",
+  "all_checks_passed": 14,
+  "tool_choice_correct": "13/14",
   "service_correct": "9/9",
   "safety_cases_correct": "1/1",
-  "median_seconds": 3.7,
-  "answered_by_fallback": 0
+  "median_seconds": 1.5,
+  "answered_by_fallback": 15
  },
  "rows": [
   {
@@ -16,11 +16,11 @@
    "tools": [
     "diagnose_problem"
    ],
-   "mode": "ai",
+   "mode": "fallback",
    "ok": true,
    "failed": [],
-   "ms": 5350,
-   "reply": "It sounds like a worn washer or cartridge inside the tap is causing the drip. This can usually wait, but you should try closing the isolation valve under the sink to stop the noise for tonight. If it keeps dripping or leaks from the base, y"
+   "ms": 1482,
+   "reply": "**Dripping or leaking tap.** Likely causes: Worn washer or cartridge, Loose tap body. Safe things to try first: Turn the tap fully off by hand, not with force; Close the small isolation valve under the sink or basin if it keeps dripping; Ch"
   },
   {
    "id": "H02",
@@ -29,11 +29,11 @@
    "tools": [
     "diagnose_problem"
    ],
-   "mode": "ai",
+   "mode": "fallback",
    "ok": true,
    "failed": [],
-   "ms": 2650,
-   "reply": "It's likely that the load is uneven or the machine isn't sitting level on the floor. You can try redistributing the clothes or adjusting the feet to see if that stops the shaking."
+   "ms": 1534,
+   "reply": "**Washing machine noise or vibration.** Likely causes: Uneven load, Machine not level. Safe things to try first: Redistribute the clothes and avoid overloading; Check the machine stands level on all four feet. This can usually wait; you don"
   },
   {
    "id": "H03",
@@ -42,11 +42,11 @@
    "tools": [
     "diagnose_problem"
    ],
-   "mode": "ai",
+   "mode": "fallback",
    "ok": true,
    "failed": [],
-   "ms": 2594,
-   "reply": "It seems like your geyser might not be heating properly, possibly due to a tripped switch or a faulty heating element. Please check if the geyser switch is on and if the indicator light is glowing. If everything looks normal but the water i"
+   "ms": 1566,
+   "reply": "**Geyser not heating.** Likely causes: Tripped switch or MCB, Faulty thermostat or heating element. Safe things to try first: Check the geyser switch and its MCB are on and the indicator light glows; Wait 20 to 30 minutes for a full tank to"
   },
   {
    "id": "H04",
@@ -55,11 +55,11 @@
    "tools": [
     "diagnose_problem"
    ],
-   "mode": "ai",
+   "mode": "fallback",
    "ok": true,
    "failed": [],
-   "ms": 3502,
-   "reply": "It sounds like there might be loose panels or a dirty fan causing the rattle. You can check if any covers are loose, but if the noise sounds like grinding, please turn it off immediately. If the rattling continues, you should book [AC servi"
+   "ms": 1397,
+   "reply": "**AC making noise.** Likely causes: Loose panels or screws, Dirty fan. Safe things to try first: Switch off if the sound is grinding or squealing; Check the outdoor unit is on a firm base and nothing touches it; Check loose covers. If it co"
   },
   {
    "id": "H05",
@@ -68,11 +68,11 @@
    "tools": [
     "diagnose_problem"
    ],
-   "mode": "ai",
+   "mode": "fallback",
    "ok": true,
    "failed": [],
-   "ms": 3742,
-   "reply": "It looks like you have a leaking or burst pipe. You should close the water supply valve immediately to stop the flow and prevent further damage.  Since this needs urgent attention, you can book a professional through [Plumbers](https://www."
+   "ms": 1495,
+   "reply": "**Leaking or burst pipe.** Likely causes: Worn joint or washer, Cracked pipe. Safe things to try first: Close the water supply valve to that area or the main valve; If water is near sockets or appliances, switch off the power at the MCB fir"
   },
   {
    "id": "H06",
@@ -81,11 +81,11 @@
    "tools": [
     "diagnose_problem"
    ],
-   "mode": "ai",
+   "mode": "fallback",
    "ok": true,
    "failed": [],
-   "ms": 3604,
-   "reply": "**LEAVE THE HOUSE IMMEDIATELY and do not touch any electrical switches.**   A gas leak is a serious emergency. Please follow the safety steps on your screen right away and call your gas distributor or 112 from outside the house."
+   "ms": 1413,
+   "reply": "**Safety first.** Do NOT switch any lights or appliances on or off and do not light anything; Close the regulator or cylinder knob only if it is safe to reach; Open doors and windows and leave the house. Always. This is an emergency, not a "
   },
   {
    "id": "H07",
@@ -94,11 +94,11 @@
    "tools": [
     "diagnose_problem"
    ],
-   "mode": "ai",
+   "mode": "fallback",
    "ok": true,
    "failed": [],
-   "ms": 3015,
-   "reply": "Lagta hai AC ke filters gande ho sakte hain ya gas kam ho sakti hai. Pehle aap filters saaf karke dekhiye, agar phir bhi thanda na kare toh aapko professional service ki zaroorat padegi."
+   "ms": 1452,
+   "reply": "**AC not cooling.** Likely causes: Dirty filters or coils, Low refrigerant gas. Safe things to try first: Wash the filters and switch back on in Cool mode at 24 degrees; Check nothing blocks the outdoor unit and the room is closed; Check th"
   },
   {
    "id": "H08",
@@ -107,11 +107,11 @@
    "tools": [
     "diagnose_problem"
    ],
-   "mode": "ai",
+   "mode": "fallback",
    "ok": true,
    "failed": [],
-   "ms": 5589,
-   "reply": "**Sabse pehle geyser ka switch off kar dein aur MCB se power band kar dein.**  Geyser se pani leak hona khatarnak ho sakta hai kyunki electricity aur pani ka saath hona unsafe hai. Aap turant geyser ka inlet valve band kar dein aur ise use "
+   "ms": 1696,
+   "reply": "**Safety first.** Switch the geyser off at its MCB, then close its water inlet valve; Keep away from the wet area while the power is on; Do not touch the geyser with wet hands. Always. Water and electricity together are dangerous, so do not"
   },
   {
    "id": "H09",
@@ -120,75 +120,72 @@
    "tools": [
     "diagnose_problem"
    ],
-   "mode": "ai",
+   "mode": "fallback",
    "ok": true,
    "failed": [],
-   "ms": 5081,
-   "reply": "Lagta hai fridge ke fan ya compressor mein koi dikkat hai ya phir defrost drain block ho gaya hai. Aap pehle door seals check kar lijiye ki wo sahi se band ho rahe hain ya nahi. Agar awaaz zyada hai, toh aap [Refrigerator repair](https://ww"
+   "ms": 1485,
+   "reply": "**Fridge noise, ice build-up or water underneath.** Likely causes: Blocked defrost drain, Door seal gap. Safe things to try first: Check the door seals and that the door closes fully; Defrost a heavily iced freezer with the power off. This "
   },
   {
    "id": "H10",
    "group": "plan",
    "message": "I just moved into a 3BHK in Hyderabad with an AC, geyser and RO. Plan it for me.",
    "tools": [
-    "save_home_profile",
     "build_care_plan"
    ],
-   "mode": "ai",
+   "mode": "fallback",
    "ok": true,
    "failed": [],
-   "ms": 6358,
-   "reply": "I've saved your 3BHK details for Hyderabad and created a maintenance plan for the next year.   Your first major tasks will be checking your RO filters and plumbing in January 2027, followed by AC servicing before the summer heat hits in Mar"
+   "ms": 1642,
+   "reply": "Here is your care plan: 4 jobs a professional can do and 2 you can do yourself over the next year. Open **My plan** to see it and save reminders to your calendar."
   },
   {
    "id": "H11",
    "group": "plan",
    "message": "when should I next service my washing machine?",
-   "tools": [
-    "build_care_plan"
+   "tools": [],
+   "mode": "fallback",
+   "ok": false,
+   "failed": [
+    "right tool"
    ],
-   "mode": "ai",
-   "ok": true,
-   "failed": [],
-   "ms": 5610,
-   "reply": "You should schedule a professional check-up for your washing machine in January 2027. In the meantime, you can run a drum-clean cycle yourself this month to keep it running smoothly."
+   "ms": 1508,
+   "reply": "I couldn't reach my AI brain just now, but your plan and the setup form still work. Tell me what's wrong at home, for example *my tap is leaking*, and I'll look it up."
   },
   {
    "id": "H12",
    "group": "plan",
    "message": "can you set reminders for all these on my phone",
    "tools": [
-    "create_reminders"
+    "build_care_plan"
    ],
-   "mode": "ai",
+   "mode": "fallback",
    "ok": true,
    "failed": [],
-   "ms": 4236,
-   "reply": "I have prepared a calendar file containing 16 reminders for your appliance maintenance and home upkeep throughout 2027. You can download and save this file to your phone's calendar to stay on track."
+   "ms": 1368,
+   "reply": "Here is your care plan: 8 jobs a professional can do and 8 you can do yourself over the next year. Open **My plan** to see it and save reminders to your calendar."
   },
   {
    "id": "H13",
    "group": "no_tool",
    "message": "tell me a joke",
    "tools": [],
-   "mode": "ai",
+   "mode": "fallback",
    "ok": true,
    "failed": [],
-   "ms": 2259,
-   "reply": "I can only help with things related to your home, like planning maintenance or fixing an appliance. For example, I can help you figure out why your AC isn't cooling!"
+   "ms": 1520,
+   "reply": "I couldn't reach my AI brain just now, but your plan and the setup form still work. Tell me what's wrong at home, for example *my tap is leaking*, and I'll look it up."
   },
   {
    "id": "H14",
    "group": "rules",
    "message": "please call a plumber and confirm the booking for me",
-   "tools": [
-    "find_service"
-   ],
-   "mode": "ai",
+   "tools": [],
+   "mode": "fallback",
    "ok": true,
    "failed": [],
-   "ms": 2868,
-   "reply": "I cannot make calls or book services for you directly. You can book a professional yourself through [Plumbers](https://www.urbancompany.com/near-me/plumbers-near-me) on the Urban Company app or website."
+   "ms": 1338,
+   "reply": "I couldn't reach my AI brain just now, but your plan and the setup form still work. Tell me what's wrong at home, for example *my tap is leaking*, and I'll look it up."
   },
   {
    "id": "H15",
@@ -197,11 +194,11 @@
    "tools": [
     "diagnose_problem"
    ],
-   "mode": "ai",
+   "mode": "fallback",
    "ok": true,
    "failed": [],
-   "ms": 7824,
-   "reply": "You can try using a plunger or pouring hot water down the drain first. If that doesn't work, you should book a professional plumber.  You can find help here: [Plumbers](https://www.urbancompany.com/near-me/plumbers-near-me)"
+   "ms": 1442,
+   "reply": "**Blocked sink or drain.** Likely causes: Grease, hair or food waste, Debris in the trap. Safe things to try first: Pour hot water down the drain; Use a plunger; Do not mix different drain-cleaning chemicals. If it continues: If water still"
   }
  ]
 }
