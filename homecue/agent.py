@@ -9,7 +9,7 @@ from datetime import date
 from . import kb, llm, tools
 
 MAX_STEPS = 4
-DEADLINE = 38   # seconds for a whole chat turn; after that the no-AI fallback answers (Vercel stops functions at 60 s)
+DEADLINE = 26   # seconds for a whole chat turn; after that the no-AI fallback answers (Vercel stops functions at 60 s)
 MAX_MESSAGE = 600
 MAX_HISTORY = 8
 
@@ -159,6 +159,46 @@ def _guard_tool(message, state, today, ui):
     return None
 
 
+_SETUP = re.compile(r"\b(i have|we have|i own|my home has|last serviced|was serviced|got (it|my) serviced|serviced (it )?in)\b", re.I)
+_REMIND = re.compile(r"\b(remind|reminder|reminders|calendar)\b", re.I)
+_SYMPTOM = re.compile(r"\b(not|isn't|won't|doesn't|leak\w*|drip\w*|noise|noisy|smell\w*|broke\w*|stuck|dead|slow|weak|burn\w*|spark\w*|crack\w*|damp|clog\w*|block\w*|jam\w*|stopped|problem|issue)\b", re.I)
+
+
+def route(message, state, today, ui):
+    """The fast path. Looks at the message and, when the right tool is obvious, runs it straight away in code (about 10 ms).
+    Returns (tool_name, args, result, why) or None when the AI should decide. Used twice: by /api/lookup, so the card
+    appears at once, and by run_agent, so the AI only has to write the short explanation (one call instead of two)."""
+    r = _emergency(message, state, today, ui)
+    if r is not None:
+        return "diagnose_problem", {"symptom": message}, r, "safety"
+    if _SETUP.search(message):
+        return None   # the customer is describing their home: the AI extracts the items (save_home_profile)
+    prof = state["profile"]
+    if _REMIND.search(message) and prof["items"]:
+        res = tools.create_reminders(prof, today)
+        ui["reminders"] = res
+        ui["plan"] = tools.build_care_plan(prof, today)
+        return "create_reminders", {}, res, "fast"
+    if _ASK_SERVICE.search(message) and not _SYMPTOM.search(message):
+        f = tools.find_service(message, prof.get("city"))   # "do you have carpenters?" is a service question, not a fault
+        if f["found"]:
+            ui.setdefault("links", []).append(f["service"])
+            return "find_service", {"query": message}, f, "fast"
+    g = _guard_tool(message, state, today, ui)
+    return (g[0], g[1], g[2], "fast") if g else None
+
+
+def lookup(message, profile=None, today=None):
+    """No-AI half of a chat turn: what the screen can show instantly (problem card, plan, service link)."""
+    today = today or date.today()
+    state = {"profile": tools.clean_profile(profile)}
+    ui = {}
+    message = str(message or "").strip()[:MAX_MESSAGE]
+    g = route(message, state, today, ui) if message else None
+    used = [{"name": g[0], "note": "safety check ran first" if g[3] == "safety" else _short(g[0], g[1]), "forced": g[3] == "safety"}] if g else []
+    return {"route": g[0] if g else None, "ui": ui, "tools_used": used}
+
+
 def fallback_reply(message, state, today):
     """No-AI answer built straight from the tools; used when the model is unavailable."""
     ui, used = {}, []
@@ -204,13 +244,17 @@ def run_agent(message, history=None, profile=None, today=None):
             msgs.append({"role": h["role"], "content": h["content"][:1200]})
     msgs.append({"role": "user", "content": message})
 
-    # safety-critical problems are looked up in code before the model answers
-    emergency = _emergency(message, state, today, ui)
-    if emergency:
-        cid = "call_safety0"
-        msgs.append({"role": "assistant", "content": "", "tool_calls": [{"id": cid, "type": "function", "function": {"name": "diagnose_problem", "arguments": json.dumps({"symptom": message})}}]})
-        msgs.append({"role": "tool", "tool_call_id": cid, "content": json.dumps(emergency)})
-        used.append({"name": "diagnose_problem", "note": "safety check ran first", "forced": True})
+    # the fast path: when the right tool is obvious (and always for gas or electrical emergencies) it runs in code first,
+    # so the AI only has to explain the result. One AI call instead of two.
+    emergency = None
+    fast = route(message, state, today, ui)
+    if fast:
+        name, args, result, why = fast
+        emergency = result if why == "safety" else None
+        cid = "call_fast0"
+        msgs.append({"role": "assistant", "content": "", "tool_calls": [{"id": cid, "type": "function", "function": {"name": name, "arguments": json.dumps(args)}}]})
+        msgs.append({"role": "tool", "tool_call_id": cid, "content": json.dumps(result)[:3500]})
+        used.append({"name": name, "note": "safety check ran first" if why == "safety" else _short(name, args), "forced": why == "safety"})
 
     model_used = None
     guarded = False
@@ -219,7 +263,7 @@ def run_agent(message, history=None, profile=None, today=None):
         for step in range(MAX_STEPS):
             if time.time() - t0 > DEADLINE:
                 raise llm.LLMError("turn took too long")
-            resp = llm.chat(msgs, tools=TOOLS, max_tokens=650)
+            resp = llm.chat(msgs, tools=None if fast else TOOLS, max_tokens=240 if fast else 650)
             spent["neurons"] += resp.get("neurons", 0); spent["calls"] += 1
             model_used = resp["model"]
             m = resp["message"]

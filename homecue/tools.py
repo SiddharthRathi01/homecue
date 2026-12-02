@@ -129,18 +129,18 @@ def save_home_profile(profile, items=None, city=None, home_type=None, last_servi
 
 # ---------------------------------------------------------------- care plan
 def _task_defs(profile):
-    """All (task, item_label, last_serviced) triples that apply to this home."""
+    """All (task, item_label, last_serviced, item_id) tuples that apply to this home."""
     m = kb.maintenance()
     out = []
     for it in profile["items"]:
         spec = m["items"][it["id"]]
         for t in spec["tasks"]:
-            out.append((t, spec["label"], it.get("last_serviced")))
+            out.append((t, spec["label"], it.get("last_serviced"), it["id"]))
     for key, spec in m["basics"].items():
         if key.startswith("_"):
             continue
         for t in spec["tasks"]:
-            out.append((t, spec["label"], None))
+            out.append((t, spec["label"], None, key))
     return out
 
 
@@ -188,11 +188,11 @@ def build_care_plan(profile, today=None, horizon_months=12):
     prof = clean_profile(profile)
     horizon_end = add_months(today, max(1, min(int(horizon_months or 12), 24)))
     items = []
-    for task, label, last in _task_defs(prof):
+    for task, label, last, key in _task_defs(prof):
         for due, status in _occurrences(task, last, today, horizon_end):
             svc = resolve_service(task["service"], prof.get("city")) if task.get("service") else None
             items.append({
-                "id": f"{task['id']}_{due.strftime('%Y%m')}", "task_id": task["id"], "item": label, "title": task["title"],
+                "id": f"{task['id']}_{due.strftime('%Y%m')}", "task_id": task["id"], "item_id": key, "item": label, "title": task["title"],
                 "detail": task["detail"], "kind": task["kind"], "due": due.isoformat(), "month": due.strftime("%b %Y"),
                 "status": status, "basis": task["basis"], "service": svc,
             })

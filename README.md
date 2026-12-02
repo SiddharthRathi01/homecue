@@ -13,7 +13,9 @@ HomeCue is an AI agent that plans a household's upkeep, reminds people before jo
 
 ## How it works: an AI agent with five tools
 
-The AI model reads each message and **chooses which tool to use**. The tools are fixed code over a hand-written knowledge base, so dates, safety steps and links cannot be invented.
+Every message goes down one of two paths. **Fast path:** when the right tool is obvious (a problem, a plan question, a reminder request, a service question, and always a gas or electrical emergency), plain code runs the tool at once, the screen shows the card in about 20 ms, and the AI is called **once**, only to explain the result in a sentence or two. **AI path:** when it is not obvious (someone describing their home, small talk, Hindi or Hinglish), the AI reads the message and **chooses which tool to use**, then explains. Either way the tools are fixed code over a hand-written knowledge base, so dates, safety steps and links cannot be invented.
+
+Speed: about 2 seconds to a full answer (it was about 4 seconds when the AI also had to pick the tool), and the card is on screen before the AI has answered. The screen calls `/api/lookup` (no AI) and `/api/chat` (AI) at the same time.
 
 | Tool | Does | AI or fixed rules |
 |---|---|---|
@@ -23,7 +25,7 @@ The AI model reads each message and **chooses which tool to use**. The tools are
 | `find_service` | Finds the matching Urban Company page from a fixed list | **Fixed list** |
 | `create_reminders` | Offers a calendar file for the plan | Fixed code |
 
-The app opens on a concept Urban Company-style home screen (a mock-up, not connected to any real account). A floating HomeCue button at the bottom right opens the AI planner, which has Chat, My plan and My home tabs.
+The app opens on a concept Urban Company-style home screen (a mock-up, not connected to any real account). A floating HomeCue button at the bottom right opens the AI planner, which has Chat, My plan and My home tabs. On a phone it is a full-screen app; on a laptop the home page is full width and HomeCue opens as a side panel. A sample booking card shows the moment the idea targets: right after a happy booking, "Remind me" adds that appliance to HomeCue.
 
 Safeguards:
 

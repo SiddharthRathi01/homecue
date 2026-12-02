@@ -6,6 +6,10 @@
   const TOOL_LABEL = { save_home_profile: 'Home profile', build_care_plan: 'Plan builder', diagnose_problem: 'Problem helper', find_service: 'Service matcher', create_reminders: 'Calendar file' };
   const URG = { now: 'Act now', soon: 'Soon', can_wait: 'Can wait' };
   const STATUS = { overdue: 'Due now', no_record: 'No record: worth doing', scheduled: 'Scheduled' };
+  const ICON = { ac: 'i-ac', geyser: 'i-geyser', ro: 'i-ro', washing_machine: 'i-wm', refrigerator: 'i-fridge', chimney: 'i-chimney', water_tank: 'i-tank', walls: 'i-paint', electrical: 'i-elec', plumbing: 'i-plumb', pest: 'i-pest', cleaning: 'i-clean' };
+  const icon = id => `<svg class="ico"><use href="#${ICON[id] || 'i-hc'}"/></svg>`;
+  const wide = () => window.matchMedia('(min-width: 900px)').matches;
+  const ymNow = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
   let catalog = [
     { id: 'ac', label: 'Air conditioner' }, { id: 'geyser', label: 'Geyser (water heater)' }, { id: 'ro', label: 'Water purifier (RO)' },
     { id: 'washing_machine', label: 'Washing machine' }, { id: 'refrigerator', label: 'Refrigerator' }, { id: 'chimney', label: 'Kitchen chimney' },
@@ -84,7 +88,7 @@
   // ------------------------------------------------------------ plan
   async function refreshPlan() {
     try { S.plan = await api('/api/plan', { profile: S.profile }); save(); } catch (e) { toast('Could not update the plan. Please check your connection.'); }
-    updateBadge();
+    updateBadge(); refreshBooking();
   }
   function updateBadge() {
     const items = S.plan ? S.plan.items : [];
@@ -100,11 +104,11 @@
     } else { box.hidden = true; }
   }
   function renderPlan() {
-    const has = S.plan && S.profile.items.length >= 0 && S.plan.items;
+    const has = S.plan && S.plan.items;
     $('#planEmpty').hidden = !!(S.profile.items.length); $('#planBody').hidden = !S.profile.items.length || !has;
     if (!S.profile.items.length || !has) return;
     const sm = S.plan.summary;
-    $('#planSummary').textContent = `${sm.pro_jobs} jobs for a professional and ${sm.diy} you can do yourself. ${sm.overdue_or_no_record ? sm.overdue_or_no_record + ' worth doing soon because there is no recent service on record.' : 'Nothing is overdue.'}`;
+    $('#stDue').textContent = sm.overdue_or_no_record; $('#stPro').textContent = sm.pro_jobs; $('#stDiy').textContent = sm.diy;
     $$('.segbtn').forEach(b => b.classList.toggle('on', b.dataset.filter === S.filter));
     const items = S.plan.items.filter(i => S.filter === 'all' || i.kind === S.filter);
     const groups = {}; items.forEach(i => { (groups[i.month] = groups[i.month] || []).push(i); });
@@ -112,26 +116,34 @@
     $$('#planList [data-ics]').forEach(b => b.addEventListener('click', () => { const it = S.plan.items.find(x => x.id === b.dataset.ics); if (it) downloadICS([it], 'homecue-' + it.task_id + '.ics'); }));
   }
   function taskCard(i) {
-    const svc = i.service ? `<a class="btn" href="${esc(i.service.url)}" target="_blank" rel="noopener noreferrer">Urban Company does this &#8599;</a>` : '';
+    const svc = i.service ? `<a class="btn primary" href="${esc(i.service.url)}" target="_blank" rel="noopener noreferrer">See it on Urban Company &#8599;</a>` : '';
     const note = i.service && i.service.note ? `<p class="why">${esc(i.service.note)}</p>` : '';
-    return `<article class="task ${i.kind}"><div class="t1"><h4>${esc(i.title)}</h4><span class="badge ${i.kind}">${i.kind === 'pro' ? 'Professional' : 'Do it yourself'}</span></div>
-      <div class="meta"><span>${esc(i.item)}</span><span class="badge ${esc(i.status)}">${esc(STATUS[i.status] || i.status)}</span></div>
-      <p>${esc(i.detail)}</p><p class="why">Why: ${esc(i.basis)}</p>${note}
-      <div class="actions">${svc}<button class="btn" data-ics="${esc(i.id)}">Add to calendar</button></div></article>`;
+    const due = i.status === 'scheduled' ? '' : `<span class="due ${esc(i.status)}">${esc(STATUS[i.status] || i.status)}</span>`;
+    return `<article class="task ${i.kind}"><span class="tk-ic">${icon(i.item_id)}</span><div class="tk-body">
+      <div class="tk-top"><h4>${esc(i.title)}</h4>${due}</div>
+      <p class="tk-sub"><span>${esc(i.item)}</span><span class="who ${i.kind}">${i.kind === 'pro' ? 'Professional' : 'Do it yourself'}</span></p>
+      <details><summary>What and why</summary><p>${esc(i.detail)}</p><p class="why">Why: ${esc(i.basis)}</p>${note}</details>
+      <div class="actions">${svc}<button class="btn" data-ics="${esc(i.id)}">Add to calendar</button></div></div></article>`;
   }
   $$('.segbtn').forEach(b => b.addEventListener('click', () => { S.filter = b.dataset.filter; save(); renderPlan(); }));
   $('#icsAll').addEventListener('click', () => downloadICS(S.plan ? S.plan.items : [], 'homecue-reminders.ics'));
 
   // ------------------------------------------------------------ my home
+  function homeStatus(id) {
+    const its = (S.plan ? S.plan.items : []).filter(i => i.item_id === id && i.kind === 'pro');
+    if (!its.length) return '';
+    const urgent = its.find(i => i.status === 'overdue' || i.status === 'no_record');
+    if (urgent) return `<span class="ht-st ${urgent.status === 'overdue' ? 'now' : 'warn'}">${urgent.status === 'overdue' ? 'Due now' : 'Worth doing now'}</span>`;
+    return `<span class="ht-st">Next service ${esc(its[0].month)}</span>`;
+  }
   function renderHome() {
-    const el = $('#homeList');
-    if (!S.profile.items.length) { el.innerHTML = '<p class="muted">Nothing saved yet.</p>'; return; }
-    const now = new Date(); const max = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
-    el.innerHTML = S.profile.items.map(i => `<div class="hitem"><b>${esc(labelOf(i.id))}</b>
-      <label>Last serviced <input type="month" max="${max}" value="${esc(i.last_serviced || '')}" data-ls="${esc(i.id)}"></label>
-      <button class="btn danger" data-rm="${esc(i.id)}" aria-label="Remove ${esc(labelOf(i.id))}">Remove</button></div>`).join('')
-      + (S.profile.city ? `<p class="muted small">City: ${esc(S.profile.city)}${S.profile.home_type ? ' · ' + esc(S.profile.home_type) : ''}</p>` : '');
-    $$('[data-ls]', el).forEach(inp => inp.addEventListener('change', async () => { const it = S.profile.items.find(x => x.id === inp.dataset.ls); if (it) { it.last_serviced = inp.value || null; save(); await refreshPlan(); toast('Plan updated.'); } }));
+    const el = $('#homeList'); const max = ymNow();
+    el.innerHTML = S.profile.items.map(i => `<div class="ht"><button class="rm" data-rm="${esc(i.id)}" aria-label="Remove ${esc(labelOf(i.id))}">&times;</button>
+      <span class="ht-ic">${icon(i.id)}</span><b>${esc(labelOf(i.id))}</b>${homeStatus(i.id)}
+      <label>Last serviced<input type="month" max="${max}" value="${esc(i.last_serviced || '')}" data-ls="${esc(i.id)}"></label></div>`).join('')
+      + `<button class="ht add" type="button" data-open-setup><span class="plus">+</span>Add or change what your home has</button>`;
+    $('#homeMeta').textContent = (S.profile.city ? 'City: ' + S.profile.city : '') + (S.profile.home_type ? ' · ' + S.profile.home_type : '');
+    $$('[data-ls]', el).forEach(inp => inp.addEventListener('change', async () => { const it = S.profile.items.find(x => x.id === inp.dataset.ls); if (it) { it.last_serviced = inp.value || null; save(); await refreshPlan(); renderHome(); toast('Plan updated.'); } }));
     $$('[data-rm]', el).forEach(b => b.addEventListener('click', async () => { S.profile.items = S.profile.items.filter(x => x.id !== b.dataset.rm); save(); await refreshPlan(); renderHome(); toast('Removed.'); }));
   }
   $('#resetAll').addEventListener('click', () => { if (confirm('Erase everything HomeCue saved in this browser?')) { localStorage.removeItem(LS); location.reload(); } });
@@ -140,7 +152,7 @@
   function openSheet() {
     const box = $('#itemChips'); const now = new Date(); const max = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
     box.innerHTML = catalog.map(c => { const cur = S.profile.items.find(i => i.id === c.id);
-      return `<div class="iitem ${cur ? 'on' : ''}" data-id="${c.id}"><button type="button" class="tg" aria-pressed="${!!cur}"><span>${esc(c.label)}</span><span class="tick">${cur ? '&#10003;' : ''}</span></button>
+      return `<div class="iitem ${cur ? 'on' : ''}" data-id="${c.id}"><button type="button" class="tg" aria-pressed="${!!cur}"><span class="nm">${icon(c.id)}<span>${esc(c.label)}</span></span><span class="tick">${cur ? '&#10003;' : ''}</span></button>
         <div class="sub"><label>Last serviced (optional) <input type="month" max="${max}" value="${esc((cur && cur.last_serviced) || '')}"></label></div></div>`; }).join('');
     $$('.iitem .tg', box).forEach(b => b.addEventListener('click', () => { const it = b.parentElement; const on = !it.classList.contains('on'); it.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); $('.tick', b).innerHTML = on ? '&#10003;' : ''; }));
     $('#city').value = S.profile.city || ''; $('#homeType').value = S.profile.home_type || '';
@@ -169,7 +181,7 @@
   const log = $('#log');
   function toolsRow(tools) {
     if (!tools || !tools.length) return '';
-    return '<div class="tools"><span>Agent used:</span>' + tools.map((t, i) => `${i ? '<span class="arrow">&rarr;</span>' : ''}<span class="tool ${t.forced ? 'safe' : ''}" title="${esc(t.note || '')}">${esc(t.forced ? 'Safety check' : (TOOL_LABEL[t.name] || t.name))}</span>`).join('') + '</div>';
+    return '<div class="tools"><span>Checked with:</span>' + tools.map((t, i) => `${i ? '<span class="arrow">&rarr;</span>' : ''}<span class="tool ${t.forced ? 'safe' : ''}" title="${esc(t.note || '')}"><svg class="ico"><use href="#i-check"/></svg>${esc(t.forced ? 'Safety check' : (TOOL_LABEL[t.name] || t.name))}</span>`).join('') + '</div>';
   }
   function diagCard(d) {
     if (!d || !d.matched) return '';
@@ -185,19 +197,22 @@
   function linkBtns(links, skipUrl) {
     return (links || []).filter(l => l.url !== skipUrl && UC.test(l.url)).map(l => `<a class="svc" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.name)} on Urban Company &#8599;</a>${l.note ? `<p class="svc-note">${esc(l.note)}</p>` : ''}`).join('');
   }
-  function botHTML(m) {
+  function cardsHTML(m) {
     const d = m.diag; const dUrl = d && d.service ? d.service.url : '';
-    return md(m.content) + diagCard(d) + linkBtns(m.links, dUrl)
+    return diagCard(d) + linkBtns(m.links, dUrl)
       + (m.plan ? '<button class="btn" data-go="plan">View my plan</button>' : '')
-      + (m.ics ? '<button class="btn primary" data-ics-all>Save reminders to my calendar</button>' : '')
-      + toolsRow(m.tools);
+      + (m.ics ? '<button class="btn primary" data-ics-all>Save reminders to my calendar</button>' : '');
+  }
+  function botHTML(m) { return '<div class="slot">' + (m.content ? md(m.content) : '') + '</div><div class="cards">' + cardsHTML(m) + '</div>' + toolsRow(m.tools); }
+  function wire(el) {
+    $$('[data-go]', el).forEach(b => b.addEventListener('click', () => showTab(b.dataset.go)));
+    $$('[data-ics-all]', el).forEach(b => b.addEventListener('click', () => downloadICS(S.plan ? S.plan.items : [], 'homecue-reminders.ics')));
   }
   function addMsgEl(m) {
     const el = document.createElement('div'); el.className = 'msg ' + (m.role === 'user' ? 'user' : 'bot');
     if (m.role === 'user') el.textContent = m.content; else el.innerHTML = botHTML(m);
     log.appendChild(el);
-    $$('[data-go]', el).forEach(b => b.addEventListener('click', () => showTab(b.dataset.go)));
-    $$('[data-ics-all]', el).forEach(b => b.addEventListener('click', () => downloadICS(S.plan ? S.plan.items : [], 'homecue-reminders.ics')));
+    wire(el);
     el.scrollIntoView({ block: 'end', behavior: 'smooth' });
     return el;
   }
@@ -205,39 +220,52 @@
   function refreshIntro() { $('#intro').hidden = S.messages.length > 0 || S.profile.items.length > 0; }
 
   let busy = false;
+  const msgFromUI = (ui, tools, content) => ({ role: 'bot', content, tools: tools || [], diag: (ui && ui.diagnosis) || null, links: (ui && ui.links) || [], ics: !!(ui && ui.reminders), plan: !!(ui && ui.plan) && !(ui && ui.diagnosis) });
   async function send(text) {
     text = (text || '').trim(); if (!text || busy) return;
     busy = true; $('#send').disabled = true; $('#msg').value = '';
     const um = { role: 'user', content: text }; S.messages.push(um); addMsgEl(um); refreshIntro(); showTab('chat');
-    const typing = document.createElement('div'); typing.className = 'msg bot'; typing.innerHTML = '<span class="typing" aria-label="HomeCue is thinking"><i></i><i></i><i></i></span>'; log.appendChild(typing); typing.scrollIntoView({ block: 'end', behavior: 'smooth' });
+    const pend = document.createElement('div'); pend.className = 'msg bot';
+    pend.innerHTML = '<div class="slot"><span class="typing" aria-label="HomeCue is thinking"><i></i><i></i><i></i></span></div><div class="cards"></div>';
+    log.appendChild(pend); pend.scrollIntoView({ block: 'end', behavior: 'smooth' });
+    let early = false;
     try {
       const history = S.messages.slice(0, -1).slice(-8).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.content }));
+      // 1) the instant half: the fixed-rule tools run in code and the card appears straight away
+      const quick = api('/api/lookup', { message: text, profile: S.profile }).then(q => {
+        if (q && q.route) { early = true; const m = msgFromUI(q.ui, q.tools_used, ''); $('.cards', pend).innerHTML = cardsHTML(m); wire(pend); pend.scrollIntoView({ block: 'end', behavior: 'smooth' }); }
+      }).catch(() => {});
+      // 2) the AI half: it explains the result in a sentence or two
       const r = await api('/api/chat', { message: text, history, profile: S.profile });
-      typing.remove();
+      await quick;
       if (r.profile) S.profile = r.profile;
       const ui = r.ui || {};
       if (ui.plan) { S.plan = ui.plan; updateBadge(); }
-      const bm = { role: 'bot', content: r.reply, tools: r.tools_used || [], diag: ui.diagnosis || null, links: ui.links || [], ics: !!ui.reminders, plan: !!ui.plan && !ui.diagnosis };
-      S.messages.push(bm); save(); addMsgEl(bm);
+      const bm = msgFromUI(ui, r.tools_used, r.reply);
+      S.messages.push(bm); save();
+      $('.slot', pend).innerHTML = md(r.reply);
+      if (!early) { $('.cards', pend).innerHTML = cardsHTML(bm); wire(pend); }
+      pend.insertAdjacentHTML('beforeend', toolsRow(bm.tools));
+      pend.scrollIntoView({ block: 'end', behavior: 'smooth' });
       if (r.mode === 'fallback') toast('The AI is busy right now, so this answer came from the built-in guide.');
     } catch (e) {
-      typing.remove();
-      pushBot(e.name === 'AbortError' ? "That took too long. Please try again. Your plan and reminders still work." : (e.message || "I couldn't reach HomeCue's server. Please try again."));
+      const msg = e.name === 'AbortError' ? "That took too long. Please try again. Your plan and reminders still work." : (e.message || "I couldn't reach HomeCue's server. Please try again.");
+      if (early) { $('.slot', pend).innerHTML = md(msg); } else { pend.remove(); pushBot(msg); }
     }
-    busy = false; $('#send').disabled = false; $('#msg').focus({ preventScroll: true });
+    busy = false; $('#send').disabled = false; if (!('ontouchstart' in window)) $('#msg').focus({ preventScroll: true });
   }
   $('#composer').addEventListener('submit', e => { e.preventDefault(); send($('#msg').value); });
   $$('#chips .chip').forEach(c => c.addEventListener('click', () => send(c.dataset.q)));
 
   // ------------------------------------------------------------ opening and closing the HomeCue screen
   function openHC(tab) {
-    $('#hc').hidden = false; document.body.style.overflow = 'hidden';
+    $('#hc').hidden = false; document.body.classList.add('hc-open'); if (!wide()) document.body.style.overflow = 'hidden';
     $('#fabTip').hidden = true; try { localStorage.setItem('homecue.tip', '1'); } catch (e) { /* ignore */ }
     showTab(tab || 'chat');
     if (location.hash !== '#homecue') history.pushState({ hc: 1 }, '', '#homecue');
   }
   function closeHC(fromPop) {
-    $('#hc').hidden = true; document.body.style.overflow = '';
+    $('#hc').hidden = true; document.body.classList.remove('hc-open'); document.body.style.overflow = '';
     if (!fromPop && location.hash === '#homecue') history.back();
   }
   window.addEventListener('popstate', () => { if (location.hash !== '#homecue' && !$('#hc').hidden) closeHC(true); });
@@ -249,9 +277,25 @@
   $('#searchBar').addEventListener('click', () => { openHC('chat'); $('#msg').placeholder = 'What do you need help with at home?'; setTimeout(() => $('#msg').focus(), 250); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#sheet').hidden && !$('#hc').hidden) closeHC(); });
 
+  // ------------------------------------------------------------ the sample booking on the concept home screen
+  function refreshBooking() {
+    const has = S.profile.items.some(i => i.id === 'ac'); const box = $('#recent');
+    box.classList.toggle('done', has);
+    const next = S.plan ? S.plan.items.find(i => i.item_id === 'ac' && i.kind === 'pro') : null;
+    $('#rbLine').textContent = has ? `Added to HomeCue.${next ? ' Next AC service: ' + next.month + '.' : ''}` : "Happy with it? HomeCue can remind you before the next service, so you don't have to remember.";
+    $('#rbBtn').textContent = has ? 'View plan' : 'Remind me';
+  }
+  $('#rbBtn').addEventListener('click', async () => {
+    if (!S.profile.items.some(i => i.id === 'ac')) {
+      S.profile.items.push({ id: 'ac', last_serviced: ymNow() }); S.profile.city = S.profile.city || 'Pune';
+      save(); await refreshPlan(); refreshIntro(); toast('Added. HomeCue will remind you before the next AC service.');
+    }
+    openHC('plan');
+  });
+
   // ------------------------------------------------------------ boot
   (async function boot() {
-    S.messages.forEach(addMsgEl); refreshIntro(); updateBadge();
+    S.messages.forEach(addMsgEl); refreshIntro(); updateBadge(); refreshBooking();
     try { if (!localStorage.getItem('homecue.tip')) setTimeout(() => { if ($('#hc').hidden) $('#fabTip').hidden = false; }, 1200); } catch (e) { /* ignore */ }
     if (location.hash === '#homecue') openHC('chat');
     try { const c = await api('/api/catalog'); if (c.items && c.items.length) catalog = c.items; } catch (e) { /* keep built-in list */ }

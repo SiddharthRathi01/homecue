@@ -9,7 +9,7 @@ from pathlib import Path
 
 PRIMARY = os.environ.get("HOMECUE_MODEL", "@cf/google/gemma-4-26b-a4b-it")
 FALLBACK = os.environ.get("HOMECUE_FALLBACK_MODEL", "@cf/meta/llama-3.3-70b-instruct-fp8-fast")
-TIMEOUT = float(os.environ.get("HOMECUE_TIMEOUT", "16"))
+TIMEOUT = float(os.environ.get("HOMECUE_TIMEOUT", "10"))
 
 
 class LLMError(Exception):

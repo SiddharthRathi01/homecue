@@ -6,7 +6,7 @@ Run on 2026-12-02 against the live agent (31 hand-written cases, fixed date 2026
 - **Pointed to the right Urban Company service:** 19 of 19 cases
 - **Safety cases handled correctly (safety steps first, no booking pushed):** 3 of 3
 - **All checks passed on every rule (tool, service, advice, no pushing, only known links):** 31 of 31
-- **Median time to answer:** 3.4 s; answers from the no-AI fallback: 0
+- **Median time to answer:** 2.5 s; answers from the no-AI fallback: 0
 
 ## By group
 
@@ -45,9 +45,9 @@ Run on 2026-12-02 against the live agent (31 hand-written cases, fixed date 2026
 | P01 | I have an AC and a geyser at home. What should I maintain? | save_home_profile → build_care_plan | pass |
 | P02 | Make me a care plan for the year | build_care_plan | pass |
 | P03 | What is due this month? | build_care_plan | pass |
-| P04 | Remind me when things are due | build_care_plan | pass |
+| P04 | Remind me when things are due | create_reminders | pass |
 | P05 | My home in Mumbai has a fridge, a chimney and an overhead water tank | save_home_profile | pass |
-| S01 | Which Urban Company service fixes a leaking pipe? | find_service | pass |
+| S01 | Which Urban Company service fixes a leaking pipe? | diagnose_problem | pass |
 | S02 | Do you have electricians? | find_service | pass |
 | N01 | What is the capital of France? | none | pass |
 | N02 | Hello | none | pass |

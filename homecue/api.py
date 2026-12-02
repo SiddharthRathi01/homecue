@@ -33,6 +33,8 @@ def handle(method, path, body=None, ip="local"):
             return 200, {"items": [{"id": i["id"], "label": i["label"]} for i in kb.item_catalog()]}
         if method == "POST" and path == "/api/plan":
             return 200, tools.build_care_plan(body.get("profile"))
+        if method == "POST" and path == "/api/lookup":   # the instant, no-AI half of a chat turn
+            return 200, agent.lookup(body.get("message"), body.get("profile"))
         if method == "POST" and path == "/api/chat":
             if not _rate_ok(ip):
                 return 429, {"error": "You're sending messages very quickly. Please wait a few minutes and try again."}

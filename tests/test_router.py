@@ -1,0 +1,52 @@
+"""Tests for the fast path: the no-AI half of a chat turn (which tool runs, and that it runs in code)."""
+import sys
+import time
+import unittest
+from datetime import date
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from homecue import agent  # noqa: E402
+
+TODAY = date(2026, 12, 2)
+HOME = {"items": [{"id": "ac", "last_serviced": None}, {"id": "ro", "last_serviced": None}], "city": "Pune"}
+
+
+def route(message, profile=None):
+    return agent.lookup(message, profile, TODAY)["route"]
+
+
+class FastPath(unittest.TestCase):
+    def test_problems_go_to_the_problem_helper(self):
+        self.assertEqual(route("My AC is not cooling"), "diagnose_problem")
+        self.assertEqual(route("My tap is leaking, who can fix it?"), "diagnose_problem")
+
+    def test_emergencies_run_the_safety_check_first(self):
+        r = agent.lookup("There is a gas smell in my kitchen", None, TODAY)
+        self.assertEqual(r["route"], "diagnose_problem")
+        self.assertTrue(r["tools_used"][0]["forced"])
+        self.assertTrue(r["ui"]["diagnosis"]["safety_issue"])
+
+    def test_plan_and_reminder_questions_need_a_saved_home(self):
+        self.assertEqual(route("What should I maintain this month?", HOME), "build_care_plan")
+        self.assertEqual(route("Remind me when things are due", HOME), "create_reminders")
+        self.assertIsNone(route("What should I maintain this month?"))   # nothing saved: the AI asks to set up
+
+    def test_service_questions_go_to_the_service_matcher(self):
+        self.assertEqual(route("Do you have carpenters?"), "find_service")
+        self.assertEqual(route("Which service fixes a TV?"), "find_service")
+
+    def test_the_ai_decides_when_it_is_not_obvious(self):
+        self.assertIsNone(route("Hello"))
+        self.assertIsNone(route("I have an AC and a geyser in my flat in Pune"))   # describing the home: save_home_profile
+        self.assertIsNone(route("My AC was last serviced in March 2026", HOME))
+
+    def test_it_is_instant(self):
+        t = time.time()
+        for _ in range(20):
+            agent.lookup("My AC is not cooling", None, TODAY)
+        self.assertLess((time.time() - t) / 20, 0.15)   # well under a tenth of a second per lookup
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=1)

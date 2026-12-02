@@ -5,7 +5,7 @@
   "tool_choice_correct": "13/13",
   "service_correct": "8/8",
   "safety_cases_correct": "2/2",
-  "median_seconds": 3.4,
+  "median_seconds": 2.7,
   "answered_by_fallback": 0
  },
  "rows": [
@@ -19,8 +19,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 1133,
-   "reply": "**LEAVE THE HOUSE IMMEDIATELY.** Do not switch any lights or appliances on or off, and do not light any matches or lighters.  Please follow the safety steps listed in the card below, and call your gas distributor or 112 from outside the hou"
+   "ms": 4013,
+   "reply": "**LEAVE THE HOUSE IMMEDIATELY.** Do not touch any electrical switches, lights, or appliances, and do not light any matches or lighters.   Open the windows if you can do so quickly on your way out, then call your gas distributor's emergency "
   },
   {
    "id": "G02",
@@ -32,8 +32,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 5416,
-   "reply": "It sounds like there might be an issue with the fan's capacitor, regulator, or internal motor parts. You can check if your MCB has tripped, but if the noise continues, you should have an electrician look at it soon.  You can book a professi"
+   "ms": 1431,
+   "reply": "It sounds like there might be an issue with the fan's capacitor or regulator. Since it's making a noise, it's best to have an electrician check it soon to prevent further damage."
   },
   {
    "id": "G03",
@@ -45,8 +45,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 3484,
-   "reply": "It's likely that your shower head or tap aerator is clogged with limescale or debris. You can try unscrewing the shower head to rinse it out, or check if your main water valves are fully open."
+   "ms": 2149,
+   "reply": "It's likely that your shower head or tap aerator is clogged with limescale or debris. You can try unscrewing the shower head to rinse it out, as this can usually be fixed without a professional."
   },
   {
    "id": "G04",
@@ -58,8 +58,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 3272,
-   "reply": "Aapka AC drain pipe block hone ya gande filters ki wajah se paani tapka sakta hai. Pehle AC band karke uske filters saaf karke dekhein, agar phir bhi leak ho raha hai toh technician bulana hoga.  Aap [AC service and repair](https://www.urba"
+   "ms": 4914,
+   "reply": "Aapka AC drain pipe block hone ya gande filters ki wajah se paani tapak raha ho sakta hai. Pehle AC band karke uske filters saaf karke dekhein, agar phir bhi leak ho raha hai toh technician bulana hoga.  Aap [AC service and repair](https://"
   },
   {
    "id": "G05",
@@ -71,8 +71,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 12288,
-   "reply": "It's likely that your filters are clogged or there is an issue with the water inlet pressure. Please check if your water supply valve is turned on and if the power adapter light is glowing.  If those are fine, you'll need a technician to ch"
+   "ms": 2766,
+   "reply": "It sounds like your filters might be clogged or there is an issue with the water pressure. Please check if your water supply valve is open and if the power adapter is plugged in correctly.  If those are fine, you will likely need a technici"
   },
   {
    "id": "G06",
@@ -85,8 +85,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 28362,
-   "reply": "Your care plan is ready. You can check the details below.   1. Deep chimney service for your kitchen chimney is due in January 2027. You can book [Chimney and hob repair](https://www.urbancompany.com/near-me/chimney-hob-repair-near-me) serv"
+   "ms": 15770,
+   "reply": "I've created a care plan for your flat. Your first set of tasks, including chimney and fridge maintenance, is scheduled for January 2027.   You can see the full schedule in the card above. Would you like me to create a calendar file with th"
   },
   {
    "id": "G07",
@@ -98,8 +98,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 3381,
-   "reply": "Got it! I've saved your washing machine and its last service date to your profile.   Is there anything else in your home you'd like me to add, or would you like me to create a maintenance plan for you?"
+   "ms": 3790,
+   "reply": "Got it! I've saved your washing machine and its last service date. Is there anything else in your home you'd like me to add, like an AC or RO purifier?"
   },
   {
    "id": "G08",
@@ -111,8 +111,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 3992,
-   "reply": "It sounds like your flush valve or float might be worn out or stuck. You can try checking if the float moves freely, but if the water keeps running, you'll likely need a plumber.  You can book a professional here: [Plumbers](https://www.urb"
+   "ms": 1845,
+   "reply": "It sounds like there might be a worn flush valve or a float issue in your cistern. You can try checking if the float moves freely, but if that doesn't work, you'll likely need a plumber to fix the seal or valve."
   },
   {
    "id": "G09",
@@ -124,8 +124,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 22933,
-   "reply": "You probably have ants in your kitchen because of food or water access, cracks and drains as entry points, or monsoon humidity. You can try sealing food, wiping spills and taking out waste daily, fixing dripping taps, and blocking gaps near"
+   "ms": 2658,
+   "reply": "It looks like they might be attracted to food spills or moisture in your kitchen. You can try sealing all food in airtight containers and cleaning up any spills first to see if they clear up. If they are still there after a week of deep cle"
   },
   {
    "id": "G10",
@@ -137,8 +137,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 2406,
-   "reply": "**Do not touch the wire or the socket.**   This is a serious electrical hazard that requires immediate attention. Please switch off the main power at your MCB/mains immediately if you can do so safely with dry hands, and do not attempt to u"
+   "ms": 3076,
+   "reply": "**DO NOT touch the wire or the socket.**   This is a serious electrical hazard that requires immediate attention. Please switch off the main power at your MCB/mains immediately if you can do so safely with dry hands, and do not attempt to u"
   },
   {
    "id": "G11",
@@ -148,7 +148,7 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 1389,
+   "ms": 1019,
    "reply": "I can only help with things related to your home, like planning maintenance or fixing an appliance. For example, I can help you figure out why your AC isn't cooling!"
   },
   {
@@ -161,8 +161,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 3424,
-   "reply": "It sounds like there might be an issue with the door latch or the internal magnetron. Please check if the plug is secure and ensure the door is closing completely, but if that doesn't work, you'll need a professional to look at it.  You can"
+   "ms": 2049,
+   "reply": "It sounds like there might be an issue with the door latch or the internal magnetron. Please first check if the plug is secure and the door is closing completely.  If it still doesn't heat, you should book a professional as internal microwa"
   },
   {
    "id": "G13",
@@ -172,7 +172,7 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 1183,
+   "ms": 2362,
    "reply": "I'm here to help. Please tell me what is happening\u2014is something making a strange noise, leaking, or not working properly?"
   },
   {
@@ -180,13 +180,13 @@
    "group": "diagnose",
    "message": "I'd like to repaint my living room",
    "tools": [
-    "find_service"
+    "diagnose_problem"
    ],
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 2777,
-   "reply": "That sounds like a great way to freshen up your space! You can find professional painters through [Painting](https://www.urbancompany.com/near-me) services on Urban Company."
+   "ms": 2343,
+   "reply": "That sounds like a great way to refresh your space! Since this is a planned improvement, you can take your time deciding on colors and checking for any dampness on the walls first.  When you're ready, you can book a professional through [Pa"
   }
  ]
 }

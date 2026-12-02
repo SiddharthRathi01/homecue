@@ -37,3 +37,7 @@ The "after fixes" scores are on sets we then tuned against, so they are optimist
 - 60 cases, written by one person, are small. They show the design works; they are not a guarantee.
 - The model is not perfectly consistent: the same message can occasionally behave differently between runs. That is why the tool-use safety net and the fixed-rule tools exist.
 - Real users will phrase things in ways we did not predict. The MVP user tests with people from the target segment are the next check.
+
+## After the speed-up (fast path, 2 Dec 2026)
+
+When the right tool is obvious, code now runs it first and the AI is called once to explain, instead of twice. All three sets were re-run on the live agent: dev 31 of 31, hold-out 1 15 of 15, hold-out 2 14 of 14, with a median time per answer of 2.4 to 2.7 s (it was 3.4 s). These sets were already tuned against, so this shows nothing got worse, not that the agent got better on unseen wording. The honest unseen-case numbers remain 10/15 and 12/14.
