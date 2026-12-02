@@ -23,6 +23,8 @@ The AI model reads each message and **chooses which tool to use**. The tools are
 | `find_service` | Finds the matching Urban Company page from a fixed list | **Fixed list** |
 | `create_reminders` | Offers a calendar file for the plan | Fixed code |
 
+The app opens on a concept Urban Company-style home screen (a mock-up, not connected to any real account). A floating HomeCue button at the bottom right opens the AI planner, which has Chat, My plan and My home tabs.
+
 Safeguards:
 
 - **Safety first, in code.** Gas and electrical emergencies are detected by patterns before the model answers, and always get the safety steps first. HomeCue never advises opening gas, electrical or sealed parts.

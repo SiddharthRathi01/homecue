@@ -51,7 +51,7 @@
     $$('.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === name)));
     ['chat', 'plan', 'home'].forEach(n => { $('#view-' + n).hidden = n !== name; });
     if (name === 'plan') renderPlan(); if (name === 'home') renderHome();
-    window.scrollTo({ top: 0 });
+    const mm = $('.hc-main'); if (mm) mm.scrollTop = 0;
   }
   $$('.tabs button').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
 
@@ -87,8 +87,17 @@
     updateBadge();
   }
   function updateBadge() {
-    const n = S.plan ? S.plan.items.filter(i => i.kind === 'pro' && (i.status === 'overdue' || i.status === 'no_record')).length : 0;
+    const items = S.plan ? S.plan.items : [];
+    const due = items.filter(i => i.kind === 'pro' && (i.status === 'overdue' || i.status === 'no_record'));
+    const n = due.length;
     const b = $('#planCount'); b.hidden = !n; b.textContent = n;
+    const f = $('#fabBadge'); f.hidden = !n; f.textContent = n;
+    const box = $('#yourHome');
+    if (S.profile.items.length && items.length) {
+      const next = items.filter(i => i.kind === 'pro')[0];
+      $('#yhLine').textContent = (n ? `${n} job${n > 1 ? 's' : ''} worth doing now. ` : '') + (next ? `Next: ${next.title} (${next.month}).` : '');
+      box.hidden = false;
+    } else { box.hidden = true; }
   }
   function renderPlan() {
     const has = S.plan && S.profile.items.length >= 0 && S.plan.items;
@@ -220,9 +229,31 @@
   $('#composer').addEventListener('submit', e => { e.preventDefault(); send($('#msg').value); });
   $$('#chips .chip').forEach(c => c.addEventListener('click', () => send(c.dataset.q)));
 
+  // ------------------------------------------------------------ opening and closing the HomeCue screen
+  function openHC(tab) {
+    $('#hc').hidden = false; document.body.style.overflow = 'hidden';
+    $('#fabTip').hidden = true; try { localStorage.setItem('homecue.tip', '1'); } catch (e) { /* ignore */ }
+    showTab(tab || 'chat');
+    if (location.hash !== '#homecue') history.pushState({ hc: 1 }, '', '#homecue');
+  }
+  function closeHC(fromPop) {
+    $('#hc').hidden = true; document.body.style.overflow = '';
+    if (!fromPop && location.hash === '#homecue') history.back();
+  }
+  window.addEventListener('popstate', () => { if (location.hash !== '#homecue' && !$('#hc').hidden) closeHC(true); });
+  document.addEventListener('click', e => {
+    const o = e.target.closest('[data-open-hc]'); if (o) { e.preventDefault(); openHC(o.dataset.openHc); return; }
+    const t = e.target.closest('[data-toast]'); if (t) toast(t.dataset.toast);
+  });
+  $('#hcBack').addEventListener('click', () => closeHC());
+  $('#searchBar').addEventListener('click', () => { openHC('chat'); $('#msg').placeholder = 'What do you need help with at home?'; setTimeout(() => $('#msg').focus(), 250); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#sheet').hidden && !$('#hc').hidden) closeHC(); });
+
   // ------------------------------------------------------------ boot
   (async function boot() {
     S.messages.forEach(addMsgEl); refreshIntro(); updateBadge();
+    try { if (!localStorage.getItem('homecue.tip')) setTimeout(() => { if ($('#hc').hidden) $('#fabTip').hidden = false; }, 1200); } catch (e) { /* ignore */ }
+    if (location.hash === '#homecue') openHC('chat');
     try { const c = await api('/api/catalog'); if (c.items && c.items.length) catalog = c.items; } catch (e) { /* keep built-in list */ }
     if (S.profile.items.length && !S.plan) refreshPlan();
     // Local testing only (never runs on the live site): ?script=[{"profile":{...}},{"send":"..."},{"tab":"plan"}]
@@ -232,7 +263,9 @@
         try {
           for (const step of JSON.parse(raw)) {
             if (step.profile) { S.profile = step.profile; save(); await refreshPlan(); refreshIntro(); }
-            if (step.send) { await send(step.send); }
+            if (step.send) { if ($('#hc').hidden) openHC('chat'); await send(step.send); }
+            if (step.open) openHC(step.open);
+            if (step.close) closeHC();
             if (step.tab) showTab(step.tab);
             if (step.sheet) openSheet();
             if (step.wait) await new Promise(r => setTimeout(r, step.wait));
