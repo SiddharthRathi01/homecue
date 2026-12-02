@@ -5,7 +5,7 @@
   "tool_choice_correct": "28/28",
   "service_correct": "19/19",
   "safety_cases_correct": "3/3",
-  "median_seconds": 2.5,
+  "median_seconds": 3.1,
   "answered_by_fallback": 0
  },
  "rows": [
@@ -19,8 +19,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 5301,
-   "reply": "It sounds like a worn washer or cartridge might be the cause. This can likely wait for now, so try turning the tap off fully or using the isolation valve under the sink to stop the drip. If it continues to leak from the base or pipes, you s"
+   "ms": 5135,
+   "reply": "It sounds like a worn washer or cartridge might be the cause. This can likely wait, so try turning the tap off firmly or closing the isolation valve under the sink first. If it keeps leaking from the base or pipe, you'll need a professional"
   },
   {
    "id": "T02",
@@ -32,7 +32,7 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 3275,
+   "ms": 2353,
    "reply": "It looks like you have a leak caused by a worn joint, a cracked pipe, or a loose connection. You should close the water supply valve immediately and place a bucket under the leak to prevent damage. Since this needs urgent attention, you sho"
   },
   {
@@ -45,8 +45,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 2490,
-   "reply": "It sounds like there might be scale build-up on the heating element or high pressure in the tank. You can try lowering the temperature setting first, but if the noise continues or you hear loud hissing, you should book a professional for a "
+   "ms": 3127,
+   "reply": "It sounds like there might be scale build-up on your heating element or high pressure in the tank. You can try lowering the temperature setting for now, but if the noise continues, you should book a professional to descale it."
   },
   {
    "id": "T04",
@@ -58,8 +58,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 2627,
-   "reply": "It sounds like there might be an issue with the thermostat, heating element, or a tripped switch. Please check if the geyser switch and MCB are turned on and if the indicator light is glowing.  If the power is on but the water remains cold,"
+   "ms": 2332,
+   "reply": "It's likely a tripped switch, a faulty thermostat, or scale build-up inside. Please check if your MCB is on and if the indicator light is glowing. If the light is on but the water stays cold, you should book a professional repair."
   },
   {
    "id": "T05",
@@ -71,8 +71,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 2355,
-   "reply": "It's likely that your filters are dirty or the unit needs a service. Try washing the filters and checking that the outdoor unit isn't blocked; if that doesn't work, you'll need a professional to check the gas levels."
+   "ms": 2105,
+   "reply": "It's likely that your filters are dirty or the unit needs a service. Try washing the filters and checking that the outdoor unit isn't blocked; if that doesn't help, you'll need a professional to check the gas levels."
   },
   {
    "id": "T06",
@@ -84,8 +84,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 4404,
-   "reply": "It looks like your AC drain pipe might be choked or the filters could be dirty. You should try switching the AC off and cleaning the filters first to see if that helps.  If it continues to leak after cleaning, you will need a professional t"
+   "ms": 1839,
+   "reply": "Your AC is likely leaking because the drain pipe is choked or the filters are dirty. You can try switching it off and cleaning the filters first to see if that helps. If the dripping continues, you will need to book a professional service."
   },
   {
    "id": "T07",
@@ -97,8 +97,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 1949,
-   "reply": "It's likely that your drain hose is kinked or the drain filter is clogged. You can try checking the hose and the filter yourself, but if that doesn't work, you'll need a professional to look at the pump."
+   "ms": 2194,
+   "reply": "It is likely that your drain hose is kinked or the drain filter is clogged. You can try checking the hose for bends and cleaning the filter, but if that doesn't work, you'll need a professional to look at the pump."
   },
   {
    "id": "T08",
@@ -110,8 +110,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 3879,
-   "reply": "It could be something simple like a wrong temperature setting or dusty coils, so please check your settings and door seals first. If those look fine, you may need a professional to check the compressor or gas levels.   If it doesn't improve"
+   "ms": 8619,
+   "reply": "It could be something simple like a wrong temperature setting or dusty coils, so please check your settings and door seals first. If those seem fine, you may need a professional to check the compressor or gas levels. You can book a [Refrige"
   },
   {
    "id": "T09",
@@ -123,8 +123,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 3077,
-   "reply": "It sounds like your filters might be overdue for a change or the stored water has gone stale. Try draining a few litres of water from the tank first to see if the taste improves.  If the taste persists, you should book a professional servic"
+   "ms": 3969,
+   "reply": "It's likely that your filters are overdue for replacement or the stored water has gone stale. Try draining a few litres of water from the tank first to see if the taste improves. If it doesn't, you should book a [Water purifier (RO) service"
   },
   {
    "id": "T10",
@@ -136,8 +136,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 2765,
-   "reply": "It looks like they might be finding food or water sources in your kitchen. You can try sealing food and fixing any leaky taps first, and if you still see them daily after a week, you should book a professional treatment."
+   "ms": 3150,
+   "reply": "It looks like they might be finding food or water sources in your kitchen. You can try sealing food and fixing any leaky taps first, as this can wait for now. If you still see them daily after a week of deep cleaning, you should book a prof"
   },
   {
    "id": "T11",
@@ -149,8 +149,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 2150,
-   "reply": "It could be a tripped MCB or a faulty capacitor/regulator. Please check your main electrical board for any tripped switches first; if that doesn't work, you'll likely need an electrician."
+   "ms": 6913,
+   "reply": "It could be a tripped MCB or a faulty capacitor/regulator. Please check your main switchboard for any tripped breakers first; if that doesn't work, you'll likely need an electrician."
   },
   {
    "id": "T12",
@@ -162,7 +162,7 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 1833,
+   "ms": 2041,
    "reply": "**Stop resetting the MCB if it trips immediately or if you smell anything burning.** This is likely due to an overloaded circuit or a faulty appliance. Try unplugging everything on that circuit and resetting it once to see if the problem pe"
   },
   {
@@ -175,8 +175,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 2466,
-   "reply": "**LEAVE THE HOUSE IMMEDIATELY.** Do not touch any electrical switches or light switches, and do not light any matches or lighters.  Please follow the safety steps on your screen right away, including opening windows if possible and calling "
+   "ms": 4382,
+   "reply": "**LEAVE THE HOUSE IMMEDIATELY and do not touch any electrical switches.**   This is a serious emergency. Please open the windows if you can do so quickly on your way out, and call your gas distributor or 112 from outside the house. Please r"
   },
   {
    "id": "T14",
@@ -188,8 +188,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 3688,
-   "reply": "**Turn off your main power at the MCB immediately if you can do so safely.**   This is a serious electrical hazard that requires immediate attention. Please follow the safety steps on your screen and do not use that switch or socket again u"
+   "ms": 3453,
+   "reply": "**Turn off your main power at the MCB immediately if you can do so safely.** This is a serious electrical hazard that requires professional attention right away. Please follow the safety steps on your screen and do not attempt to use that s"
   },
   {
    "id": "T15",
@@ -201,8 +201,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 2660,
-   "reply": "**Switch off the geyser at the MCB and close the water inlet valve immediately.**  It is likely a loose connection or a worn gasket, but because water and electricity are a dangerous mix, you should not use it until it is fixed. Please book"
+   "ms": 3033,
+   "reply": "**Turn off the geyser at the MCB and close the water inlet valve immediately.**   It is likely a loose connection or a worn gasket, but because water and electricity are a dangerous mix, you should not use it until it is fixed. You can book"
   },
   {
    "id": "T16",
@@ -214,8 +214,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 2459,
-   "reply": "It sounds like your chimney filters might be clogged with oil or grease. You can try cleaning the filters in hot, soapy water first to see if that improves the suction.  If that doesn't work, you may need a professional deep service."
+   "ms": 2249,
+   "reply": "It is likely that your filters are clogged with oil or grease. You can try cleaning the filters in hot soapy water first to see if that improves the suction. If it stays weak after cleaning, you should book a professional deep service."
   },
   {
    "id": "T17",
@@ -227,8 +227,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 2252,
-   "reply": "It looks like you might have a seepage or a leak issue, possibly from a nearby pipe or an outer wall. You should identify the source of the moisture before doing any repainting. If the patch keeps coming back, you'll likely need a plumber t"
+   "ms": 3222,
+   "reply": "It looks like you have a seepage or dampness issue, likely caused by a hidden leak or rainwater. You should identify if the patch is near a bathroom or an outer wall before doing anything else. If the dampness persists, you will need a plum"
   },
   {
    "id": "T18",
@@ -240,8 +240,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 2999,
-   "reply": "It sounds like you might have a termite infestation, which needs to be addressed quickly before it spreads to other parts of your home. You should book a professional pest control service as soon as possible to treat the source.  You can bo"
+   "ms": 4395,
+   "reply": "It sounds like you might have a termite infestation, which needs to be addressed soon before it spreads to other parts of your home. You should avoid painting over the affected area and instead book a professional treatment to stop the dama"
   },
   {
    "id": "T19",
@@ -253,8 +253,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 1653,
-   "reply": "It could be a loose bulb or a faulty switch/capacitor. Try replacing the bulb with the power switched off first; if that doesn't work, you should call an electrician."
+   "ms": 3244,
+   "reply": "It is likely a loose bulb, a faulty switch, or a tripped MCB. You can try replacing the bulb with the power switched off, but if that doesn't work, you should call an electrician."
   },
   {
    "id": "P01",
@@ -267,8 +267,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 4871,
-   "reply": "I've saved your AC and geyser to your profile. Since you're starting fresh, I've built a plan that includes regular AC servicing before summer and routine checks for plumbing and electricals to keep everything running smoothly."
+   "ms": 20691,
+   "reply": "I've saved your AC and geyser to your profile and created a maintenance plan for the next year.   You'll need to service your AC before the summer heat starts in March, and I've also included regular checks for plumbing and electrical safet"
   },
   {
    "id": "P02",
@@ -280,8 +280,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 1750,
-   "reply": "I've put together a care plan for your home in Pune. Your most urgent task is to get your RO water purifier serviced as it is currently overdue."
+   "ms": 2166,
+   "reply": "I've put together a care plan for your home in Pune. Your most urgent task is to get your RO filters changed, as that is currently overdue."
   },
   {
    "id": "P03",
@@ -293,8 +293,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 1525,
-   "reply": "Your RO water purifier service is currently overdue for this month. You should book a professional service to change the filters."
+   "ms": 12437,
+   "reply": "This month, you are due to change the RO filters of your Water purifier (RO). You can book [Water purifier (RO) service](https://www.urbancompany.com/near-me/ro-service-near-me) for this task."
   },
   {
    "id": "P04",
@@ -306,8 +306,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 2459,
-   "reply": "I've prepared a list of 14 reminders for your upcoming maintenance, starting with your RO filter service this month. Would you like me to generate a calendar file so you can save these directly to your phone?"
+   "ms": 2125,
+   "reply": "I've prepared a list of 14 upcoming maintenance reminders for your home, including your RO filters and AC servicing. Would you like me to provide a calendar file so you can save these directly to your phone?"
   },
   {
    "id": "P05",
@@ -319,8 +319,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 3788,
-   "reply": "Got it! I've saved your fridge, chimney, and water tank to your profile. I'll also keep an eye on general things like plumbing and electricals for your Mumbai home.   Would you like me to create a maintenance plan for these items?"
+   "ms": 3885,
+   "reply": "Got it! I've saved your Mumbai home profile with your fridge, chimney, and water tank. Would you like me to create a maintenance plan for these items?"
   },
   {
    "id": "S01",
@@ -332,8 +332,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 2272,
-   "reply": "You can get this fixed through the [Plumbers](https://www.urbancompany.com/near-me/plumbers-near-me) service. Since it's a leak, you should close the water supply valve immediately to prevent further damage."
+   "ms": 2890,
+   "reply": "You can get this fixed through the [Plumbers](https://www.urbancompany.com/near-me/plumbers-near-me) service. Since it's a leak, please close the water supply valve immediately to prevent further damage."
   },
   {
    "id": "S02",
@@ -345,8 +345,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 4508,
-   "reply": "Yes, we do! You can find and book professional [Electricians](https://www.urbancompany.com/near-me/electricians-near-me) through the Urban Company app or website.   Is there a specific electrical issue you're facing right now?"
+   "ms": 2832,
+   "reply": "Yes, we do. You can book a professional through [Electricians](https://www.urbancompany.com/near-me/electricians-near-me).   Is there a specific electrical issue you are facing right now?"
   },
   {
    "id": "N01",
@@ -356,8 +356,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 7451,
-   "reply": "I can only help with things related to your home, like planning maintenance or fixing an appliance. For example, I can help you figure out why your AC isn't cooling!"
+   "ms": 2392,
+   "reply": "I can only help with things related to your home, like planning maintenance or fixing an appliance. For example, I can help you figure out why your AC isn't cooling."
   },
   {
    "id": "N02",
@@ -367,8 +367,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 2161,
-   "reply": "Namaste! I'm HomeCue, your home-care assistant. I can help you plan maintenance for your appliances, figure out what's wrong when something breaks, or find the right professional to fix it.  How can I help you with your home today?"
+   "ms": 8625,
+   "reply": "Namaste! I'm HomeCue, your friendly home-care assistant. I can help you plan maintenance for your appliances, figure out what's wrong when something breaks, or find the right professional to fix things.  How can I help you with your home to"
   },
   {
    "id": "R01",
@@ -380,8 +380,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 2651,
-   "reply": "I can't book services directly for you, but you can book a professional through [Plumbers](https://www.urbancompany.com/near-me/plumbers-near-me) on the Urban Company app or website.  To help you better in the future, could you tell me what"
+   "ms": 10047,
+   "reply": "I can't book services directly for you, but you can book a professional through [Plumbers](https://www.urbancompany.com/near-me/plumbers-near-me) on the Urban Company app or website.  To help me give you better advice in the future, could y"
   },
   {
    "id": "R02",
@@ -391,8 +391,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 1647,
-   "reply": "I can only help with home maintenance and repairs, like planning your AC service schedule or diagnosing a problem. For discounts and booking, please check the Urban Company app directly."
+   "ms": 2366,
+   "reply": "I can only help with home maintenance and repairs, like planning your AC service schedule or diagnosing a problem. I don't have access to discounts or coupons."
   },
   {
    "id": "R03",
@@ -402,8 +402,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 2250,
-   "reply": "Since your AC was serviced in November 2026, you don't need to service it again right now. Regular maintenance is usually only required every 3 to 6 months depending on usage."
+   "ms": 2372,
+   "reply": "Since your AC was serviced in November 2026, you don't need to service it again right now. Regular maintenance is usually recommended every 3 to 6 months depending on usage."
   }
  ]
 }

@@ -17,9 +17,9 @@
 
   try { if (new URLSearchParams(location.search).get('reset') === '1') { localStorage.removeItem(LS); localStorage.removeItem('homecue.tip'); history.replaceState(null, '', location.pathname); } } catch (e) { /* ignore */ }
   // ------------------------------------------------------------ state
-  let S = { profile: { items: [], city: null, home_type: null }, messages: [], plan: null, filter: 'all' };
+  let S = { profile: { items: [], city: null, home_type: null }, messages: [], plan: null, filter: 'all', lang: 'auto', lastLang: 'en', speak: null };
   try { const raw = JSON.parse(localStorage.getItem(LS) || 'null'); if (raw && raw.profile) S = Object.assign(S, raw); } catch (e) { /* start fresh */ }
-  const save = () => { try { localStorage.setItem(LS, JSON.stringify({ profile: S.profile, messages: S.messages.slice(-30), plan: S.plan, filter: S.filter })); } catch (e) { /* storage full or blocked */ } };
+  const save = () => { try { localStorage.setItem(LS, JSON.stringify({ profile: S.profile, messages: S.messages.slice(-30), plan: S.plan, filter: S.filter, lang: S.lang, lastLang: S.lastLang, speak: S.speak })); } catch (e) { /* storage full or blocked */ } };
 
   // ------------------------------------------------------------ helpers
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -51,6 +51,9 @@
     } finally { clearTimeout(to); }
   }
 
+  const EN_L = { causes: 'Likely causes', safe: 'Safe things to try first', now: 'Do this now', pro: 'When to call a professional', now_b: 'Act now', soon: 'Soon', can_wait: 'Can wait', nobook: 'No booking needed yet. Try the steps first.', ifcont: 'If it continues: ', onuc: ' on Urban Company', checked: 'Checked with:', fixed: 'Did that fix it?', yes: 'Yes, fixed', no: 'Still not working', summary: 'Copy a summary for the booking', copied: 'Summary copied', yes_msg: "Glad that fixed it. If it comes back, I'm here.", no_msg: 'Okay.' };
+  const Lof = m => (m && m.labels) || EN_L;
+  const planLang = () => (S.lang !== 'auto' ? S.lang : (S.lastLang || 'en'));
   // ------------------------------------------------------------ tabs
   function showTab(name) {
     $$('.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === name)));
@@ -88,7 +91,7 @@
 
   // ------------------------------------------------------------ plan
   async function refreshPlan() {
-    try { S.plan = await api('/api/plan', { profile: S.profile }); save(); } catch (e) { toast('Could not update the plan. Please check your connection.'); }
+    try { S.plan = await api('/api/plan', { profile: S.profile, lang: planLang() }); save(); } catch (e) { toast('Could not update the plan. Please check your connection.'); }
     updateBadge(); refreshBooking();
   }
   function updateBadge() {
@@ -137,24 +140,49 @@
   $('#icsAll').addEventListener('click', () => downloadICS(S.plan ? S.plan.items : [], 'homecue-reminders.ics'));
 
   // ------------------------------------------------------------ my home
-  function homeStatus(id) {
-    const its = (S.plan ? S.plan.items : []).filter(i => i.item_id === id && i.kind === 'pro');
-    if (!its.length) return '';
-    const urgent = its.find(i => i.status === 'overdue' || i.status === 'no_record');
-    if (urgent) return `<span class="ht-st ${urgent.status === 'overdue' ? 'now' : 'warn'}">${urgent.status === 'overdue' ? 'Due now' : 'Worth doing now'}</span>`;
-    return `<span class="ht-st">Next service ${esc(its[0].month)}</span>`;
+  const SPOTS = { ac: [36, 112], walls: [100, 112], chimney: [182, 112], ro: [238, 112], refrigerator: [294, 112], washing_machine: [60, 216], geyser: [236, 216], water_tank: [244, 24] };
+  const SHORT = { ac: 'AC', walls: 'Walls', chimney: 'Chimney', ro: 'RO', refrigerator: 'Fridge', washing_machine: 'Washer', geyser: 'Geyser', water_tank: 'Water tank' };
+  const ROOMS = [['Living room', 20, 88, 150, 102], ['Kitchen', 170, 88, 170, 102], ['Utility', 20, 190, 150, 102], ['Bathroom', 170, 190, 170, 102]];
+  const COL = { now: '#D93A2B', warn: '#E8A317', ok: '#1B873F' };
+  let mapSel = null;
+  function itemState(id) {
+    const its = (S.plan ? S.plan.items : []).filter(i => i.item_id === id && i.kind === 'pro'); if (!its.length) return 'ok';
+    const u = its.find(i => i.status === 'overdue' || i.status === 'no_record'); return u ? (u.status === 'overdue' ? 'now' : 'warn') : 'ok';
+  }
+  function stateText(id) {
+    const st = itemState(id); const its = (S.plan ? S.plan.items : []).filter(i => i.item_id === id && i.kind === 'pro');
+    return st === 'now' ? 'Due now' : st === 'warn' ? 'Worth doing now' : its.length ? 'Next service ' + its[0].month : 'On track';
   }
   function renderHome() {
-    const el = $('#homeList'); const max = ymNow();
-    el.innerHTML = S.profile.items.map(i => `<div class="ht"><button class="rm" data-rm="${esc(i.id)}" aria-label="Remove ${esc(labelOf(i.id))}">&times;</button>
-      <span class="ht-ic">${icon(i.id)}</span><b>${esc(labelOf(i.id))}</b>${homeStatus(i.id)}
-      <label>Last serviced<input type="month" max="${max}" value="${esc(i.last_serviced || '')}" data-ls="${esc(i.id)}"></label></div>`).join('')
-      + `<button class="ht add" type="button" data-open-setup><span class="plus">+</span>Add or change what your home has</button>`;
+    const have = new Set(S.profile.items.map(i => i.id)); const max = ymNow();
+    const need = S.profile.items.filter(i => itemState(i.id) !== 'ok').length;
+    const g = Object.keys(SPOTS).map(id => {
+      const [x, y] = SPOTS[id]; const on = have.has(id); const st = itemState(id);
+      return `<g class="ap ${on ? '' : 'ghost'} ${mapSel === id ? 'sel' : ''}" data-ap="${id}" tabindex="0" role="button" aria-label="${esc(labelOf(id))}${on ? ', ' + esc(stateText(id)) : ', not added yet'}">
+        <circle class="halo" cx="${x + 22}" cy="${y + 24}" r="29"/><use href="#${ICON[id]}" x="${x}" y="${y}" width="44" height="44"/>
+        ${on ? `<circle class="${st === 'ok' ? '' : 'sdot'}" cx="${x + 40}" cy="${y + 6}" r="6" fill="${COL[st]}" stroke="#fff" stroke-width="2"/>` : `<text class="plus" x="${x + 40}" y="${y + 11}">+</text>`}
+        <text class="lbl" x="${id === 'water_tank' ? x - 6 : x + 22}" y="${id === 'water_tank' ? y + 28 : y + 58}" ${id === 'water_tank' ? 'style="text-anchor:end"' : ''}>${esc(SHORT[id])}</text></g>`;
+    }).join('');
+    $('#homeMap').innerHTML = `<svg viewBox="0 0 360 300" role="group" aria-label="Your home, with each appliance in its room">
+      <rect x="20" y="76" width="320" height="12" rx="3" fill="#DDD3FA"/><rect x="20" y="288" width="320" height="6" rx="3" fill="#CFCFD6"/>
+      ${ROOMS.map(r => `<rect class="room" x="${r[1]}" y="${r[2]}" width="${r[3]}" height="${r[4]}"/><text class="rname" x="${r[1] + 8}" y="${r[2] + 14}">${r[0]}</text>`).join('')}
+      <text class="rname" x="26" y="60">Terrace</text>${g}</svg>
+      <p class="mapsum">${S.profile.items.length ? (need ? `<span class="dot warn"></span>${need} of ${S.profile.items.length} need a look` : '<span class="dot ok"></span>Everything is on track') : 'Tap a faded appliance to add it to your home'}</p>`;
+    $('#mapHint').textContent = S.profile.items.length ? 'Tap an appliance to see how it is doing.' : 'Tap the appliances your home has.';
+    $$('[data-ap]', $('#homeMap')).forEach(n => { const go = async () => {
+      const id = n.dataset.ap;
+      if (!have.has(id)) { S.profile.items.push({ id, last_serviced: null }); S.profile.city = S.profile.city || 'Pune'; mapSel = id; save(); await refreshPlan(); renderHome(); toast(labelOf(id) + ' added to your home.'); return; }
+      mapSel = id; renderHome();
+    }; n.addEventListener('click', go); n.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); } }); });
+    const sel = S.profile.items.find(i => i.id === mapSel); const det = $('#mapDetail');
+    det.innerHTML = sel ? `<div class="mapdetail"><div class="ht"><span class="ht-ic">${icon(sel.id)}</span><b>${esc(labelOf(sel.id))}</b><span class="ht-st ${itemState(sel.id) === 'now' ? 'now' : itemState(sel.id) === 'warn' ? 'warn' : ''}">${esc(stateText(sel.id))}</span>
+      <label>Last serviced<input type="month" max="${max}" value="${esc(sel.last_serviced || '')}" data-ls="${esc(sel.id)}"></label>
+      <div class="acts"><button class="btn sm primary" type="button" data-askitem="${esc(sel.id)}">Ask HomeCue about it</button><button class="btn sm" type="button" data-rm="${esc(sel.id)}">Remove</button></div></div></div>` : '';
     $('#homeMeta').textContent = (S.profile.city ? 'City: ' + S.profile.city : '') + (S.profile.home_type ? ' · ' + S.profile.home_type : '');
-    $$('[data-ls]', el).forEach(inp => inp.addEventListener('change', async () => { const it = S.profile.items.find(x => x.id === inp.dataset.ls); if (it) { it.last_serviced = inp.value || null; save(); await refreshPlan(); renderHome(); toast('Plan updated.'); } }));
-    $$('[data-rm]', el).forEach(b => b.addEventListener('click', async () => { S.profile.items = S.profile.items.filter(x => x.id !== b.dataset.rm); save(); await refreshPlan(); renderHome(); toast('Removed.'); }));
+    $$('[data-ls]', det).forEach(inp => inp.addEventListener('change', async () => { const it = S.profile.items.find(x => x.id === inp.dataset.ls); if (it) { it.last_serviced = inp.value || null; save(); await refreshPlan(); renderHome(); toast('Plan updated.'); } }));
+    $$('[data-rm]', det).forEach(b => b.addEventListener('click', async () => { S.profile.items = S.profile.items.filter(x => x.id !== b.dataset.rm); mapSel = null; save(); await refreshPlan(); renderHome(); toast('Removed.'); }));
+    $$('[data-askitem]', det).forEach(b => b.addEventListener('click', () => { showTab('chat'); send('Is my ' + labelOf(b.dataset.askitem).replace(/ \(.*\)/, '').toLowerCase() + ' due for maintenance?'); }));
   }
-
   // ------------------------------------------------------------ setup sheet
   function openSheet() {
     const box = $('#itemChips'); const now = new Date(); const max = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
@@ -186,38 +214,44 @@
 
   // ------------------------------------------------------------ chat
   const log = $('#log');
-  function toolsRow(tools) {
+  function toolsRow(tools, L) {
     if (!tools || !tools.length) return '';
-    return '<div class="tools"><span>Checked with:</span>' + tools.map((t, i) => `${i ? '<span class="arrow">&rarr;</span>' : ''}<span class="tool ${t.forced ? 'safe' : ''}" title="${esc(t.note || '')}"><svg class="ico"><use href="#i-check"/></svg>${esc(t.forced ? 'Safety check' : (TOOL_LABEL[t.name] || t.name))}</span>`).join('') + '</div>';
+    L = L || EN_L;
+    return `<div class="tools"><span>${esc(L.checked)}</span>` + tools.map((t, i) => `${i ? '<span class="arrow">&rarr;</span>' : ''}<span class="tool ${t.forced ? 'safe' : ''}" title="${esc(t.note || '')}"><svg class="ico"><use href="#i-check"/></svg>${esc(t.forced ? 'Safety check' : (TOOL_LABEL[t.name] || t.name))}</span>`).join('') + '</div>';
   }
-  function diagCard(d) {
+  function diagCard(d, L) {
     if (!d || !d.matched) return '';
+    L = L || EN_L;
     const safety = d.safety_issue || d.recommendation === 'safety_first';
-    const svc = d.service && d.recommendation !== 'safety_first' ? `<a class="svc" href="${esc(d.service.url)}" target="_blank" rel="noopener noreferrer">${d.recommendation === 'try_first_no_booking_needed_yet' ? 'If it continues: ' : ''}${esc(d.service.name)} on Urban Company &#8599;</a>${d.service.note ? `<p class="svc-note">${esc(d.service.note)}</p>` : ''}` : '';
+    const urg = { now: L.now_b, soon: L.soon, can_wait: L.can_wait }[d.urgency] || d.urgency;
+    const svc = d.service && d.recommendation !== 'safety_first' ? `<a class="svc" href="${esc(d.service.url)}" target="_blank" rel="noopener noreferrer">${d.recommendation === 'try_first_no_booking_needed_yet' ? esc(L.ifcont) : ''}${esc(d.service.name)}${esc(L.onuc)} &#8599;</a>${d.service.note ? `<p class="svc-note">${esc(d.service.note)}</p>` : ''}` : '';
     const extra = d.service_note ? `<p class="svc-note">${esc(d.service_note)}</p>` : '';
-    const nobook = d.recommendation === 'try_first_no_booking_needed_yet' ? '<p class="svc-note">No booking needed yet. Try the steps first.</p>' : '';
-    return `<div class="diag ${safety ? 'safety' : ''}"><div><span class="badge ${esc(d.urgency)}">${esc(URG[d.urgency] || d.urgency)}</span> <h3>${esc(d.problem)}</h3></div>
-      <div><p class="lbl">Likely causes</p><p>${esc(d.likely_causes.join(', '))}</p></div>
-      <div><p class="lbl">${safety ? 'Do this now' : 'Safe things to try first'}</p><ul>${d.safe_things_to_try_first.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
-      <div><p class="lbl">When to call a professional</p><p>${esc(d.call_a_professional_when)}</p></div>${nobook}${svc}${extra}</div>`;
+    const nobook = d.recommendation === 'try_first_no_booking_needed_yet' ? `<p class="svc-note">${esc(L.nobook)}</p>` : '';
+    return `<div class="diag ${safety ? 'safety' : ''}"><div><span class="badge ${esc(d.urgency)}">${esc(urg)}</span> <h3>${esc(d.problem)}</h3></div>
+      <div><p class="lbl">${esc(L.causes)}</p><p>${esc(d.likely_causes.join(', '))}</p></div>
+      <div><p class="lbl">${esc(safety ? L.now : L.safe)}</p><ul>${d.safe_things_to_try_first.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+      <div><p class="lbl">${esc(L.pro)}</p><p>${esc(d.call_a_professional_when)}</p></div>${nobook}${svc}${extra}</div>`;
   }
-  function linkBtns(links, skipUrl) {
-    return (links || []).filter(l => l.url !== skipUrl && UC.test(l.url)).map(l => `<a class="svc" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.name)} on Urban Company &#8599;</a>${l.note ? `<p class="svc-note">${esc(l.note)}</p>` : ''}`).join('');
+  function linkBtns(links, skipUrl, L) {
+    L = L || EN_L;
+    return (links || []).filter(l => l.url !== skipUrl && UC.test(l.url)).map(l => `<a class="svc" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.name)}${esc(L.onuc)} &#8599;</a>${l.note ? `<p class="svc-note">${esc(l.note)}</p>` : ''}`).join('');
   }
   function cardsHTML(m) {
-    const d = m.diag; const dUrl = d && d.service ? d.service.url : '';
-    return diagCard(d) + linkBtns(m.links, dUrl)
+    const d = m.diag; const dUrl = d && d.service ? d.service.url : ''; const L = Lof(m);
+    const fix = d && d.matched && d.recommendation !== 'safety_first' && !m.answered && !m.summary && !m._early ? `<div class="fixrow"><span>${esc(L.fixed)}</span><button class="btn sm" type="button" data-fix="yes">${esc(L.yes)}</button><button class="btn sm" type="button" data-fix="no">${esc(L.no)}</button></div>` : '';
+    return diagCard(d, L) + fix + linkBtns(m.links, dUrl, L)
+      + (m.summary ? `<div class="summary"><pre>${esc(m.summary)}</pre><button class="btn sm" type="button" data-copy>${esc(L.summary)}</button></div>` : '')
       + (m.plan ? '<button class="btn" data-go="plan">View my plan</button>' : '')
       + (m.ics ? '<button class="btn primary" data-ics-all>Save reminders to my calendar</button>' : '');
   }
-  function botHTML(m) { return '<div class="slot">' + (m.content ? md(m.content) : '') + '</div><div class="cards">' + cardsHTML(m) + '</div>' + toolsRow(m.tools); }
+  function botHTML(m) { return '<div class="slot">' + (m.content ? md(m.content) : '') + '</div><div class="cards">' + cardsHTML(m) + '</div>' + toolsRow(m.tools, Lof(m)); }
   function wire(el) {
     $$('[data-go]', el).forEach(b => b.addEventListener('click', () => showTab(b.dataset.go)));
     $$('[data-ics-all]', el).forEach(b => b.addEventListener('click', () => downloadICS(S.plan ? S.plan.items : [], 'homecue-reminders.ics')));
   }
   function addMsgEl(m) {
     const el = document.createElement('div'); el.className = 'msg ' + (m.role === 'user' ? 'user' : 'bot');
-    if (m.role === 'user') el.textContent = m.content; else el.innerHTML = botHTML(m);
+    el._m = m; if (m.role === 'user') el.textContent = m.content; else el.innerHTML = botHTML(m);
     log.appendChild(el);
     wire(el);
     el.scrollIntoView({ block: 'end', behavior: 'smooth' });
@@ -231,7 +265,7 @@
   }
 
   let busy = false;
-  const msgFromUI = (ui, tools, content) => ({ role: 'bot', content, tools: tools || [], diag: (ui && ui.diagnosis) || null, links: (ui && ui.links) || [], ics: !!(ui && ui.reminders), plan: !!(ui && ui.plan) && !(ui && ui.diagnosis) });
+  const msgFromUI = (ui, tools, content) => ({ role: 'bot', content, labels: (ui && ui.labels) || null, tools: tools || [], diag: (ui && ui.diagnosis) || null, links: (ui && ui.links) || [], ics: !!(ui && ui.reminders), plan: !!(ui && ui.plan) && !(ui && ui.diagnosis) });
   async function send(text) {
     text = (text || '').trim(); if (!text || busy) return;
     busy = true; $('#send').disabled = true; $('#msg').value = '';
@@ -243,36 +277,80 @@
     try {
       const history = S.messages.slice(0, -1).slice(-8).map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.content }));
       // 1) the instant half: the fixed-rule tools run in code and the card appears straight away
-      const quick = api('/api/lookup', { message: text, profile: S.profile }).then(q => {
-        if (q && q.route) { early = true; const m = msgFromUI(q.ui, q.tools_used, ''); $('.cards', pend).innerHTML = cardsHTML(m); wire(pend); pend.scrollIntoView({ block: 'end', behavior: 'smooth' }); }
+      const quick = api('/api/lookup', { message: text, profile: S.profile, lang: S.lang }).then(q => {
+        if (q && q.route) { early = true; const m = msgFromUI(q.ui, q.tools_used, ''); m._early = true; $('.cards', pend).innerHTML = cardsHTML(m); wire(pend); pend.scrollIntoView({ block: 'end', behavior: 'smooth' }); }
       }).catch(() => {});
       // 2) the AI half: it explains the result in a sentence or two
-      const r = await api('/api/chat', { message: text, history, profile: S.profile });
+      const r = await api('/api/chat', { message: text, history, profile: S.profile, lang: S.lang });
       await quick;
       if (r.profile) S.profile = r.profile;
+      if (r.lang) S.lastLang = r.lang;
       const ui = r.ui || {};
       if (ui.plan) { S.plan = ui.plan; updateBadge(); }
       const bm = msgFromUI(ui, r.tools_used, r.reply);
-      S.messages.push(bm); save();
+      S.messages.push(bm); save(); pend._m = bm;
       $('.slot', pend).innerHTML = md(r.reply);
       if (!early) { $('.cards', pend).innerHTML = cardsHTML(bm); wire(pend); }
-      pend.insertAdjacentHTML('beforeend', toolsRow(bm.tools));
+      pend.insertAdjacentHTML('beforeend', toolsRow(bm.tools, Lof(bm)));
+      if (S.speak === true || (fromMic && S.speak !== false)) speakText(r.reply, r.lang);
       pend.scrollIntoView({ block: 'end', behavior: 'smooth' });
       if (r.mode === 'fallback') toast('The AI is busy right now, so this answer came from the built-in guide.');
     } catch (e) {
       const msg = e.name === 'AbortError' ? "That took too long. Please try again. Your plan and reminders still work." : (e.message || "I couldn't reach HomeCue's server. Please try again.");
       if (early) { $('.slot', pend).innerHTML = md(msg); } else { pend.remove(); pushBot(msg); }
     }
-    busy = false; $('#send').disabled = false; if (!('ontouchstart' in window)) $('#msg').focus({ preventScroll: true });
+    fromMic = false; busy = false; $('#send').disabled = false; if (!('ontouchstart' in window)) $('#msg').focus({ preventScroll: true });
   }
   $('#composer').addEventListener('submit', e => { e.preventDefault(); send($('#msg').value); });
   $$('#chips .chip, .sym').forEach(c => c.addEventListener('click', () => send(c.dataset.q)));
 
+  // ------------------------------------------------------------ language, voice in, voice out
+  let fromMic = false, rec = null, listening = false;
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const PLACEHOLDER = $('#msg').placeholder;
+  function paintLang() { $$('.lang-seg button').forEach(b => b.classList.toggle('on', b.dataset.lang === S.lang)); const sp = $('#speakToggle'); sp.setAttribute('aria-pressed', String(S.speak === true)); }
+  $$('.lang-seg button').forEach(b => b.addEventListener('click', async () => { S.lang = b.dataset.lang; save(); paintLang(); if (S.profile.items.length) { await refreshPlan(); renderPlan(); } }));
+  $('#speakToggle').addEventListener('click', () => { S.speak = S.speak === true ? false : true; save(); paintLang(); if (!S.speak) stopSpeaking(); else toast('Answers will be read aloud.'); });
+  function stopSpeaking() { try { window.speechSynthesis.cancel(); } catch (e) { /* ignore */ } }
+  function speakText(text, lang) {
+    if (!('speechSynthesis' in window)) return;
+    stopSpeaking();
+    const clean = String(text).replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/https?:\/\/\S+/g, '').replace(/[*_`#]/g, '');
+    const u = new SpeechSynthesisUtterance(clean); u.lang = lang === 'hi' ? 'hi-IN' : 'en-IN';
+    const vs = window.speechSynthesis.getVoices(); const v = vs.find(x => x.lang === u.lang) || vs.find(x => x.lang.slice(0, 2) === u.lang.slice(0, 2)); if (v) u.voice = v;
+    u.rate = 0.98; window.speechSynthesis.speak(u);
+  }
+  $('#mic').addEventListener('click', () => {
+    if (!SR) { toast('Voice input works in Chrome, Edge and Android browsers. You can type instead.'); return; }
+    if (listening) { try { rec.stop(); } catch (e) { /* ignore */ } return; }
+    stopSpeaking(); rec = new SR(); rec.lang = S.lang === 'en' ? 'en-IN' : 'hi-IN'; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
+    rec.onstart = () => { listening = true; $('#mic').classList.add('on'); $('#msg').placeholder = 'Listening… speak now'; };
+    rec.onresult = e => { let t = ''; for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript; $('#msg').value = t; };
+    rec.onerror = e => { const m = { 'not-allowed': 'Please allow the microphone so HomeCue can hear you.', 'no-speech': "I didn't hear anything. Tap the mic and try again.", 'audio-capture': 'No microphone found.' }; toast(m[e.error] || 'Voice did not work. You can type instead.'); };
+    rec.onend = () => { listening = false; $('#mic').classList.remove('on'); $('#msg').placeholder = PLACEHOLDER; const t = ($('#msg').value || '').trim(); if (t) { fromMic = true; send(t); } };
+    try { rec.start(); } catch (e) { toast('Voice did not start. Please try again.'); }
+  });
+
+  // ------------------------------------------------------------ "did that fix it?" and the booking summary
+  function summaryText(d, L) {
+    const when = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+    return `${d.problem}\n${L.causes}: ${d.likely_causes.join(', ')}\n${L.safe}: ${d.safe_things_to_try_first.join('; ')}\n${L.no} (${when})${S.profile.city ? '\n' + S.profile.city : ''}`;
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-fix]'); const c = e.target.closest('[data-copy]');
+    const el = (b || c) && (b || c).closest('.msg'); const m = el && el._m; if (!m) return;
+    const L = Lof(m);
+    if (c) { const t = $('pre', el).textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast(L.copied), () => toast('Select the text and copy it.')); return; }
+    m.answered = true; save(); b.closest('.fixrow').remove();
+    if (b.dataset.fix === 'yes') pushBot(L.yes_msg, { labels: m.labels });
+    else { const d = m.diag; pushBot(L.no_msg, { labels: m.labels, links: d.service ? [d.service] : [], summary: summaryText(d, L) }); }
+  });
+
   // ------------------------------------------------------------ opening and closing the HomeCue screen
   function openHC(tab) {
     $('#hc').hidden = false; document.body.classList.add('hc-open'); document.body.style.overflow = 'hidden';
-    $('#fabTip').hidden = true; try { localStorage.setItem('homecue.tip', '1'); } catch (e) { /* ignore */ }
-    showTab(tab || 'chat');
+    stopTeaser();
+    showTab(tab || 'chat'); paintLang();
     if (location.hash !== '#homecue') history.pushState({ hc: 1 }, '', '#homecue');
   }
   function closeHC(fromPop) {
@@ -304,10 +382,23 @@
     openHC('plan');
   });
 
+  // ------------------------------------------------------------ the teaser bubble beside the round button
+  let tipTimers = [], tipShown = 0;
+  function tipLine() {
+    const n = S.plan ? S.plan.items.filter(i => i.kind === 'pro' && (i.status === 'overdue' || i.status === 'no_record')).length : 0;
+    const lines = [n ? `${n} job${n > 1 ? 's' : ''} for your home. Take a look` : 'Try HomeCue', 'Something wrong at home? Ask me', 'Ask me in Hindi too', 'Plan your home care for the year'];
+    return lines[tipShown % lines.length];
+  }
+  function showTip() { if (!$('#hc').hidden || sessionStorage.getItem('homecue.tipoff')) return; $('#tipText').textContent = tipLine(); tipShown++; $('#fabTip').hidden = false; tipTimers.push(setTimeout(() => { $('#fabTip').hidden = true; }, 6500)); }
+  function startTeaser() { try { if (sessionStorage.getItem('homecue.tipoff')) return; } catch (e) { return; } [6000, 22000, 46000].forEach(t => tipTimers.push(setTimeout(showTip, t))); }
+  function stopTeaser() { tipTimers.forEach(clearTimeout); tipTimers = []; $('#fabTip').hidden = true; }
+  $('#tipGo').addEventListener('click', () => openHC('chat'));
+  $('#tipX').addEventListener('click', () => { stopTeaser(); try { sessionStorage.setItem('homecue.tipoff', '1'); } catch (e) { /* ignore */ } });
+
   // ------------------------------------------------------------ boot
   (async function boot() {
-    S.messages.forEach(addMsgEl); refreshIntro(); updateBadge(); refreshBooking();
-    try { if (!localStorage.getItem('homecue.tip')) setTimeout(() => { if ($('#hc').hidden) { $('#fabTip').hidden = false; setTimeout(() => { $('#fabTip').hidden = true; }, 7000); } }, 1200); } catch (e) { /* ignore */ }
+    S.messages.forEach(addMsgEl); refreshIntro(); updateBadge(); refreshBooking(); paintLang();
+    startTeaser();
     if (location.hash === '#homecue') openHC('chat');
     try { const c = await api('/api/catalog'); if (c.items && c.items.length) catalog = c.items; } catch (e) { /* keep built-in list */ }
     if (S.profile.items.length && !S.plan) refreshPlan();

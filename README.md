@@ -27,6 +27,13 @@ Speed: about 2 seconds to a full answer (it was about 4 seconds when the AI also
 
 The app opens on a concept Urban Company-style home screen (a mock-up, not connected to any real account). A floating HomeCue button at the bottom right, and the purple strip at the top, open the AI planner as a full app screen with Chat, My plan and My home tabs. On a phone the home screen is a single column; on a laptop it is a full-width page and HomeCue opens as a wide screen with the plan and home in columns. A sample booking card shows the moment the idea targets: right after a happy booking, "Remind me" adds that appliance to HomeCue.
 
+## Hindi, Hinglish and voice
+
+- **Three languages.** English, Hindi (Devanagari) and Hinglish (Hindi in Roman letters). The language is detected from the message, or chosen on the screen. The AI writes its sentence in that language, and the problem cards and plan tasks come from a pre-translated copy of the guide (`data/i18n.json`, drafted by the AI with `scripts/translate_guide.py`, safety entries checked by hand), so the safety steps are fixed text, never translated on the fly. A test checks that no step is dropped or added in translation.
+- **Hindi and Hinglish keywords** (`data/keywords_hi.json`) let the instant route understand them without the AI, including gas and electrical emergencies written in Devanagari.
+- **Voice.** The mic button uses the browser's built-in speech recognition (Hindi or English), and "Read aloud" uses the browser's speech voices. It needs no server and no AI allowance. It works in Chrome, Edge and Android browsers; other browsers show a message and typing still works.
+- **Did that fix it?** After a problem card, "Still not working" gives the next step (a professional), a link, and a plain-text summary of the problem to copy for the booking. Nothing is booked or sent.
+
 Safeguards:
 
 - **Safety first, in code.** Gas and electrical emergencies are detected by patterns before the model answers, and always get the safety steps first. HomeCue never advises opening gas, electrical or sealed parts.

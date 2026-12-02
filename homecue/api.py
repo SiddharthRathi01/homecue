@@ -2,7 +2,7 @@
 import time
 from datetime import date
 
-from . import agent, kb, llm, tools
+from . import agent, kb, lang, llm, tools
 
 MAX_BODY = 24_000
 RATE_WINDOW, RATE_MAX = 600, 40      # at most 40 chat messages per visitor per 10 minutes (protects the free AI allowance)
@@ -32,13 +32,13 @@ def handle(method, path, body=None, ip="local"):
         if method == "GET" and path == "/api/catalog":
             return 200, {"items": [{"id": i["id"], "label": i["label"]} for i in kb.item_catalog()]}
         if method == "POST" and path == "/api/plan":
-            return 200, tools.build_care_plan(body.get("profile"))
+            return 200, lang.localize_plan(tools.build_care_plan(body.get("profile")), body.get("lang") if body.get("lang") in ("hi", "hing") else "en")
         if method == "POST" and path == "/api/lookup":   # the instant, no-AI half of a chat turn
-            return 200, agent.lookup(body.get("message"), body.get("profile"))
+            return 200, agent.lookup(body.get("message"), body.get("profile"), lang=body.get("lang") or "auto")
         if method == "POST" and path == "/api/chat":
             if not _rate_ok(ip):
                 return 429, {"error": "You're sending messages very quickly. Please wait a few minutes and try again."}
-            return 200, agent.run_agent(body.get("message"), body.get("history"), body.get("profile"))
+            return 200, agent.run_agent(body.get("message"), body.get("history"), body.get("profile"), lang=body.get("lang") or "auto")
         return 404, {"error": "Not found"}
     except Exception:  # noqa: BLE001  (the visitor never sees a stack trace)
         return 500, {"error": "Something went wrong on our side. Your plan and reminders still work; please try again."}

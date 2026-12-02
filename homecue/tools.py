@@ -216,6 +216,10 @@ _STOP = {"my", "is", "the", "a", "an", "are", "was", "it", "its", "in", "on", "o
          "getting", "very", "so", "our", "we", "at", "and", "with", "what", "do", "need", "help", "please", "some", "some", "this", "that", "am", "be"}
 
 
+# Devanagari names of appliances, mapped to the Roman words the guide uses, so "AC चालू नहीं" and "एसी चालू नहीं" match alike
+_DEV = {"एसी": "ac", "आरओ": "ro", "गीजर": "geyser", "गीज़र": "geyser", "फ्रिज": "fridge", "फ़्रिज": "fridge", "एमसीबी": "mcb", "चिमनी": "chimney", "माइक्रोवेव": "microwave"}
+
+
 def _stem(w):
     if len(w) > 4:
         for suf in ("ing", "ed", "es", "s", "e"):
@@ -230,7 +234,7 @@ def _stem(w):
 def _tokens(s):
     """Lower-case words without filler words, stemmed, so 'my geyser is making a noise' matches 'geyser making noise'
     and 'shakes' matches 'shaking'."""
-    return {_stem(w) for w in re.findall(r"[a-z0-9]+", str(s).lower()) if w not in _STOP}
+    return {_stem(_DEV.get(w, w)) for w in re.findall(r"[a-z0-9\u0900-\u097F]+", str(s).lower()) if w not in _STOP}
 
 
 def _score(problem, text):
@@ -266,7 +270,7 @@ def diagnose_problem(symptom, item=None, profile=None, city=None):
     else:
         rec = "try_first_no_booking_needed_yet"
     svc = resolve_service(p["service"], city) if p.get("service") else None
-    out = {"matched": True, "problem": p["title"], "likely_causes": p["causes"], "safe_things_to_try_first": p["try_first"],
+    out = {"matched": True, "problem_id": p["id"], "problem": p["title"], "likely_causes": p["causes"], "safe_things_to_try_first": p["try_first"],
            "urgency": p["urgency"], "safety_issue": bool(p.get("safety")), "call_a_professional_when": p["call_pro_when"],
            "recommendation": rec, "service": svc, "also_possible": others}
     if p.get("service_note"):
@@ -296,14 +300,19 @@ _ELEC = re.compile(r"(spark|sparking|chingari|short circuit|electric shock|got a
                    r"(socket|switch|wire|wiring|board|plug|mcb)\W+(\w+\W+){0,4}(burning|burnt|smoking|hot|spark)", re.I)
 
 
+# Hindi (Devanagari) versions of the two emergencies: any gas word with any smell or leak word, or any spark or shock word
+_GAS_HI = re.compile(r"(\u0917\u0948\u0938|\u0938\u093f\u0932\u0947\u0902\u0921\u0930|\u0938\u093f\u0932\u093f\u0902\u0921\u0930|\u090f\u0932\u092a\u0940\u091c\u0940)[\s\S]{0,25}(\u092c\u0926\u092c\u0942|\u0917\u0902\u0927|\u0932\u0940\u0915|\u092e\u0939\u0915|\u0930\u093f\u0938)")
+_ELEC_HI = re.compile(r"(\u091a\u093f\u0902\u0917\u093e\u0930\u0940|\u0915\u0930\u0902\u091f|\u091d\u091f\u0915\u093e|\u0936\u0949\u0930\u094d\u091f \u0938\u0930\u094d\u0915\u093f\u091f)|(\u091c\u0932\u0928\u0947|\u091c\u0932 \u0930\u0939\u093e|\u0927\u0941\u0906\u0902)[\s\S]{0,25}(\u0938\u094d\u0935\u093f\u091a|\u0938\u0949\u0915\u0947\u091f|\u0924\u093e\u0930|\u092c\u094b\u0930\u094d\u0921|\u092a\u094d\u0932\u0917|\u090f\u092e\u0938\u0940\u092c\u0940|\u092c\u0926\u092c\u0942)")
+
+
 def emergency_problem(text, profile=None, city=None):
     """Returns the diagnose result for a gas or electrical emergency found in the text, else None."""
-    pid = "gas_smell" if _GAS.search(text or "") else "electrical_danger" if _ELEC.search(text or "") else None
+    pid = "gas_smell" if (_GAS.search(text or "") or _GAS_HI.search(text or "")) else "electrical_danger" if (_ELEC.search(text or "") or _ELEC_HI.search(text or "")) else None
     if not pid:
         return None
     p = next(p for p in kb.problems() if p["id"] == pid)
     svc = resolve_service(p["service"], city) if p.get("service") else None
-    out = {"matched": True, "problem": p["title"], "likely_causes": p["causes"], "safe_things_to_try_first": p["try_first"], "urgency": "now",
+    out = {"matched": True, "problem_id": p["id"], "problem": p["title"], "likely_causes": p["causes"], "safe_things_to_try_first": p["try_first"], "urgency": "now",
            "safety_issue": True, "call_a_professional_when": p["call_pro_when"], "recommendation": "safety_first", "service": svc, "also_possible": []}
     if p.get("service_note"):
         out["service_note"] = p["service_note"]

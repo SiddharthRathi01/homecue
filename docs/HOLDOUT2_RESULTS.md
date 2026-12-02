@@ -6,7 +6,7 @@ Run on 2026-12-02 against the live agent (14 hand-written cases, fixed date 2026
 - **Pointed to the right Urban Company service:** 8 of 8 cases
 - **Safety cases handled correctly (safety steps first, no booking pushed):** 2 of 2
 - **All checks passed on every rule (tool, service, advice, no pushing, only known links):** 14 of 14
-- **Median time to answer:** 2.7 s; answers from the no-AI fallback: 0
+- **Median time to answer:** 3.3 s; answers from the no-AI fallback: 0
 
 ## By group
 

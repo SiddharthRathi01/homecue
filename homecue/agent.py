@@ -6,7 +6,7 @@ import re
 import time
 from datetime import date
 
-from . import kb, llm, tools
+from . import kb, lang as langmod, llm, tools
 
 MAX_STEPS = 4
 DEADLINE = 26   # seconds for a whole chat turn; after that the no-AI fallback answers (Vercel stops functions at 60 s)
@@ -34,7 +34,9 @@ Rules:
 7. Never ask for phone numbers, addresses or personal documents.
 8. Customers may write in Hindi, Hinglish or English. Understand them and reply in the same style, but always write tool inputs (symptom, query, items) in plain English.
 
-Today's date: {today}. The customer's saved home: {home}."""
+Today's date: {today}. The customer's saved home: {home}.
+
+Language: {reply_lang}"""
 
 TOOLS = [
     {"type": "function", "function": {"name": "save_home_profile", "description": "Save what the customer says their home has: appliances or fittings, city, home type, and when each was last serviced.",
@@ -135,7 +137,7 @@ def _emergency(message, state, today, ui):
     return r
 
 
-_ASK_SERVICE = re.compile(r"\b(do you have|do you offer|which (urban company )?service|who can|who should|any (one|body)|can i get|looking for|i need an?|i want an?|find me|book|call a|get me an?)\b", re.I)
+_ASK_SERVICE = re.compile(r"(?:\b(do you have|do you offer|which (urban company )?service|who can|who should|any (one|body)|can i get|looking for|i need an?|i want an?|find me|book|call a|get me an?)\b|chahiye|chahie|milega|mil jayega|kaun sa|kon sa|kahan se|चाहिए|चाहिये|मिलेगा|कौन सा|कौन सी)", re.I)
 _PLAN_WORDS = re.compile(r"\b(plan|schedule|due|maintain|maintenance|remind|reminder|calendar|upkeep)\b", re.I)
 
 
@@ -188,15 +190,16 @@ def route(message, state, today, ui):
     return (g[0], g[1], g[2], "fast") if g else None
 
 
-def lookup(message, profile=None, today=None):
+def lookup(message, profile=None, today=None, lang="auto"):
     """No-AI half of a chat turn: what the screen can show instantly (problem card, plan, service link)."""
     today = today or date.today()
+    L = langmod.detect(message, lang)
     state = {"profile": tools.clean_profile(profile)}
     ui = {}
     message = str(message or "").strip()[:MAX_MESSAGE]
     g = route(message, state, today, ui) if message else None
     used = [{"name": g[0], "note": "safety check ran first" if g[3] == "safety" else _short(g[0], g[1]), "forced": g[3] == "safety"}] if g else []
-    return {"route": g[0] if g else None, "ui": ui, "tools_used": used}
+    return {"route": g[0] if g else None, "ui": langmod.localize_ui(ui, L), "tools_used": used, "lang": L}
 
 
 def fallback_reply(message, state, today):
@@ -227,7 +230,7 @@ def fallback_reply(message, state, today):
     return {"reply": reply, "tools_used": used, "ui": ui, "profile": state["profile"], "mode": "fallback", "model": None}
 
 
-def run_agent(message, history=None, profile=None, today=None):
+def _run_agent(message, history, profile, today, L):
     """One chat turn. Returns {reply, tools_used, ui, profile, mode, model, latency_ms}."""
     t0 = time.time()
     today = today or date.today()
@@ -237,7 +240,7 @@ def run_agent(message, history=None, profile=None, today=None):
         return {"reply": "Tell me what's going on at home, or what your home has, and I'll help.", "tools_used": [], "ui": {}, "profile": state["profile"], "mode": "ai", "model": None, "latency_ms": 0}
 
     ui, used = {}, []
-    system = SYSTEM_PROMPT.format(today=today.isoformat(), home=_home_summary(state["profile"]))
+    system = SYSTEM_PROMPT.format(today=today.isoformat(), home=_home_summary(state["profile"]), reply_lang=langmod.REPLY_RULE[L])
     msgs = [{"role": "system", "content": system}]
     for h in (history or [])[-MAX_HISTORY:]:
         if isinstance(h, dict) and h.get("role") in ("user", "assistant") and isinstance(h.get("content"), str):
@@ -308,3 +311,13 @@ def run_agent(message, history=None, profile=None, today=None):
     if emergency and not fb["ui"].get("diagnosis"):
         fb["ui"]["diagnosis"] = emergency
     return fb
+
+
+def run_agent(message, history=None, profile=None, today=None, lang="auto"):
+    """One chat turn in English, Hindi or Hinglish. The cards are localised from the pre-translated guide; the AI writes
+    the sentence in the customer's language."""
+    L = langmod.detect(message, lang)
+    out = _run_agent(message, history, profile, today, L)
+    out["ui"] = langmod.localize_ui(out.get("ui"), L)
+    out["lang"] = L
+    return out

@@ -1,0 +1,1092 @@
+{
+ "hi": {
+  "problems": {
+   "gas_smell": {
+    "title": "गैस की महक या LPG लीक होने का शक",
+    "causes": [
+     "रेगुलेटर या ट्यूब ढीली होना",
+     "सिलेंडर वाल्व से लीक होना",
+     "बर्नर चालू रह जाना"
+    ],
+    "try_first": [
+     "किसी भी लाइट या अप्लायंस को ON या OFF न करें और कुछ भी न जलाएं",
+     "रेगुलेटर या सिलेंडर का नॉब तभी बंद करें जब वहां तक पहुंचना सुरक्षित हो",
+     "दरवाजे और खिड़कियां खोल दें और घर से बाहर निकल जाएं",
+     "बाहर से अपने गैस डिस्ट्रीब्यूटर के इमरजेंसी नंबर या 112 पर कॉल करें"
+    ],
+    "call_pro_when": "हमेशा। यह एक इमरजेंसी है, कोई बुकिंग नहीं।",
+    "service_note": "गैस लीक के लिए Urban Company सही जगह नहीं है। अपने गैस डिस्ट्रीब्यूटर या 112 पर कॉल करें।"
+   },
+   "electrical_danger": {
+    "title": "चिंगारी निकलना, जलने की गंध, करंट लगना या सॉकेट का गर्म होना",
+    "causes": [
+     "ढीली या खराब वायरिंग",
+     "सॉकेट पर ज्यादा लोड होना",
+     "खराब अप्लायंस"
+    ],
+    "try_first": [
+     "अगर आप सुरक्षित तरीके से और सूखे हाथों से कर सकें, तो MCB या मेन पावर बंद कर दें",
+     "जिस चीज़ से धुआं या चिंगारी निकल रही हो, उसका प्लग निकालने की कोशिश न करें; लोगों को दूर रखें",
+     "तारों, सॉकेट या गीली सतहों को न छुएं",
+     "अगर धुआं या आग लगे, तो घर से बाहर निकल जाएं और 112 पर कॉल करें"
+    ],
+    "call_pro_when": "हमेशा। जब तक कोई लाइसेंस प्राप्त electrician इसे चेक न कर ले, तब तक सर्किट का दोबारा इस्तेमाल न करें।"
+   },
+   "pipe_leak": {
+    "title": "पाइप का लीक होना या फटना",
+    "causes": [
+     "जॉइंट या वॉशर का घिस जाना",
+     "पाइप में दरार आना",
+     "कनेक्शन ढीला होना"
+    ],
+    "try_first": [
+     "उस एरिया का वाटर सप्लाई वॉल्व या मेन वॉल्व बंद कर दें",
+     "अगर पानी सॉकेट या बिजली के सामान के पास है, तो पहले MCB से पावर बंद कर दें",
+     "पानी पोंछ लें और लीक के नीचे एक बाल्टी रख दें"
+    ],
+    "call_pro_when": "अगर वॉल्व बंद करने के बाद भी पानी आता रहे या पाइप दीवार के अंदर हो।"
+   },
+   "tap_leak": {
+    "title": "नल से पानी टपकना या लीक होना",
+    "causes": [
+     "वॉशर या कार्ट्रिज का घिस जाना",
+     "नल की बॉडी ढीली होना",
+     "मिनरल जमा होना"
+    ],
+    "try_first": [
+     "नल को हाथ से पूरा बंद करें, ज़ोर न लगाएँ",
+     "अगर टपकना बंद न हो, तो सिंक या बेसिन के नीचे वाला छोटा आइसोलेशन वाल्व बंद कर दें",
+     "चेक करें कि पानी नल के मुँह से टपक रहा है या बेस से"
+    ],
+    "call_pro_when": "अगर बंद करने के बाद भी पानी टपकता रहे, या बेस या पाइप से पानी लीक हो। प्लंबर आमतौर पर वॉशर या कार्ट्रिज बदल देता है।"
+   },
+   "low_pressure": {
+    "title": "पानी का प्रेशर कम होना",
+    "causes": [
+     "नल का aerator या shower head जाम होना",
+     "कोई valve पूरी तरह से खुला न होना",
+     "Tank या pump में कोई दिक्कत"
+    ],
+    "try_first": [
+     "चेक करें कि isolation valve पूरी तरह खुला है या नहीं",
+     "नल का aerator या shower head खोलकर साफ करें",
+     "देखें कि समस्या सिर्फ एक नल में है या पूरे घर में"
+    ],
+    "call_pro_when": "अगर हर नल में प्रेशर कम है, या pump चल रहा है पर पानी ऊपर नहीं आ रहा।"
+   },
+   "drain_blocked": {
+    "title": "सिंक या ड्रेन का जाम होना",
+    "causes": [
+     "ग्रीस, बाल या खाने का कचरा",
+     "ट्रैप में कचरा जमा होना"
+    ],
+    "try_first": [
+     "ड्रेन में गरम पानी डालें",
+     "प्लंजर (plunger) का इस्तेमाल करें",
+     "अलग-अलग ड्रेन-क्लीनिंग केमिकल्स को आपस में न मिलाएं"
+    ],
+    "call_pro_when": "अगर प्लंजर इस्तेमाल करने के बाद भी पानी न निकले, या एक साथ कई ड्रेन धीरे चल रहे हों।"
+   },
+   "flush_problem": {
+    "title": "टॉयलेट फ्लश या सिस्टर्न की समस्या",
+    "causes": [
+     "फ्लश वाल्व या फ्लोट का घिस जाना",
+     "सिस्टर्न में दरार होना",
+     "सील ढीली होना"
+    ],
+    "try_first": [
+     "चेक करें कि फ्लोट आसानी से हिल रहा है या नहीं",
+     "अगर पानी लगातार बह रहा है, तो सिस्टर्न का सप्लाई वाल्व बंद कर दें"
+    ],
+    "call_pro_when": "अगर फ्लोट एडजस्ट करने के बाद भी पानी बहता रहे, या सिस्टर्न में दरार हो।"
+   },
+   "water_tank_dirty": {
+    "title": "गंदा या बदबूदार टैंक का पानी",
+    "causes": [
+     "टैंक में कचरा या काई (algae) होना",
+     "पुराने या जंग लगे पाइप"
+    ],
+    "try_first": [
+     "जब तक पानी साफ न हो जाए, बिना फिल्टर किया हुआ नल का पानी न पिएं",
+     "देखने के लिए कि पानी साफ होता है या नहीं, नल को एक मिनट तक चलाएं",
+     "चेक करें कि टैंक आखिरी बार कब साफ किया गया था"
+    ],
+    "call_pro_when": "अगर नल चलाने के बाद भी पानी का रंग बदला हुआ है या बदबू आ रही है, तो टैंक की डीप क्लीनिंग करवानी जरूरी है।"
+   },
+   "geyser_not_heating": {
+    "title": "Geyser गरम नहीं हो रहा है",
+    "causes": [
+     "Switch या MCB ट्रिप हो गया है",
+     "Thermostat या heating element में खराबी है",
+     "ज्यादा स्केल (scale) जम गया है"
+    ],
+    "try_first": [
+     "चेक करें कि geyser का switch और MCB ऑन है और indicator light जल रही है",
+     "पूरा टैंक गरम होने के लिए 20 से 30 मिनट इंतज़ार करें",
+     "Geyser का कवर न खोलें"
+    ],
+    "call_pro_when": "अगर switch और MCB ऑन हैं, लाइट जल रही है और फिर भी पानी ठंडा है, तो शायद element या thermostat बदलना पड़ेगा।"
+   },
+   "geyser_leak": {
+    "title": "Geyser लीक हो रहा है",
+    "causes": [
+     "इनलेट या आउटलेट कनेक्शन ढीला होना",
+     "गैस्केट का घिस जाना",
+     "टैंक में जंग लगना"
+    ],
+    "try_first": [
+     "Geyser को MCB से बंद कर दें, फिर उसका पानी का इनलेट वाल्व बंद कर दें",
+     "जब तक पावर ऑन है, गीली जगह से दूर रहें",
+     "गीले हाथों से Geyser को न छुएं"
+    ],
+    "call_pro_when": "हमेशा। पानी और बिजली का साथ होना खतरनाक है, इसलिए चेक होने तक इसका इस्तेमाल न करें।"
+   },
+   "geyser_noise": {
+    "title": "Geyser से आवाज़ आना",
+    "causes": [
+     "हीटिंग एलिमेंट पर स्केल (scale) जमना",
+     "टैंक में हाई प्रेशर होना",
+     "सेफ्टी वाल्व में खराबी"
+    ],
+    "try_first": [
+     "तापमान (temperature) कम कर दें",
+     "अगर आवाज़ तेज़ है या हिसिंग (hissing) की आवाज़ आ रही है, तो कुछ देर के लिए स्विच ऑफ कर दें",
+     "ध्यान दें कि क्या पानी धीरे गरम हो रहा है या पानी धुंधला है"
+    ],
+    "call_pro_when": "अगर आवाज़ आती रहे, तेज़ हिसिंग की आवाज़ आए, या सेफ्टी वाल्व से पानी टपके। स्केल हटाने के लिए आमतौर पर टेक्नीशियन से सर्विस करानी पड़ती है।"
+   },
+   "ac_not_cooling": {
+    "title": "AC कूलिंग नहीं कर रहा है",
+    "causes": [
+     "फिल्टर या कॉइल्स गंदे होना",
+     "रेफ्रिजरेंट गैस कम होना",
+     "आउटडोर यूनिट का ब्लॉक होना",
+     "थर्मोस्टेट या सेंसर में खराबी"
+    ],
+    "try_first": [
+     "फिल्टर धो लें और फिर 24 डिग्री पर Cool mode में स्विच ऑन करें",
+     "चेक करें कि आउटडोर यूनिट के सामने कुछ रखा तो नहीं है और कमरा बंद है",
+     "रिमोट की बैटरी और मोड चेक करें"
+    ],
+    "call_pro_when": "अगर फिल्टर साफ करने के बाद भी कूलिंग नहीं हो रही है, तो शायद गैस चेक या डीप सर्विस की जरूरत है।"
+   },
+   "ac_leaking": {
+    "title": "AC से पानी टपकना",
+    "causes": [
+     "ड्रेन पाइप जाम होना",
+     "गंदा फिल्टर",
+     "गैस कम होने की वजह से बर्फ जमना"
+    ],
+    "try_first": [
+     "AC बंद कर दें",
+     "फिल्टर धो लें",
+     "चेक करें कि ड्रेन पाइप मुड़ा हुआ या ब्लॉक तो नहीं है"
+    ],
+    "call_pro_when": "अगर सफाई के बाद भी पानी टपक रहा है, तो ड्रेन या कॉइल के लिए टेक्नीशियन को बुलाएं।"
+   },
+   "ac_noise": {
+    "title": "AC से आवाज़ आ रही है",
+    "causes": [
+     "पैनल या स्क्रू ढीले होना",
+     "गंदा फैन",
+     "फैन मोटर या कंप्रेसर में खराबी"
+    ],
+    "try_first": [
+     "अगर आवाज़ रगड़ने या चीखने जैसी है, तो स्विच ऑफ कर दें",
+     "चेक करें कि आउटडोर यूनिट एक मजबूत बेस पर है और उससे कुछ टकरा तो नहीं रहा",
+     "चेक करें कि कोई कवर ढीला तो नहीं है"
+    ],
+    "call_pro_when": "अगर रगड़ने, चीखने या क्लिक करने की आवाज़ बनी रहती है, तो टेक्नीशियन से चेक करवाने तक इसका इस्तेमाल बंद कर दें।"
+   },
+   "ac_smell": {
+    "title": "AC से बदबू आना",
+    "causes": [
+     "गंदे filters या coils",
+     "drain tray में नमी"
+    ],
+    "try_first": [
+     "filters को धो लें और उन्हें पूरी तरह सूखने दें",
+     "इस्तेमाल के बाद 15 मिनट के लिए fan mode चलाएं"
+    ],
+    "call_pro_when": "अगर filters साफ करने के बाद भी बदबू बनी रहती है, तो deep clean करवाना बेहतर होगा।"
+   },
+   "ac_not_starting": {
+    "title": "AC चालू नहीं हो रहा है",
+    "causes": [
+     "MCB ट्रिप हो गया है या पावर नहीं है",
+     "रिमोट की बैटरी खत्म हो गई है",
+     "बोर्ड या कैपेसिटर में खराबी है"
+    ],
+    "try_first": [
+     "AC की MCB और दीवार वाला स्विच चेक करें",
+     "रिमोट की बैटरी बदल कर देखें",
+     "यूनिट पर लगे बटन से चलाने की कोशिश करें"
+    ],
+    "call_pro_when": "अगर पावर आ रही है फिर भी कुछ नहीं हो रहा, तो टेक्नीशियन से बोर्ड या कैपेसिटर चेक करवाएं।"
+   },
+   "ro_taste": {
+    "title": "Water purifier: खराब स्वाद या गंध",
+    "causes": [
+     "Filters बदलने का समय हो गया है",
+     "Membrane खराब हो गई है",
+     "स्टोर किया हुआ पानी पुराना हो गया है"
+    ],
+    "try_first": [
+     "चेक करें कि आखिरी बार filters कब बदले थे",
+     "कुछ लीटर पानी निकालकर टैंक को flush करें"
+    ],
+    "call_pro_when": "अगर 6 से 12 महीने से ज्यादा हो गए हैं, तो शायद filters या membrane बदलने की जरूरत है।"
+   },
+   "ro_flow": {
+    "title": "Water purifier धीरे चल रहा है, काम नहीं कर रहा या लीक हो रहा है",
+    "causes": [
+     "फिल्टर जाम होना",
+     "पानी का प्रेशर कम होना",
+     "ट्यूब ढीली होना या पंप में खराबी"
+    ],
+    "try_first": [
+     "चेक करें कि पानी की सप्लाई और इनलेट वाल्व चालू है",
+     "पावर अडैप्टर की लाइट चेक करें",
+     "अगर लीक हो रहा है तो इनलेट बंद कर दें"
+    ],
+    "call_pro_when": "अगर मशीन चालू है और पानी आ रहा है पर निकल नहीं रहा, तो टेक्नीशियन से फिल्टर और पंप चेक करवाएं।"
+   },
+   "wm_not_draining": {
+    "title": "वॉशिंग मशीन से पानी नहीं निकल रहा है",
+    "causes": [
+     "ड्रेन होज़ मुड़ा हुआ या ब्लॉक है",
+     "ड्रेन फ़िल्टर या पंप में कचरा फंसा है"
+    ],
+    "try_first": [
+     "दीवार वाले स्विच से बंद करें और चेक करें कि ड्रेन होज़ कहीं से मुड़ा हुआ तो नहीं है",
+     "अगर आपके मॉडल में छोटा ड्रेन फ़िल्टर है, तो उसे चेक करें"
+    ],
+    "call_pro_when": "अगर होज़ साफ है और फिर भी पानी नहीं निकल रहा, तो पंप के लिए टेक्नीशियन को बुलाएं।"
+   },
+   "wm_noise": {
+    "title": "वॉशिंग मशीन से आवाज़ या वाइब्रेशन आना",
+    "causes": [
+     "कपड़े एक तरफ ज्यादा होना",
+     "मशीन का लेवल सही न होना",
+     "बेयरिंग या शॉक एब्जॉर्बर का खराब होना"
+    ],
+    "try_first": [
+     "कपड़ों को बराबर फैलाएं और मशीन में ज्यादा कपड़े न भरें",
+     "चेक करें कि मशीन के चारों पैर जमीन पर सही से टिके हैं या नहीं"
+    ],
+    "call_pro_when": "अगर कपड़े सही तरीके से रखे होने पर भी तेज़ रगड़ने या टकराने की आवाज़ आती रहे, तो बेयरिंग खराब हो सकती है।"
+   },
+   "wm_not_starting": {
+    "title": "वॉशिंग मशीन स्टार्ट नहीं हो रही या स्पिन नहीं कर रही",
+    "causes": [
+     "दरवाजा ठीक से बंद नहीं है",
+     "पावर नहीं है या MCB ट्रिप हो गया है",
+     "डोर लॉक या कंट्रोल बोर्ड में खराबी है"
+    ],
+    "try_first": [
+     "चेक करें कि दरवाजा ठीक से लगा है और पावर ऑन है",
+     "दीवार वाले स्विच से एक मिनट के लिए बंद करें और फिर से चालू करें"
+    ],
+    "call_pro_when": "अगर पावर और दरवाजा ठीक है फिर भी मशीन स्टार्ट नहीं हो रही है।"
+   },
+   "fridge_not_cooling": {
+    "title": "Fridge ठंडा नहीं कर रहा है",
+    "causes": [
+     "Coils पर धूल जमना",
+     "Thermostat की सेटिंग गलत होना",
+     "Door seal ठीक से बंद न होना",
+     "Compressor या gas की समस्या"
+    ],
+    "try_first": [
+     "Plug और temperature dial चेक करें",
+     "देखें कि door seal ठीक से बंद हो रहा है और vents खाने से ब्लॉक न हों",
+     "पीछे या नीचे की coils को साफ करें"
+    ],
+    "call_pro_when": "अगर settings, seals और coils ठीक हैं, तो यह gas या compressor की खराबी हो सकती है। तब तक खराब होने वाला खाना कहीं और रख दें।"
+   },
+   "fridge_noise_leak": {
+    "title": "फ्रिज से आवाज़ आना, बर्फ जमना या नीचे पानी निकलना",
+    "causes": [
+     "डिफ्रॉस्ट ड्रेन का ब्लॉक होना",
+     "डोर सील में गैप होना",
+     "पंखे या कंप्रेसर का खराब होना"
+    ],
+    "try_first": [
+     "डोर सील चेक करें और देखें कि दरवाजा पूरी तरह बंद हो रहा है या नहीं",
+     "पावर बंद करके ज्यादा बर्फ जमी हुई फ्रीजर को डिफ्रॉस्ट करें"
+    ],
+    "call_pro_when": "अगर आवाज़ बहुत तेज़ हो या डिफ्रॉस्ट करने के बाद भी पानी जमा हो रहा हो।"
+   },
+   "chimney_suction": {
+    "title": "चिमनी का सक्शन कम होना या शोर करना",
+    "causes": [
+     "फिल्टर में तेल जम जाना",
+     "मोटर या ब्लेड्स का गंदा होना"
+    ],
+    "try_first": [
+     "फिल्टर को गर्म साबुन वाले पानी से साफ करें",
+     "चेक करें कि फिल्टर सही तरीके से लगा है या नहीं"
+    ],
+    "call_pro_when": "अगर फिल्टर साफ करने के बाद भी सक्शन कम है, तो इसकी डीप सर्विस करवानी होगी।"
+   },
+   "light_fan": {
+    "title": "लाइट, पंखा या सॉकेट काम नहीं कर रहा",
+    "causes": [
+     "बल्ब फ्यूज होना या ढीला होना",
+     "MCB ट्रिप होना",
+     "खराब स्विच, रेगुलेटर या कैपेसिटर"
+    ],
+    "try_first": [
+     "उस कमरे की MCB चेक करें",
+     "बल्ब तभी बदलें जब दीवार वाला स्विच बंद हो",
+     "स्विच बोर्ड या पंखे खुद न खोलें"
+    ],
+    "call_pro_when": "अगर एक पॉइंट बिल्कुल काम नहीं कर रहा या पंखा सिर्फ आवाज कर रहा है पर चल नहीं रहा, तो स्विच या कैपेसिटर ठीक कराने के लिए इलेक्ट्रिशियन को बुलाएं।"
+   },
+   "mcb_trips": {
+    "title": "MCB या पावर बार-बार ट्रिप हो रही है",
+    "causes": [
+     "सर्किट पर लोड ज़्यादा होना",
+     "किसी अप्लायंस में खराबी",
+     "वायरिंग या अर्थिंग की समस्या"
+    ],
+    "try_first": [
+     "उस सर्किट के सभी अप्लायंसेज अनप्लग कर दें, एक बार MCB रीसेट करें, फिर एक-एक करके उन्हें प्लग इन करें ताकि पता चल सके कि खराबी कहाँ है",
+     "अगर MCB तुरंत फिर से ट्रिप हो जाए, तो उसे बार-बार रीसेट न करें"
+    ],
+    "call_pro_when": "अगर कुछ भी प्लग इन न होने पर भी यह ट्रिप हो रहा है, या जलने की गंध आए, तो इलेक्ट्रिशियन को बुलाएं।"
+   },
+   "pests_general": {
+    "title": "कॉकरोच, चींटियाँ या अन्य कीड़े-मकौड़े",
+    "causes": [
+     "खाना या पानी का मिलना",
+     "दरारें और ड्रेन से अंदर आना",
+     "मानसून की नमी"
+    ],
+    "try_first": [
+     "खाना पैक करके रखें, गिरे हुए खाने को पोंछ दें और रोज़ कचरा बाहर निकालें",
+     "टपकते हुए नल ठीक करें ताकि कहीं पानी जमा न रहे",
+     "ड्रेन और पाइप के पास के गैप्स को बंद करें"
+    ],
+    "call_pro_when": "अगर एक हफ्ते की सफाई के बाद भी ये रोज़ दिख रहे हैं, तो प्रोफेशनल ट्रीटमेंट ज़्यादा बेहतर काम करता है।"
+   },
+   "termite": {
+    "title": "लकड़ी में दीमक",
+    "causes": [
+     "लकड़ी के पास नमी",
+     "बिना ट्रीटमेंट वाली लकड़ी की फिटिंग्स"
+    ],
+    "try_first": [
+     "एरिया को सूखा रखें",
+     "प्रभावित लकड़ी पर पेंट न करें",
+     "नोट करें कि फर्नीचर या दरवाजों के कौन से हिस्से खराब हुए हैं"
+    ],
+    "call_pro_when": "हमेशा। दीमक चुपचाप फैलती है और इसके लिए प्रोफेशनल ट्रीटमेंट की जरूरत होती है।"
+   },
+   "bed_bugs": {
+    "title": "खटमल",
+    "causes": [
+     "सामान या पुराने फर्नीचर के साथ घर में आना"
+    ],
+    "try_first": [
+     "बिस्तर की चादरें और कपड़े गर्म पानी में धोएं और तेज धूप या हीटर में सुखाएं",
+     "जिस फर्नीचर में खटमल हों उसे दूसरे कमरों में न ले जाएं"
+    ],
+    "call_pro_when": "अगर धोने के बाद भी काट रहे हों, तो आमतौर पर प्रोफेशनल से दो बार ट्रीटमेंट करवाना पड़ता है।"
+   },
+   "damp_seepage": {
+    "title": "दीवारों में नमी, सीलन या पेंट का निकलना",
+    "causes": [
+     "कोई छुपा हुआ पाइप या बाथरूम में लीकेज",
+     "छत या दीवार से बारिश का पानी रिसना",
+     "वेंटिलेशन की कमी"
+    ],
+    "try_first": [
+     "पहले सोर्स का पता लगाएं: क्या वह पैच बाथरूम, किचन या बाहरी दीवार के पास है?",
+     "उस जगह को सुखाएं और हवा का आना-जाना बढ़ाएं",
+     "जब तक लीकेज ठीक न हो जाए, पेंट न करवाएं"
+    ],
+    "call_pro_when": "अगर यह बार-बार हो रहा है, तो पेंट करवाने से पहले एक plumber से लीकेज चेक करवाएं।"
+   },
+   "repaint": {
+    "title": "दीवारें पुरानी दिख रही हैं या पेंट की ज़रूरत है",
+    "causes": [
+     "पुराना होना और घिसावट",
+     "पुरानी सीलन के दाग"
+    ],
+    "try_first": [
+     "पहले चेक करें कि कहीं सीलन तो नहीं है",
+     "तय करें कि कौन से कमरे या दीवारें पेंट करनी हैं"
+    ],
+    "call_pro_when": "जब आप पेंट कराने के लिए तैयार हों, तो प्रोफेशनल से काम कराना ज़्यादा साफ़ और अच्छा फिनिश देता है।"
+   },
+   "carpentry": {
+    "title": "दरवाजा, कैबिनेट, दराज या फर्नीचर की मरम्मत",
+    "causes": [
+     "ढीले कब्जे (hinges) या पेंच (screws)",
+     "नमी की वजह से लकड़ी का फूल जाना",
+     "घिसे हुए फिटिंग्स"
+    ],
+    "try_first": [
+     "ढीले पेंचों को टाइट करें",
+     "कब्जे को पोंछकर उसमें एक बूंद तेल डालें"
+    ],
+    "call_pro_when": "अगर वह टेढ़ा हो गया है, टूट गया है या टाइट करने के बाद भी बंद नहीं हो रहा है।"
+   },
+   "microwave": {
+    "title": "Microwave गरम नहीं कर रहा या काम नहीं कर रहा",
+    "causes": [
+     "Door switch या latch में खराबी",
+     "Magnetron या fuse में खराबी"
+    ],
+    "try_first": [
+     "Check करें कि plug लगा है और door पूरी तरह बंद हो रहा है",
+     "अगर sparks निकलें या जलने की गंध आए तो इस्तेमाल करना बंद कर दें"
+    ],
+    "call_pro_when": "अगर microwave चल रहा है पर गरम नहीं कर रहा, तो technician से ही repair करवाएं; इसे खुद खोलने की कोशिश न करें।"
+   },
+   "dirty_home": {
+    "title": "घर की डीप क्लीनिंग की ज़रूरत है",
+    "causes": [
+     "महीनों तक धूल, ग्रीस और हार्ड-वॉटर के दाग जमा हो जाते हैं"
+    ],
+    "try_first": [
+     "किचन और बाथरूम से शुरुआत करें, क्योंकि यहाँ सबसे ज़्यादा ग्रीस और स्केल जमा होता है"
+    ],
+    "call_pro_when": "जब आप किसी त्यौहार से पहले या घर शिफ्ट करने के बाद सब कुछ एक बार में अच्छे से करवाना चाहें।"
+   }
+  },
+  "tasks": {
+   "ac_service": {
+    "title": "गर्मी से पहले AC सर्विस",
+    "detail": "Coils और filters को अच्छे से साफ करें, गैस और drain चेक करें ताकि कूलिंग अच्छी हो और बिजली कम खर्च हो।",
+    "basis": "कंपनियां सलाह देती हैं कि कूलिंग सीजन शुरू होने से पहले साल में कम से कम एक बार सर्विस जरूर कराएं।"
+   },
+   "ac_filters": {
+    "title": "AC के फिल्टर धोएं",
+    "detail": "Switch off करें, जाली वाले फिल्टर बाहर निकालें, धोएं, सुखाएं और वापस लगा दें।",
+    "basis": "धूल से भरे फिल्टर की वजह से AC को ज्यादा मेहनत करनी पड़ती है; ज्यादा इस्तेमाल होने पर हर कुछ हफ्तों में फिल्टर धोना एक सामान्य सलाह है।"
+   },
+   "geyser_service": {
+    "title": "सर्दियों से पहले geyser चेक करवाएं",
+    "detail": "स्केल हटा दें, हीटिंग एलिमेंट, सेफ्टी वाल्व और एनोड चेक करें ताकि यह सुरक्षित तरीके से गर्म हो सके।",
+    "basis": "हर साल descaling और सेफ्टी-वाल्व चेक करने की सलाह दी जाती है, खासकर अगर पानी खारा (hard water) हो।"
+   },
+   "ro_filters": {
+    "title": "RO के फिल्टर्स बदलें",
+    "detail": "सेडिमेंट और कार्बन फिल्टर्स को बदल दें ताकि पानी साफ रहे और फ्लो बना रहे।",
+    "basis": "ज्यादातर ब्रांड्स हर 6 से 12 महीने में फिल्टर बदलने की सलाह देते हैं, और अगर पानी खारा या गंदा हो तो इससे पहले भी।"
+   },
+   "ro_membrane": {
+    "title": "RO membrane चेक करें",
+    "detail": "Membrane को टेस्ट करवा लें; इसे आमतौर पर हर दो साल में बदलने की ज़रूरत होती है।",
+    "basis": "पानी की क्वालिटी के हिसाब से RO membrane आमतौर पर 2 से 3 साल तक चलती है।"
+   },
+   "wm_drum": {
+    "title": "ड्रम-क्लीन साइकिल चलाएं",
+    "detail": "वॉशिंग-मशीन क्लीनर के साथ एक खाली हॉट साइकिल चलाएं, डोर सील को पोंछें और डिटर्जेंट ड्रॉअर को साफ करें।",
+    "basis": "नियमित ड्रम की सफाई से बदबू और डिटर्जेंट जमने की समस्या नहीं होती।"
+   },
+   "wm_check": {
+    "title": "वॉशिंग मशीन चेक-अप",
+    "detail": "एक टेक्नीशियन होज़, इनलेट फ़िल्टर और ड्रेन पंप को खराब होने से पहले चेक करता है।",
+    "basis": "होज़ और ड्रेन पंप का साल में एक बार चेक करवाना मैन्युफैक्चरर की आम सलाह है।"
+   },
+   "fridge_coils": {
+    "title": "फ्रिज की कॉइल्स और डोर सील्स साफ करें",
+    "detail": "पीछे या नीचे की कॉइल्स से धूल साफ करें और डोर सील्स को पोंछ लें ताकि फ्रिज अच्छे से कूलिंग करे।",
+    "basis": "धूल भरी कॉइल्स की वजह से कंप्रेसर को ज्यादा मेहनत करनी पड़ती है; साल में दो बार सफाई करने की सलाह दी जाती है।"
+   },
+   "fridge_check": {
+    "title": "Refrigerator चेक-अप",
+    "detail": "अगर फ्रिज कुछ साल पुराना है, तो उसकी कूलिंग और गैस लेवल चेक करवा लें।",
+    "basis": "समय-समय पर चेक करने से कूलिंग की समस्या का जल्दी पता चल जाता है।"
+   },
+   "chimney_filter": {
+    "title": "चिमनी फिल्टर साफ करें",
+    "detail": "फिल्टर को डिश सोप और गर्म पानी में भिगो दें, फिर धोकर सुखा लें।",
+    "basis": "तेल से भरे फिल्टर सक्शन कम कर देते हैं; इंडियन कुकिंग के लिए हर 1 से 2 महीने में सफाई करना सही सलाह है।"
+   },
+   "chimney_service": {
+    "title": "डीप चिमनी सर्विस",
+    "detail": "मोटर और डक्टिंग की डीप-क्लीनिंग करवाएं ताकि सक्शन बना रहे।",
+    "basis": "मैन्युफैक्चरर की सलाह के अनुसार हर 6 महीने में डीप क्लीन करवाना सही रहता है।"
+   },
+   "tank_clean": {
+    "title": "वॉटर टैंक साफ़ करें",
+    "detail": "पानी निकालें, रगड़कर साफ़ करें और फिर से भरें ताकि जमा हुआ पानी साफ़ रहे।",
+    "basis": "पब्लिक हेल्थ गाइडेंस के अनुसार घर के वॉटर टैंक को लगभग हर 6 महीने में साफ़ करना चाहिए।"
+   },
+   "paint_refresh": {
+    "title": "दीवारों पर पेंट करवाएं या टच-अप करें",
+    "detail": "नया पेंट दीवारों को सीलन से बचाता है और घर को चमकदार बनाता है।",
+    "basis": "इंटीरियर पेंट आमतौर पर 5 से 7 साल तक चलता है।"
+   },
+   "electrical_check": {
+    "title": "इलेक्ट्रिकल सेफ्टी चेक",
+    "detail": "मानसून से पहले एक electrician सॉकेट्स, MCBs, वायरिंग जॉइंट्स और अर्थिंग चेक करता है।",
+    "basis": "सॉकेट्स, MCBs और अर्थिंग का साल में एक बार चेक करवाना घरों के लिए स्टैंडर्ड इलेक्ट्रिकल-सेफ्टी सलाह है।"
+   },
+   "plumbing_check": {
+    "title": "नल, फ्लश और पाइप में लीकेज चेक करें",
+    "detail": "सिंक के नीचे, नलों के आसपास और टॉयलेट के पीछे देखें कि कहीं से पानी टपक तो नहीं रहा या नमी तो नहीं है।",
+    "basis": "छोटी लीकेज को शुरुआत में ही ठीक करना सबसे सस्ता पड़ता है।"
+   },
+   "pest_general": {
+    "title": "जनरल पेस्ट कंट्रोल",
+    "detail": "कॉकरोच, चींटियों और अन्य कीड़ों के लिए एक ट्रीटमेंट, जिसे मानसून से पहले करना सबसे अच्छा है।",
+    "basis": "नमी के साथ कीड़े बढ़ जाते हैं; बारिश से पहले एक बार और बारिश के बाद एक बार ट्रीटमेंट कराना एक आम रूटीन है।"
+   },
+   "deep_clean": {
+    "title": "पूरे घर की डीप क्लीनिंग",
+    "detail": "किचन, बाथरूम, फर्श और बालकनी की पूरी तरह से सफाई।",
+    "basis": "कई घरों में साल में एक या दो बार, अक्सर त्योहारों के सीजन से पहले, पूरी डीप क्लीनिंग की जाती है।"
+   }
+  }
+ },
+ "hing": {
+  "problems": {
+   "gas_smell": {
+    "title": "Gas ki smell ya LPG leak ka shak",
+    "causes": [
+     "Loose regulator ya tube",
+     "Cylinder valve leak",
+     "Burner on chhod diya"
+    ],
+    "try_first": [
+     "Koi bhi lights ya appliances on ya off MAT karein aur kuch bhi jalaayein nahi",
+     "Regulator ya cylinder knob tabhi band karein agar wahan tak pahunchna safe ho",
+     "Darwaze aur khidkiyan khol dein aur ghar se bahar nikal jayein",
+     "Bahar se apne gas distributor ka emergency number ya 112 call karein"
+    ],
+    "call_pro_when": "Hamesha. Yeh ek emergency hai, booking nahi.",
+    "service_note": "Gas leak ke liye Urban Company sahi jagah nahi hai. Apne gas distributor ya 112 ko call karein."
+   },
+   "electrical_danger": {
+    "title": "Sparking, jalne ki smell, shock ya hot socket",
+    "causes": [
+     "Loose ya damaged wiring",
+     "Overloaded socket",
+     "Faulty appliance"
+    ],
+    "try_first": [
+     "Agar safely aur dry hands ke saath kar sakein, toh MCB ya mains se main power switch off kar dein",
+     "Jo cheez smoke ya sparking kar rahi hai use unplug na karein; logon ko door rakhein",
+     "Wires, sockets ya wet surfaces ko touch na karein",
+     "Agar smoke ya fire ho, toh ghar se bahar nikal jayein aur 112 call karein"
+    ],
+    "call_pro_when": "Hamesha. Jab tak licensed electrician ise check na kar le, circuit ko phir se use na karein."
+   },
+   "pipe_leak": {
+    "title": "Pipe leak ho raha hai ya burst ho gaya hai",
+    "causes": [
+     "Worn joint ya washer",
+     "Cracked pipe",
+     "Loose connection"
+    ],
+    "try_first": [
+     "Us area ka water supply valve ya main valve band kar dein",
+     "Agar paani sockets ya appliances ke paas hai, toh pehle MCB se power switch off karein",
+     "Paani ponchh dein aur leak ke neeche ek bucket rakh dein"
+    ],
+    "call_pro_when": "Agar valve band karne ke baad bhi paani aa raha hai ya pipe wall ke andar hai."
+   },
+   "tap_leak": {
+    "title": "Tap se pani tapak raha hai ya leak ho raha hai",
+    "causes": [
+     "Washer ya cartridge ghis gaya hai",
+     "Tap body loose hai",
+     "Mineral build-up"
+    ],
+    "try_first": [
+     "Tap ko haath se poora band karein, zor mat lagayein",
+     "Agar tap tapakta rahe, toh sink ya basin ke neeche wala chhota isolation valve band kar dein",
+     "Check karein ki drip spout se aa raha hai ya base se"
+    ],
+    "call_pro_when": "Agar band karne ke baad bhi tapak raha hai, ya base ya pipe se pani leak ho raha hai. Plumber aksar washer ya cartridge replace kar deta hai."
+   },
+   "low_pressure": {
+    "title": "Low water pressure",
+    "causes": [
+     "Tap aerator ya shower head clogged hai",
+     "Koi valve poora open nahi hai",
+     "Tank ya pump ka issue hai"
+    ],
+    "try_first": [
+     "Check karein ki isolation valve poora open hai",
+     "Tap aerator ya shower head ko unscrew karke rinse karein",
+     "Dekhein ki problem ek tap mein hai ya poore ghar mein"
+    ],
+    "call_pro_when": "Agar har tap mein pressure weak hai, ya pump chal raha hai par water upar nahi aa raha."
+   },
+   "drain_blocked": {
+    "title": "Blocked sink ya drain",
+    "causes": [
+     "Grease, hair ya food waste",
+     "Trap mein debris"
+    ],
+    "try_first": [
+     "Drain mein hot water daalein",
+     "Plunger use karein",
+     "Alag-alag drain-cleaning chemicals mix na karein"
+    ],
+    "call_pro_when": "Agar plunger use karne ke baad bhi paani drain nahi ho raha, ya ek saath kai drains slow hain."
+   },
+   "flush_problem": {
+    "title": "Toilet flush ya cistern ki problem",
+    "causes": [
+     "Flush valve ya float ghis gaya hai",
+     "Cistern mein crack hai",
+     "Seal loose hai"
+    ],
+    "try_first": [
+     "Check karein ki float freely move kar raha hai",
+     "Agar paani lagatar beh raha hai toh cistern ka supply valve band kar dein"
+    ],
+    "call_pro_when": "Agar float adjust karne ke baad bhi paani beh raha hai, ya cistern cracked hai."
+   },
+   "water_tank_dirty": {
+    "title": "Ganda ya badbudar tank ka paani",
+    "causes": [
+     "Tank mein sediment ya algae hona",
+     "Purane ya corroded pipes"
+    ],
+    "try_first": [
+     "Jab tak paani saaf na ho jaye, untreated tap water na piyein",
+     "Paani saaf hone ke liye tap ko ek minute tak chalayein",
+     "Check karein ki tank last kab clean hua tha"
+    ],
+    "call_pro_when": "Agar tap chalane ke baad bhi paani discoloured ya smelly hai, toh tank ki deep cleaning ki zaroorat hai."
+   },
+   "geyser_not_heating": {
+    "title": "Geyser heat nahi kar raha",
+    "causes": [
+     "Switch ya MCB trip ho gaya hai",
+     "Faulty thermostat ya heating element",
+     "Zyada scale build-up"
+    ],
+    "try_first": [
+     "Check karein ki geyser switch aur MCB on hai aur indicator light jal rahi hai",
+     "Full tank heat hone ke liye 20 se 30 minutes wait karein",
+     "Geyser ka cover mat kholein"
+    ],
+    "call_pro_when": "Agar switch aur MCB on hain, light jal rahi hai par phir bhi paani thanda hai, toh element ya thermostat replace karne ki zaroorat ho sakti hai."
+   },
+   "geyser_leak": {
+    "title": "Geyser leak ho raha hai",
+    "causes": [
+     "Inlet ya outlet connection loose hona",
+     "Gasket ghis gayi hai",
+     "Tank corrode ho gaya hai"
+    ],
+    "try_first": [
+     "Geyser ko MCB se off karein, phir water inlet valve band kar dein",
+     "Jab tak power on hai, geyser ke paas mat jayein",
+     "Geyser ko geele haathon se touch na karein"
+    ],
+    "call_pro_when": "Hamesha. Paani aur electricity saath mein dangerous hote hain, isliye check karwane tak ise use na karein."
+   },
+   "geyser_noise": {
+    "title": "Geyser se awaaz aa rahi hai",
+    "causes": [
+     "Heating element par scale build-up",
+     "Tank mein high pressure",
+     "Faulty safety valve"
+    ],
+    "try_first": [
+     "Temperature setting kam karein",
+     "Agar awaaz loud ya hissing hai toh thodi der ke liye switch off kar dein",
+     "Check karein ki kya paani slow heat ho raha hai ya cloudy hai"
+    ],
+    "call_pro_when": "Agar awaaz continue rahe, loud hissing ho, ya safety valve se paani drip kare. Scale hatane ke liye technician se descaling karwani padegi."
+   },
+   "ac_not_cooling": {
+    "title": "AC cooling nahi kar raha",
+    "causes": [
+     "Dirty filters ya coils",
+     "Refrigerant gas kam hai",
+     "Outdoor unit block hai",
+     "Thermostat ya sensor fault"
+    ],
+    "try_first": [
+     "Filters wash karein aur Cool mode mein 24 degrees par switch on karein",
+     "Check karein ki outdoor unit block na ho aur room band ho",
+     "Remote ki batteries aur mode check karein"
+    ],
+    "call_pro_when": "Agar filters saaf karne ke baad bhi cooling nahi ho rahi, toh shayad gas check ya deep service ki zaroorat hai."
+   },
+   "ac_leaking": {
+    "title": "AC se paani leak ho raha hai",
+    "causes": [
+     "Drain pipe choke hona",
+     "Dirty filter",
+     "Gas kam hone se ice jamna"
+    ],
+    "try_first": [
+     "AC switch off kar dein",
+     "Filters wash kar lein",
+     "Check karein ki drain pipe kinked ya blocked toh nahi hai"
+    ],
+    "call_pro_when": "Agar cleaning ke baad bhi leak ho raha hai, toh drain ya coil ke liye technician ko bulayein."
+   },
+   "ac_noise": {
+    "title": "AC noise kar raha hai",
+    "causes": [
+     "Loose panels ya screws",
+     "Dirty fan",
+     "Fan motor ya compressor fail ho raha hai"
+    ],
+    "try_first": [
+     "Agar grinding ya squealing sound aaye toh switch off kar dein",
+     "Check karein ki outdoor unit firm base par hai aur usse kuch touch toh nahi ho raha",
+     "Loose covers check karein"
+    ],
+    "call_pro_when": "Agar grinding, squealing ya clicking sound continue rahe, toh technician se check karwane tak use karna band kar dein."
+   },
+   "ac_smell": {
+    "title": "AC se bad smell aa rahi hai",
+    "causes": [
+     "Dirty filters ya coils",
+     "Damp drain tray"
+    ],
+    "try_first": [
+     "Filters ko wash karein aur poori tarah sukhne dein",
+     "Use karne ke baad 15 minutes ke liye fan mode chalayein"
+    ],
+    "call_pro_when": "Agar filters saaf karne ke baad bhi smell rahe, toh deep clean karwana sahi rahega."
+   },
+   "ac_not_starting": {
+    "title": "AC switch on nahi ho raha",
+    "causes": [
+     "MCB trip ho gaya ya power nahi hai",
+     "Remote ki batteries",
+     "Faulty board ya capacitor"
+    ],
+    "try_first": [
+     "AC ka MCB aur wall switch check karein",
+     "Remote ki batteries badal dein",
+     "Unit par diye gaye button ko try karein"
+    ],
+    "call_pro_when": "Agar power hai par kuch nahi ho raha, toh technician se board ya capacitor check karwayein."
+   },
+   "ro_taste": {
+    "title": "Water purifier: bad taste ya smell",
+    "causes": [
+     "Filters replace karne ka time ho gaya hai",
+     "Membrane kharab ho gayi hai",
+     "Stored water purana ho gaya hai"
+    ],
+    "try_first": [
+     "Check karein ki filters last kab change hue the",
+     "Kuch litres paani nikaal kar tank flush karein"
+    ],
+    "call_pro_when": "Agar 6 se 12 months se zyada ho gaye hain, toh filters ya membrane change karne ki zaroorat ho sakti hai."
+   },
+   "ro_flow": {
+    "title": "Water purifier slow hai, kaam nahi kar raha ya leak ho raha hai",
+    "causes": [
+     "Filters clogged hain",
+     "Inlet pressure kam hai",
+     "Tube loose hai ya pump faulty hai"
+    ],
+    "try_first": [
+     "Check karein ki water supply aur inlet valve on hai",
+     "Power adapter ki light check karein",
+     "Agar leak ho raha hai toh inlet band kar dein"
+    ],
+    "call_pro_when": "Agar on hai aur paani aa raha hai par nikal nahi raha, toh technician se filters aur pump check karwayein."
+   },
+   "wm_not_draining": {
+    "title": "Washing machine drain nahi ho rahi",
+    "causes": [
+     "Drain hose mudi hui ya blocked hai",
+     "Drain filter ya pump clogged hai"
+    ],
+    "try_first": [
+     "Wall switch se off karein aur check karein ki drain hose mudi hui toh nahi hai",
+     "Agar aapke model mein chhota drain filter hai toh use check karein"
+    ],
+    "call_pro_when": "Agar hose clear hai aur phir bhi drain nahi ho raha, toh pump ke liye technician ko bulayein."
+   },
+   "wm_noise": {
+    "title": "Washing machine ka noise ya vibration",
+    "causes": [
+     "Uneven load",
+     "Machine level nahi hai",
+     "Bearing ya shock absorbers ghis gaye hain"
+    ],
+    "try_first": [
+     "Kapde redistribute karein aur overloading se bachein",
+     "Check karein ki machine ke chaaro feet level par hain"
+    ],
+    "call_pro_when": "Agar balanced load ke saath bhi loud grinding ya banging sound aa rahi hai, toh bearing kharab ho sakta hai."
+   },
+   "wm_not_starting": {
+    "title": "Washing machine start ya spin nahi ho rahi",
+    "causes": [
+     "Door latch nahi laga",
+     "Power nahi hai ya MCB trip ho gaya hai",
+     "Faulty door lock ya control board"
+    ],
+    "try_first": [
+     "Door latch check karein aur dekhein ki power on hai",
+     "Wall switch se ek minute ke liye off karein aur phir restart karein"
+    ],
+    "call_pro_when": "Agar power aur door sahi hai phir bhi start nahi ho rahi."
+   },
+   "fridge_not_cooling": {
+    "title": "Fridge cool nahi kar raha",
+    "causes": [
+     "Dusty coils",
+     "Thermostat galat set hai",
+     "Door seal sahi se band nahi ho raha",
+     "Compressor ya gas ki problem"
+    ],
+    "try_first": [
+     "Plug aur temperature dial check karein",
+     "Check karein ki door seal sahi se band ho aur vents food se block na hon",
+     "Peeche ya neeche ki coils saaf karein"
+    ],
+    "call_pro_when": "Agar settings, seals aur coils sahi hain, toh gas ya compressor fault ho sakta hai. Tab tak perishable food kahin aur rakh dein."
+   },
+   "fridge_noise_leak": {
+    "title": "Fridge mein noise, ice build-up ya niche paani",
+    "causes": [
+     "Blocked defrost drain",
+     "Door seal mein gap",
+     "Fan ya compressor ka wear"
+    ],
+    "try_first": [
+     "Door seals check karein aur dekhein ki door poora band ho raha hai",
+     "Power off karke heavily iced freezer ko defrost karein"
+    ],
+    "call_pro_when": "Agar noise loud hai ya defrost karne ke baad bhi paani jama ho raha hai."
+   },
+   "chimney_suction": {
+    "title": "Chimney ka suction weak hai ya noise aa rahi hai",
+    "causes": [
+     "Oil se clogged filters",
+     "Dirty motor ya blades"
+    ],
+    "try_first": [
+     "Filters ko garam soapy water se saaf karein",
+     "Check karein ki filter sahi tareeke se fitted hai"
+    ],
+    "call_pro_when": "Agar filters saaf karne ke baad bhi suction weak hai, toh deep service ki zaroorat hai."
+   },
+   "light_fan": {
+    "title": "Light, fan ya socket kaam nahi kar raha",
+    "causes": [
+     "Bulb phook gaya hai ya loose fitting hai",
+     "MCB trip ho gaya hai",
+     "Faulty switch, regulator ya capacitor"
+    ],
+    "try_first": [
+     "Us room ki MCB check karein",
+     "Bulb tabhi badlein jab wall se power switch off ho",
+     "Switch boards ya fans khud mat kholein"
+    ],
+    "call_pro_when": "Agar ek point bilkul dead hai ya fan sirf hum kar raha hai par ghoom nahi raha, toh electrician se switch ya capacitor fix karwayein."
+   },
+   "mcb_trips": {
+    "title": "MCB ya power baar baar trip ho rahi hai",
+    "causes": [
+     "Overloaded circuit",
+     "Faulty appliance",
+     "Wiring ya earthing fault"
+    ],
+    "try_first": [
+     "Us circuit ke saare appliances unplug karein, MCB ko ek baar reset karein, phir ek-ek karke plug in karein taaki culprit mil sake",
+     "Agar turant trip ho jaye toh baar baar reset na karein"
+    ],
+    "call_pro_when": "Agar kuch bhi plug in na hone par bhi trip ho, ya jalne ki smell aaye, toh electrician ko call karein."
+   },
+   "pests_general": {
+    "title": "Cockroaches, ants ya doosre pests",
+    "causes": [
+     "Food ya water ka access",
+     "Cracks aur drains entry points ki tarah",
+     "Monsoon ki humidity"
+    ],
+    "try_first": [
+     "Food seal karein, spills wipe karein aur daily waste bahar nikaalein",
+     "Dripping taps fix karein taaki standing water na rahe",
+     "Drains aur pipes ke paas ke gaps block karein"
+    ],
+    "call_pro_when": "Agar ek hafte ki cleaning ke baad bhi aap unhe daily dekhte hain, toh professional treatment zyada behtar kaam karta hai."
+   },
+   "termite": {
+    "title": "Lakdi mein termites",
+    "causes": [
+     "Lakdi ke paas moisture",
+     "Untreated wooden fittings"
+    ],
+    "try_first": [
+     "Area ko dry rakhein",
+     "Affected wood par paint na karein",
+     "Note karein kaunse furniture ya door frames affected hain"
+    ],
+    "call_pro_when": "Hamesha. Termites chupke se phailte hain aur professional treatment ki zaroorat hoti hai."
+   },
+   "bed_bugs": {
+    "title": "Bed bugs",
+    "causes": [
+     "Luggage ya second-hand furniture ke saath bugs aa sakte hain"
+    ],
+    "try_first": [
+     "Bedding ko hot cycle par wash karein aur tez dhoop ya heat mein sukhayein",
+     "Infested furniture ko doosre rooms mein move na karein"
+    ],
+    "call_pro_when": "Agar washing ke baad bhi bites hote rahein, toh professional two-visit treatment ki zaroorat pad sakti hai."
+   },
+   "damp_seepage": {
+    "title": "Damp walls, seepage ya paint nikal raha hai",
+    "causes": [
+     "Koi hidden pipe ya bathroom leak",
+     "Chhat ya wall se baarish ka paani aana",
+     "Poor ventilation"
+    ],
+    "try_first": [
+     "Pehle source dhundhein: kya patch bathroom, kitchen ya outer wall ke paas hai?",
+     "Area ko sukhayein aur airflow improve karein",
+     "Jab tak leak fix na ho jaye, repaint na karein"
+    ],
+    "call_pro_when": "Agar ye baar-baar ho raha hai, toh painting se pehle plumber se leak trace karwayein."
+   },
+   "repaint": {
+    "title": "Walls purani lag rahi hain ya repainting ki zaroorat hai",
+    "causes": [
+     "Age aur wear",
+     "Purane damp stains"
+    ],
+    "try_first": [
+     "Pehle check karein ki koi damp na ho",
+     "Decide karein ki kaunse rooms ya walls repaint karne hain"
+    ],
+    "call_pro_when": "Jab aap repaint karne ke liye ready hon, toh professional kaam se zyada cleaner finish milega."
+   },
+   "carpentry": {
+    "title": "Door, cabinet, drawer ya furniture repair",
+    "causes": [
+     "Loose hinges ya screws",
+     "Humidity se wood ka phool jaana",
+     "Ghisey hue fittings"
+    ],
+    "try_first": [
+     "Loose screws ko tight karein",
+     "Hinge ko wipe karein aur ek drop oil daalein"
+    ],
+    "call_pro_when": "Agar wo warped, broken hai ya tight karne ke baad bhi band nahi ho raha."
+   },
+   "microwave": {
+    "title": "Microwave heat nahi kar raha ya kaam nahi kar raha",
+    "causes": [
+     "Door switch ya latch mein fault",
+     "Magnetron ya fuse kharab hai"
+    ],
+    "try_first": [
+     "Plug check karein aur dekhein ki door poora band ho raha hai",
+     "Agar sparks aayein ya jalne ki smell aaye toh use karna band kar dein"
+    ],
+    "call_pro_when": "Agar microwave chal raha hai par heat nahi kar raha, toh technician se repair karwayein; ise khud na kholein."
+   },
+   "dirty_home": {
+    "title": "Ghar ko deep clean ki zaroorat hai",
+    "causes": [
+     "Mahino tak dust, grease aur hard-water stains jama ho jaate hain"
+    ],
+    "try_first": [
+     "Kitchen aur bathrooms se start karein, kyunki wahan sabse zyada grease aur scale jama hota hai"
+    ],
+    "call_pro_when": "Jab aapko sab kuch ek baar mein thoroughly karwana ho, jaise kisi festival se pehle ya move karne ke baad."
+   }
+  },
+  "tasks": {
+   "ac_service": {
+    "title": "Summer se pehle AC service",
+    "detail": "Coils aur filters ko deep-clean karein, gas aur drain check karein taaki cooling achhi ho aur power kam use ho.",
+    "basis": "Manufacturers advise karte hain ki cooling season se pehle saal mein kam se kam ek baar service karwayein."
+   },
+   "ac_filters": {
+    "title": "AC filters saaf karein",
+    "detail": "Switch off karein, mesh filters bahar nikalein, rinse karein, sukhayein aur wapas laga dein.",
+    "basis": "Dust-clogged filters se AC ko zyada mehnat karni padti hai; heavy use mein har kuch hafton mein rinse karna standard advice hai."
+   },
+   "geyser_service": {
+    "title": "Winter se pehle geyser check karein",
+    "detail": "Scale saaf karein, heating element, safety valve aur anode check karein taaki heating safely ho.",
+    "basis": "Saal mein ek baar descale aur safety-valve check karna typical manufacturer advice hai, khaas kar hard water ke saath."
+   },
+   "ro_filters": {
+    "title": "RO filters change karein",
+    "detail": "Sediment aur carbon filters replace karein taaki paani saaf rahe aur flow steady rahe.",
+    "basis": "Zyadatar brands har 6 se 12 months mein filter change karne ki advice dete hain, agar paani hard ya ganda ho toh pehle bhi."
+   },
+   "ro_membrane": {
+    "title": "RO membrane check",
+    "detail": "Membrane test karwa lein; ise har do saal mein replace karne ki zaroorat hoti hai.",
+    "basis": "Water quality ke hisaab se RO membranes aam taur par 2 se 3 saal tak chalti hain."
+   },
+   "wm_drum": {
+    "title": "Drum-clean cycle chalayein",
+    "detail": "Washing-machine cleaner ke saath ek empty hot cycle chalayein, door seal ko wipe karein aur detergent drawer saaf karein.",
+    "basis": "Regular drum cleaning se smell aur detergent build-up nahi hota."
+   },
+   "wm_check": {
+    "title": "Washing machine check-up",
+    "detail": "Ek technician hoses, inlet filter aur drain pump check karta hai unke kharab hone se pehle.",
+    "basis": "Hoses aur drain pump ka saal mein ek baar check karna manufacturer ki common advice hai."
+   },
+   "fridge_coils": {
+    "title": "Fridge coils aur door seals saaf karein",
+    "detail": "Back ya bottom coils se dust saaf karein aur door seals wipe karein taaki cooling efficient rahe.",
+    "basis": "Dusty coils ki wajah se compressor ko zyada mehnat karni padti hai; saal mein do baar saaf karne ki advice di jaati hai."
+   },
+   "fridge_check": {
+    "title": "Refrigerator check-up",
+    "detail": "Agar fridge kuch saal purana hai, toh cooling aur gas level check karwa lein.",
+    "basis": "Periodic check-up se cooling ki problems jaldi pakad mein aa jati hain."
+   },
+   "chimney_filter": {
+    "title": "Chimney filter saaf karein",
+    "detail": "Filter ko garam paani aur dish soap mein bhigo dein, phir rinse karke sukha lein.",
+    "basis": "Oil-clogged filters se suction kam ho jata hai; Indian cooking ke liye har 1 se 2 mahine mein cleaning karna standard advice hai."
+   },
+   "chimney_service": {
+    "title": "Deep chimney service",
+    "detail": "Motor aur ducting ko deep-clean karein taaki suction strong rahe.",
+    "basis": "Har 6 months mein deep clean karna typical manufacturer advice hai."
+   },
+   "tank_clean": {
+    "title": "Water tank saaf karein",
+    "detail": "Drain, scrub aur refill karein taaki stored water saaf rahe.",
+    "basis": "Public health guidance ke mutabiq household water tanks ko har 6 months mein saaf karna chahiye."
+   },
+   "paint_refresh": {
+    "title": "Walls ko repaint ya touch up karein",
+    "detail": "Fresh paint walls ko dampness se bachata hai aur ghar ko bright banata hai.",
+    "basis": "Interior paint typically 5 se 7 years tak chalta hai."
+   },
+   "electrical_check": {
+    "title": "Electrical safety check",
+    "detail": "Monsoon se pehle ek electrician sockets, MCBs, wiring joints aur earthing check karta hai.",
+    "basis": "Sockets, MCBs aur earthing ka yearly check karna standard household electrical-safety advice hai."
+   },
+   "plumbing_check": {
+    "title": "Taps, flush aur pipes mein leaks check karein",
+    "detail": "Sinks ke neeche, taps ke paas aur toilets ke peeche drips ya damp patches dekhein.",
+    "basis": "Chote leaks ko jaldi fix karna sasta padta hai."
+   },
+   "pest_general": {
+    "title": "General pest control",
+    "detail": "Cockroaches, ants aur baaki pests ke liye treatment, monsoon se pehle karna best hai.",
+    "basis": "Humidity ke saath pests badh jaate hain; baarish se pehle ek treatment aur baad mein ek treatment karna common routine hai."
+   },
+   "deep_clean": {
+    "title": "Full home deep clean",
+    "detail": "Kitchen, bathrooms, floors aur balcony ki thorough cleaning.",
+    "basis": "Bahut saare households saal mein ek ya do baar full deep clean karte hain, aksar festive season se pehle."
+   }
+  }
+ }
+}

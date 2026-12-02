@@ -79,7 +79,7 @@ button { font-family: inherit; }
 @keyframes ring { 0% { transform: scale(.85); opacity: .9; } 100% { transform: scale(1.35); opacity: 0; } }
 .fab:active { transform: scale(.95); }
 .fab-badge { position: absolute; top: -3px; right: -3px; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 11px; background: var(--red); color: #fff; font: 700 12px/22px var(--sans); text-align: center; box-shadow: 0 0 0 2px #fff; z-index: 2; }
-.fab-tip { position: fixed; z-index: 25; bottom: calc(88px + env(safe-area-inset-bottom)); right: max(86px, calc((100vw - var(--w)) / 2 + 86px)); background: #111; color: #fff; font: 600 13px var(--sans); padding: 7px 12px; border-radius: 10px 10px 3px 10px; box-shadow: 0 4px 14px rgba(0,0,0,.25); animation: bob 2.2s ease-in-out infinite; }
+.fab-tip { position: fixed; z-index: 25; bottom: calc(83px + env(safe-area-inset-bottom)); right: max(88px, calc((100vw - var(--w)) / 2 + 88px)); display: flex; align-items: center; background: #fff; color: #111; border: 1px solid #E1D9FA; border-radius: 14px; box-shadow: 0 8px 24px rgba(111,66,229,.22); animation: tipin .35s cubic-bezier(.2,1.3,.4,1); }
 @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
 
 /* ---------- the HomeCue screen (a full app screen) ---------- */
@@ -309,3 +309,52 @@ button { font-family: inherit; }
 
 .hc-body { min-height: 100%; display: flex; flex-direction: column; }
 .hc-body > .view { flex: 1; }
+
+.fab-tip::after { content: ""; position: absolute; right: -6px; top: 50%; width: 11px; height: 11px; background: #fff; border-right: 1px solid #E1D9FA; border-top: 1px solid #E1D9FA; transform: translateY(-50%) rotate(45deg); }
+.fab-tip button { background: none; border: 0; font: 600 14px var(--sans); color: #111; cursor: pointer; padding: 9px 4px 9px 12px; display: inline-flex; align-items: center; gap: 6px; }
+.fab-tip #tipX { padding: 9px 10px 9px 4px; color: #8a8a93; font-size: 18px; line-height: 1; }
+.tip-star { color: var(--brand); }
+@keyframes tipin { from { opacity: 0; transform: translateX(12px) scale(.92); } to { opacity: 1; transform: none; } }
+@media (min-width: 900px) { .fab-tip { right: 112px; bottom: 44px; } }
+
+/* voice and language */
+.voice-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 8px; }
+.lang-seg { display: inline-flex; border: 1px solid #D5D5DA; border-radius: 999px; overflow: hidden; }
+.lang-seg button { background: #fff; border: 0; padding: 5px 11px; font: 600 12.5px var(--sans); color: #555; cursor: pointer; }
+.lang-seg button.on { background: #111; color: #fff; }
+.spk { display: inline-flex; align-items: center; gap: 5px; background: #fff; border: 1px solid #D5D5DA; border-radius: 999px; padding: 4px 11px; font: 600 12.5px var(--sans); color: #555; cursor: pointer; }
+.spk .ico { width: 16px; height: 16px; }
+.spk[aria-pressed="true"] { background: var(--brand-t); border-color: var(--brand); color: var(--brand-d); }
+.mic { flex: none; width: 46px; height: 46px; border-radius: 50%; border: 1px solid #D0D0D5; background: #fff; color: #333; display: grid; place-items: center; cursor: pointer; }
+.mic .ico { width: 22px; height: 22px; }
+.mic.on { background: var(--red); border-color: var(--red); color: #fff; animation: micpulse 1.1s ease-in-out infinite; }
+@keyframes micpulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(217,58,43,.5); } 50% { box-shadow: 0 0 0 10px rgba(217,58,43,0); } }
+@media (max-width: 380px) { .spk span { display: none; } }
+
+/* did that fix it, and the booking summary */
+.fixrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; padding-top: 2px; }
+.summary { background: #fff; border: 1px dashed #BDBDC4; border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.summary pre { margin: 0; white-space: pre-wrap; font: 13px/1.45 var(--sans); color: #333; }
+
+/* the home map */
+.homemap { background: var(--tile); border-radius: var(--radius); padding: 10px 10px 6px; }
+.homemap svg { display: block; width: 100%; height: auto; }
+.homemap .room { fill: #fff; stroke: #DADADF; stroke-width: 1.4; }
+.homemap .rname { font: 600 9.5px var(--sans); fill: #9a9aa3; letter-spacing: .04em; text-transform: uppercase; }
+.homemap .lbl { font: 600 10.5px var(--sans); fill: #222; text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+.homemap .sdot { animation: sdp 1.6s ease-in-out infinite; }
+@keyframes sdp { 50% { opacity: .45; } }
+.homemap .ap { cursor: pointer; outline: none; }
+.homemap .ap.ghost use { opacity: .28; }
+.homemap .ap.ghost .lbl { fill: #9a9aa3; }
+.homemap .ap:hover .halo, .homemap .ap:focus-visible .halo, .homemap .ap.sel .halo { stroke: var(--brand); fill: var(--brand-t); }
+.homemap .halo { fill: transparent; stroke: transparent; stroke-width: 2; }
+.homemap .ghost .halo { stroke: #C9C9D0; stroke-dasharray: 3 3; }
+.homemap .plus { font: 700 14px var(--sans); fill: var(--brand); text-anchor: middle; }
+.mapsum { display: flex; align-items: center; gap: 8px; font: 600 13px var(--sans); padding: 8px 4px 2px; color: #333; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.dot.ok { background: var(--green); } .dot.warn { background: #E8A317; } .dot.now { background: var(--red); }
+.mapdetail { margin-top: 10px; }
+.mapdetail .ht { gap: 8px; }
+.mapdetail .acts { display: flex; gap: 8px; flex-wrap: wrap; }
+@media (min-width: 900px) { .homemap { max-width: 640px; } .mapdetail { max-width: 640px; } }

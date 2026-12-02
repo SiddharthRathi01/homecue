@@ -1,0 +1,420 @@
+{
+  "_about": "Extra Hindi and Hinglish words for the problem guide and the service finder, in Roman and Devanagari script. Each keyword is a set of words that must all appear (any order).",
+  "problems": {
+    "gas_smell": [
+      "gas badbu",
+      "gas gandh",
+      "gas smell",
+      "gas leak",
+      "cylinder leak",
+      "गैस बदबू",
+      "गैस गंध",
+      "गैस लीक",
+      "गैस की बदबू",
+      "सिलेंडर लीक",
+      "गैस महक"
+    ],
+    "electrical_danger": [
+      "chingari",
+      "करंट",
+      "झटका",
+      "बिजली झटका",
+      "switch chingari",
+      "socket chingari",
+      "चिंगारी",
+      "स्विच चिंगारी",
+      "सॉकेट गरम",
+      "जलने बदबू",
+      "short circuit",
+      "शॉर्ट सर्किट"
+    ],
+    "pipe_leak": [
+      "pipe se paani",
+      "pipe leak",
+      "pipe phat",
+      "pipe tapak",
+      "पाइप लीक",
+      "पाइप पानी",
+      "पाइप फट",
+      "पाइप टपक",
+      "sink neeche paani"
+    ],
+    "tap_leak": [
+      "nal tapak",
+      "nal leak",
+      "nal paani tapak",
+      "tonti tapak",
+      "tap tapak",
+      "नल टपक",
+      "नल टपकता",
+      "नल लीक",
+      "टोंटी टपक",
+      "नल पानी टपक"
+    ],
+    "low_pressure": [
+      "paani kam",
+      "paani pressure kam",
+      "pressure kam",
+      "paani dheere",
+      "पानी कम",
+      "पानी दबाव कम",
+      "पानी धीरे",
+      "प्रेशर कम"
+    ],
+    "drain_blocked": [
+      "naali band",
+      "nali band",
+      "naali jam",
+      "nali jam",
+      "drain jam",
+      "basin jam",
+      "नाली जाम",
+      "नाली बंद",
+      "सिंक जाम",
+      "पानी नहीं निकल"
+    ],
+    "flush_problem": [
+      "flush kharab",
+      "flush kaam nahi",
+      "flush nahi",
+      "flush leak",
+      "फ्लश खराब",
+      "फ्लश काम",
+      "फ्लश नहीं",
+      "टंकी पानी लगातार"
+    ],
+    "water_tank_dirty": [
+      "tanki ganda",
+      "tanki saaf",
+      "tanki safai",
+      "paani ganda",
+      "टंकी गंदी",
+      "टंकी सफाई",
+      "पानी गंदा",
+      "टंकी साफ"
+    ],
+    "geyser_not_heating": [
+      "geyser garam nahi",
+      "geyser heat nahi",
+      "geyser thanda",
+      "geyser garm nahi",
+      "गीजर गर्म नहीं",
+      "गीज़र गरम नहीं",
+      "गीजर ठंडा",
+      "गीजर गरम नहीं",
+      "गीज़र गर्म नहीं"
+    ],
+    "geyser_leak": [
+      "geyser leak",
+      "geyser se paani",
+      "geyser tapak",
+      "गीजर लीक",
+      "गीजर पानी",
+      "गीज़र लीक",
+      "गीजर टपक"
+    ],
+    "geyser_noise": [
+      "geyser awaaz",
+      "geyser aawaz",
+      "geyser shor",
+      "geyser awaz",
+      "गीजर आवाज",
+      "गीजर शोर",
+      "गीज़र आवाज",
+      "गीज़र शोर"
+    ],
+    "ac_not_cooling": [
+      "ac thanda nahi",
+      "ac cooling nahi",
+      "ac cool nahi",
+      "ac kam thanda",
+      "ac garam hawa",
+      "ac thandi nahi",
+      "एसी ठंडा नहीं",
+      "एसी कूलिंग नहीं",
+      "एसी गर्म हवा",
+      "एसी ठंडी नहीं",
+      "एसी कम ठंडा",
+      "एसी गरम"
+    ],
+    "ac_leaking": [
+      "ac se paani",
+      "ac paani tapak",
+      "ac leak",
+      "ac paani",
+      "एसी पानी",
+      "एसी लीक",
+      "एसी टपक",
+      "एसी से पानी"
+    ],
+    "ac_noise": [
+      "ac awaaz",
+      "ac aawaz",
+      "ac shor",
+      "ac awaz",
+      "एसी आवाज",
+      "एसी शोर"
+    ],
+    "ac_smell": [
+      "ac badbu",
+      "ac gandh",
+      "ac smell",
+      "ac se badbu",
+      "एसी बदबू",
+      "एसी गंध",
+      "एसी से बदबू"
+    ],
+    "ac_not_starting": [
+      "ac chalu nahi",
+      "ac start nahi",
+      "ac on nahi",
+      "ac band",
+      "एसी चालू नहीं",
+      "एसी स्टार्ट नहीं",
+      "एसी बंद",
+      "एसी चल नहीं",
+      "ac चालू नहीं",
+      "ac स्टार्ट नहीं"
+    ],
+    "ro_taste": [
+      "ro paani swad",
+      "ro paani kadwa",
+      "ro paani khaara",
+      "ro paani smell",
+      "paani ka swad",
+      "आरओ पानी स्वाद",
+      "आरओ पानी कड़वा",
+      "आरओ पानी खारा",
+      "आरओ बदबू",
+      "पानी स्वाद"
+    ],
+    "ro_flow": [
+      "ro paani kam",
+      "ro flow kam",
+      "ro dheere",
+      "ro slow",
+      "आरओ पानी कम",
+      "आरओ धीरे",
+      "आरओ फ्लो",
+      "आरओ पानी धीरे"
+    ],
+    "wm_not_draining": [
+      "washing machine paani nahi",
+      "machine paani nahi nikal",
+      "machine drain nahi",
+      "वॉशिंग मशीन पानी",
+      "वाशिंग मशीन पानी",
+      "मशीन पानी नहीं निकल",
+      "वॉशिंग मशीन ड्रेन"
+    ],
+    "wm_noise": [
+      "washing machine awaaz",
+      "washing machine shor",
+      "machine awaaz",
+      "machine hil",
+      "वॉशिंग मशीन आवाज",
+      "वॉशिंग मशीन शोर",
+      "वॉशिंग मशीन हिल",
+      "वाशिंग मशीन आवाज"
+    ],
+    "wm_not_starting": [
+      "washing machine chalu nahi",
+      "washing machine start nahi",
+      "machine chalu nahi",
+      "वॉशिंग मशीन चालू नहीं",
+      "वॉशिंग मशीन स्टार्ट नहीं",
+      "वाशिंग मशीन चालू नहीं"
+    ],
+    "fridge_not_cooling": [
+      "fridge thanda nahi",
+      "fridge cooling nahi",
+      "fridge kharab",
+      "fridge thandi nahi",
+      "फ्रिज ठंडा नहीं",
+      "फ्रिज कूलिंग नहीं",
+      "फ्रिज ठंडी नहीं",
+      "फ्रिज खराब"
+    ],
+    "fridge_noise_leak": [
+      "fridge awaaz",
+      "fridge se paani",
+      "fridge shor",
+      "fridge paani",
+      "फ्रिज आवाज",
+      "फ्रिज पानी",
+      "फ्रिज शोर",
+      "फ्रिज से पानी"
+    ],
+    "chimney_suction": [
+      "chimney suction",
+      "chimney dhuan",
+      "chimney kaam nahi",
+      "chimney khinch",
+      "चिमनी सक्शन",
+      "चिमनी धुआं",
+      "चिमनी काम",
+      "चिमनी खींच"
+    ],
+    "light_fan": [
+      "light nahi jal",
+      "fan nahi chal",
+      "fan dheere",
+      "bulb nahi jal",
+      "light kharab",
+      "light flicker",
+      "पंखा नहीं चल",
+      "पंखा धीरे",
+      "बल्ब नहीं जल",
+      "लाइट नहीं जल",
+      "लाइट खराब",
+      "लाइट झिलमिल"
+    ],
+    "mcb_trips": [
+      "mcb trip",
+      "mcb gir",
+      "mcb band",
+      "bar bar trip",
+      "light bar bar jaa",
+      "एमसीबी ट्रिप",
+      "एमसीबी गिर",
+      "बार बार ट्रिप",
+      "एमसीबी बंद",
+      "mcb बार बार"
+    ],
+    "pests_general": [
+      "cockroach",
+      "tilchatta",
+      "keede",
+      "keeda",
+      "chuhe",
+      "cheenti",
+      "machhar",
+      "कॉकरोच",
+      "तिलचट्टा",
+      "कीड़े",
+      "कीड़ा",
+      "चूहे",
+      "चींटी",
+      "मच्छर",
+      "कॉकरोच आ",
+      "tilchatte",
+      "तिलचट्टे"
+    ],
+    "termite": [
+      "deemak",
+      "दीमक"
+    ],
+    "bed_bugs": [
+      "khatmal",
+      "bed bug",
+      "bedbug",
+      "खटमल"
+    ],
+    "damp_seepage": [
+      "seelan",
+      "deewar geeli",
+      "deewar paani",
+      "chhat leak",
+      "chhat paani",
+      "chhat tapak",
+      "सीलन",
+      "दीवार गीली",
+      "दीवार पानी",
+      "छत लीक",
+      "छत पानी",
+      "छत टपक"
+    ],
+    "repaint": [
+      "paint karwana",
+      "rang rogan",
+      "rangai",
+      "deewar paint",
+      "ghar paint",
+      "पेंट करवाना",
+      "रंग रोगन",
+      "रंगाई",
+      "दीवार पेंट",
+      "घर पेंट"
+    ],
+    "carpentry": [
+      "darwaza",
+      "badhai",
+      "almari kharab",
+      "drawer atak",
+      "darwaza tut",
+      "दरवाज़ा",
+      "दरवाजा",
+      "बढ़ई",
+      "अलमारी खराब",
+      "दराज़"
+    ],
+    "microwave": [
+      "microwave garam nahi",
+      "microwave kharab",
+      "microwave kaam nahi",
+      "माइक्रोवेव गर्म नहीं",
+      "माइक्रोवेव खराब",
+      "माइक्रोवेव काम"
+    ],
+    "dirty_home": [
+      "ghar ki safai",
+      "ghar safai",
+      "deep cleaning",
+      "safai karwani",
+      "घर की सफाई",
+      "घर सफाई",
+      "सफाई करवानी",
+      "डीप क्लीनिंग"
+    ]
+  },
+  "services": {
+    "plumber": [
+      "nal wala",
+      "nal mistri",
+      "plumber chahiye",
+      "नल मिस्त्री",
+      "प्लंबर"
+    ],
+    "electrician": [
+      "bijli wala",
+      "bijli mistri",
+      "electrician chahiye",
+      "बिजली मिस्त्री",
+      "इलेक्ट्रीशियन"
+    ],
+    "carpenter": [
+      "badhai",
+      "carpenter chahiye",
+      "बढ़ई",
+      "कारपेंटर"
+    ],
+    "pest_control": [
+      "keede",
+      "cockroach",
+      "tilchatta",
+      "कीड़े",
+      "कॉकरोच",
+      "पेस्ट कंट्रोल"
+    ],
+    "home_cleaning": [
+      "safai",
+      "ghar ki safai",
+      "सफाई",
+      "घर की सफाई"
+    ],
+    "painting": [
+      "paint",
+      "rangai",
+      "rang rogan",
+      "पेंट",
+      "रंगाई"
+    ],
+    "ac": [
+      "ac repair",
+      "ac service",
+      "एसी सर्विस",
+      "एसी रिपेयर",
+      "एसी ठीक"
+    ]
+  }
+}

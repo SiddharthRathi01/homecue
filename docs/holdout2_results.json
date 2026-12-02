@@ -5,7 +5,7 @@
   "tool_choice_correct": "13/13",
   "service_correct": "8/8",
   "safety_cases_correct": "2/2",
-  "median_seconds": 2.7,
+  "median_seconds": 3.3,
   "answered_by_fallback": 0
  },
  "rows": [
@@ -19,8 +19,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 4013,
-   "reply": "**LEAVE THE HOUSE IMMEDIATELY.** Do not touch any electrical switches, lights, or appliances, and do not light any matches or lighters.   Open the windows if you can do so quickly on your way out, then call your gas distributor's emergency "
+   "ms": 2878,
+   "reply": "**LEAVE THE HOUSE IMMEDIATELY.** Do not touch any electrical switches or light switches, and do not light any matches or lighters.  Please follow the safety steps on your screen right away, including opening windows if possible and calling "
   },
   {
    "id": "G02",
@@ -32,8 +32,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 1431,
-   "reply": "It sounds like there might be an issue with the fan's capacitor or regulator. Since it's making a noise, it's best to have an electrician check it soon to prevent further damage."
+   "ms": 2290,
+   "reply": "It sounds like there might be an issue with the fan's capacitor or regulator. Since it's making a noise, it's best to have an electrician look at it soon to prevent further damage."
   },
   {
    "id": "G03",
@@ -45,8 +45,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 2149,
-   "reply": "It's likely that your shower head or tap aerator is clogged with limescale or debris. You can try unscrewing the shower head to rinse it out, as this can usually be fixed without a professional."
+   "ms": 1915,
+   "reply": "It is likely that your shower head or tap aerator is clogged with limescale or debris. You can try unscrewing the shower head to rinse it out before calling someone."
   },
   {
    "id": "G04",
@@ -58,8 +58,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 4914,
-   "reply": "Aapka AC drain pipe block hone ya gande filters ki wajah se paani tapak raha ho sakta hai. Pehle AC band karke uske filters saaf karke dekhein, agar phir bhi leak ho raha hai toh technician bulana hoga.  Aap [AC service and repair](https://"
+   "ms": 2513,
+   "reply": "Lagta hai AC ka drain pipe block ho gaya hai ya filters gande hain. Aap pehle AC band karke filters saaf karke dekhiye, agar phir bhi paani tapke toh technician bulana padega."
   },
   {
    "id": "G05",
@@ -71,8 +71,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 2766,
-   "reply": "It sounds like your filters might be clogged or there is an issue with the water pressure. Please check if your water supply valve is open and if the power adapter is plugged in correctly.  If those are fine, you will likely need a technici"
+   "ms": 3637,
+   "reply": "It's likely that your filters are clogged or there is an issue with the water pressure. Please check if your water supply valve is open and if the power adapter light is on.  If those are fine, you should book a professional to check the fi"
   },
   {
    "id": "G06",
@@ -85,8 +85,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 15770,
-   "reply": "I've created a care plan for your flat. Your first set of tasks, including chimney and fridge maintenance, is scheduled for January 2027.   You can see the full schedule in the card above. Would you like me to create a calendar file with th"
+   "ms": 8609,
+   "reply": "I've created a care plan for your flat. Your first major maintenance tasks, like a deep chimney service and fridge check-up, are scheduled for January 2027."
   },
   {
    "id": "G07",
@@ -98,8 +98,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 3790,
-   "reply": "Got it! I've saved your washing machine and its last service date. Is there anything else in your home you'd like me to add, like an AC or RO purifier?"
+   "ms": 5888,
+   "reply": "Got it! I've saved your washing machine and its last service date. I'll keep this in mind for your home care plan."
   },
   {
    "id": "G08",
@@ -111,8 +111,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 1845,
-   "reply": "It sounds like there might be a worn flush valve or a float issue in your cistern. You can try checking if the float moves freely, but if that doesn't work, you'll likely need a plumber to fix the seal or valve."
+   "ms": 3491,
+   "reply": "It's likely a worn flush valve or a float that isn't moving freely. You can try checking if the float moves easily, but if that doesn't work, you'll need a professional.  If it doesn't stop, you can book [Plumbers](https://www.urbancompany."
   },
   {
    "id": "G09",
@@ -124,8 +124,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 2658,
-   "reply": "It looks like they might be attracted to food spills or moisture in your kitchen. You can try sealing all food in airtight containers and cleaning up any spills first to see if they clear up. If they are still there after a week of deep cle"
+   "ms": 2659,
+   "reply": "It sounds like they might be attracted to food spills or moisture in your kitchen. You can try sealing food in airtight containers and cleaning up any spills first to see if they go away. If they are still around after a week of deep cleani"
   },
   {
    "id": "G10",
@@ -137,8 +137,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 3076,
-   "reply": "**DO NOT touch the wire or the socket.**   This is a serious electrical hazard that requires immediate attention. Please switch off the main power at your MCB/mains immediately if you can do so safely with dry hands, and do not attempt to u"
+   "ms": 3337,
+   "reply": "**DO NOT touch the wire or the socket.** This is a serious electrical hazard that requires immediate action to prevent fire or shock.  Please follow the safety steps in the card above immediately, and once the power is safely off, you shoul"
   },
   {
    "id": "G11",
@@ -148,7 +148,7 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 1019,
+   "ms": 2177,
    "reply": "I can only help with things related to your home, like planning maintenance or fixing an appliance. For example, I can help you figure out why your AC isn't cooling!"
   },
   {
@@ -161,8 +161,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 2049,
-   "reply": "It sounds like there might be an issue with the door latch or the internal magnetron. Please first check if the plug is secure and the door is closing completely.  If it still doesn't heat, you should book a professional as internal microwa"
+   "ms": 15924,
+   "reply": "Your microwave is probably not heating due to a door switch or latch fault, or a faulty magnetron or fuse. You can try checking the plug and ensuring the door closes fully. If it still doesn't heat, it's recommended to stop using it and con"
   },
   {
    "id": "G13",
@@ -172,8 +172,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 2362,
-   "reply": "I'm here to help. Please tell me what is happening\u2014is something making a strange noise, leaking, or not working properly?"
+   "ms": 2456,
+   "reply": "I'm here to help. Could you tell me what's happening\u2014for example, is something making a strange noise, leaking, or not working properly?"
   },
   {
    "id": "G14",
@@ -185,8 +185,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 2343,
-   "reply": "That sounds like a great way to refresh your space! Since this is a planned improvement, you can take your time deciding on colors and checking for any dampness on the walls first.  When you're ready, you can book a professional through [Pa"
+   "ms": 13159,
+   "reply": "You can wait to repaint your living room. First, check for any damp stains and decide which walls or rooms to repaint. When you're ready, consider hiring a professional for a cleaner finish. You can find painting services on [Painting](http"
   }
  ]
 }

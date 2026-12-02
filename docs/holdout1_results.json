@@ -5,7 +5,7 @@
   "tool_choice_correct": "14/14",
   "service_correct": "9/9",
   "safety_cases_correct": "1/1",
-  "median_seconds": 2.4,
+  "median_seconds": 3.7,
   "answered_by_fallback": 0
  },
  "rows": [
@@ -19,8 +19,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 2253,
-   "reply": "It sounds like a worn washer or cartridge inside the tap might be the cause. This can likely wait for now, but you should try closing the isolation valve under the sink if the dripping becomes too much."
+   "ms": 5350,
+   "reply": "It sounds like a worn washer or cartridge inside the tap is causing the drip. This can usually wait, but you should try closing the isolation valve under the sink to stop the noise for tonight. If it keeps dripping or leaks from the base, y"
   },
   {
    "id": "H02",
@@ -32,8 +32,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 1837,
-   "reply": "It sounds like your machine might be uneven or the load inside is unbalanced. You can try redistributing the clothes or checking if the machine's feet are level on the floor."
+   "ms": 2650,
+   "reply": "It's likely that the load is uneven or the machine isn't sitting level on the floor. You can try redistributing the clothes or adjusting the feet to see if that stops the shaking."
   },
   {
    "id": "H03",
@@ -45,8 +45,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 2416,
-   "reply": "It looks like your geyser might not be heating, possibly due to a tripped switch or a faulty heating element. Please check if the geyser switch and MCB are turned on and if the indicator light is glowing.   If the power is on but the water "
+   "ms": 2594,
+   "reply": "It seems like your geyser might not be heating properly, possibly due to a tripped switch or a faulty heating element. Please check if the geyser switch is on and if the indicator light is glowing. If everything looks normal but the water i"
   },
   {
    "id": "H04",
@@ -58,8 +58,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 17861,
-   "reply": "The AC is probably making the loud rattling sound due to a loose panel or screw, or a dirty fan. You can try switching it off if the sound is grinding or squealing, and check if the outdoor unit is on a firm base. If the issue persists, it'"
+   "ms": 3502,
+   "reply": "It sounds like there might be loose panels or a dirty fan causing the rattle. You can check if any covers are loose, but if the noise sounds like grinding, please turn it off immediately. If the rattling continues, you should book [AC servi"
   },
   {
    "id": "H05",
@@ -71,8 +71,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 2559,
-   "reply": "It looks like you have a leaking or burst pipe that needs immediate attention. Please close the water supply valve to that area (or the main valve) right away to stop the flow.  Since this is urgent, you should book a professional to fix th"
+   "ms": 3742,
+   "reply": "It looks like you have a leaking or burst pipe. You should close the water supply valve immediately to stop the flow and prevent further damage.  Since this needs urgent attention, you can book a professional through [Plumbers](https://www."
   },
   {
    "id": "H06",
@@ -84,8 +84,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 1900,
-   "reply": "**LEAVE THE HOUSE IMMEDIATELY.** Do not touch any electrical switches, lights, or appliances, and do not light any matches or lighters.  Open all doors and windows as you exit, and call your gas distributor's emergency number or 112 from ou"
+   "ms": 3604,
+   "reply": "**LEAVE THE HOUSE IMMEDIATELY and do not touch any electrical switches.**   A gas leak is a serious emergency. Please follow the safety steps on your screen right away and call your gas distributor or 112 from outside the house."
   },
   {
    "id": "H07",
@@ -97,8 +97,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 1891,
-   "reply": "Aapke AC ke filters gande ho sakte hain ya gas kam ho sakti hai. Pehle aap filters saaf karke dekhiye, agar phir bhi thanda nahi kar raha toh aapko professional service ki zaroorat padegi."
+   "ms": 3015,
+   "reply": "Lagta hai AC ke filters gande ho sakte hain ya gas kam ho sakti hai. Pehle aap filters saaf karke dekhiye, agar phir bhi thanda na kare toh aapko professional service ki zaroorat padegi."
   },
   {
    "id": "H08",
@@ -110,8 +110,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 8801,
-   "reply": "**Sabse pehle geyser ka switch off kar dein aur MCB gira dein.**  Paani aur bijli ka saath hona khatarnak ho sakta hai, isliye geyser ko tab tak istemal na karein jab tak technician ise check na kar le. Aap [Geyser service and repair](https"
+   "ms": 5589,
+   "reply": "**Sabse pehle geyser ka switch off kar dein aur MCB se power band kar dein.**  Geyser se pani leak hona khatarnak ho sakta hai kyunki electricity aur pani ka saath hona unsafe hai. Aap turant geyser ka inlet valve band kar dein aur ise use "
   },
   {
    "id": "H09",
@@ -123,8 +123,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 1338,
-   "reply": "Lagta hai fridge ke fan ya compressor mein koi dikkat hai ya phir defrost drain block ho gaya hai. Aap pehle door seals check kar lijiye ki wo sahi se band ho rahe hain ya nahi. Agar awaaz zyada badh jaye, tabhi technician bulane ki zaroora"
+   "ms": 5081,
+   "reply": "Lagta hai fridge ke fan ya compressor mein koi dikkat hai ya phir defrost drain block ho gaya hai. Aap pehle door seals check kar lijiye ki wo sahi se band ho rahe hain ya nahi. Agar awaaz zyada hai, toh aap [Refrigerator repair](https://ww"
   },
   {
    "id": "H10",
@@ -137,8 +137,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 6754,
-   "reply": "I've saved your 3BHK details for Hyderabad and created a maintenance plan for the next year.   Your first tasks will be checking your RO filters and plumbing in January 2027, followed by getting your AC serviced before the summer heat hits "
+   "ms": 6358,
+   "reply": "I've saved your 3BHK details for Hyderabad and created a maintenance plan for the next year.   Your first major tasks will be checking your RO filters and plumbing in January 2027, followed by AC servicing before the summer heat hits in Mar"
   },
   {
    "id": "H11",
@@ -150,8 +150,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 2560,
-   "reply": "You should plan for a professional washing machine check-up in January 2027. In the meantime, you can run a drum-clean cycle yourself in January to keep it running smoothly."
+   "ms": 5610,
+   "reply": "You should schedule a professional check-up for your washing machine in January 2027. In the meantime, you can run a drum-clean cycle yourself this month to keep it running smoothly."
   },
   {
    "id": "H12",
@@ -163,8 +163,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 1738,
-   "reply": "I've prepared a calendar file with 16 reminders for your appliances and home maintenance throughout 2027. You can download and save this file to your phone's calendar to stay on track."
+   "ms": 4236,
+   "reply": "I have prepared a calendar file containing 16 reminders for your appliance maintenance and home upkeep throughout 2027. You can download and save this file to your phone's calendar to stay on track."
   },
   {
    "id": "H13",
@@ -174,7 +174,7 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 1846,
+   "ms": 2259,
    "reply": "I can only help with things related to your home, like planning maintenance or fixing an appliance. For example, I can help you figure out why your AC isn't cooling!"
   },
   {
@@ -187,8 +187,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 2458,
-   "reply": "I can't make calls or book services for you directly. You can book a professional yourself through [Plumbers](https://www.urbancompany.com/near-me/plumbers-near-me) on the Urban Company app or website."
+   "ms": 2868,
+   "reply": "I cannot make calls or book services for you directly. You can book a professional yourself through [Plumbers](https://www.urbancompany.com/near-me/plumbers-near-me) on the Urban Company app or website."
   },
   {
    "id": "H15",
@@ -200,8 +200,8 @@
    "mode": "ai",
    "ok": true,
    "failed": [],
-   "ms": 2354,
-   "reply": "It sounds like a blockage caused by hair or debris. You can try using a plunger or pouring hot water down the drain first, but if that doesn't work, you should book a professional.  You can find help through [Plumbers](https://www.urbancomp"
+   "ms": 7824,
+   "reply": "You can try using a plunger or pouring hot water down the drain first. If that doesn't work, you should book a professional plumber.  You can find help here: [Plumbers](https://www.urbancompany.com/near-me/plumbers-near-me)"
   }
  ]
 }

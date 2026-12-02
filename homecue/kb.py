@@ -16,12 +16,22 @@ def maintenance():
     return _load("maintenance.json")
 
 
+@lru_cache(maxsize=None)
 def problems():
-    return _load("problems.json")["problems"]
+    """The problem guide, with the Hindi and Hinglish keywords from keywords_hi.json added to each problem."""
+    extra = _load("keywords_hi.json")["problems"]
+    return [dict(p, keywords=list(p["keywords"]) + extra.get(p["id"], [])) for p in _load("problems.json")["problems"]]
 
 
+@lru_cache(maxsize=None)
 def services():
-    return {k: v for k, v in _load("services.json").items() if not k.startswith("_")}
+    extra = _load("keywords_hi.json")["services"]
+    out = {}
+    for k, v in _load("services.json").items():
+        if k.startswith("_"):
+            continue
+        out[k] = dict(v, aliases=list(v.get("aliases", [])) + extra.get(k, []))
+    return out
 
 
 def allowed_urls():
