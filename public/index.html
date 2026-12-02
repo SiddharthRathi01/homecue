@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HomeCue: your home's AI care planner</title>
+<meta name="description" content="HomeCue plans your home's care, reminds you before jobs are due, and helps when something breaks.">
+<meta name="theme-color" content="#2E6B68">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232E6B68'/%3E%3Cpath d='M14 32 32 16l18 16v18H38V38H26v12H14z' fill='%23FCE3D5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#2E6B68"/><path d="M14 32 32 16l18 16v18H38V38H26v12H14z" fill="#FCE3D5"/></svg>
+    <div><h1>HomeCue</h1><p>Your home's AI care planner</p></div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" id="tab-chat" aria-selected="true" data-tab="chat">Chat</button>
+    <button role="tab" id="tab-plan" aria-selected="false" data-tab="plan">My plan <span id="planCount" class="pill" hidden></span></button>
+    <button role="tab" id="tab-home" aria-selected="false" data-tab="home">My home</button>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- ============ CHAT ============ -->
+  <section id="view-chat" class="view" aria-labelledby="tab-chat">
+    <div id="intro" class="card intro">
+      <p class="eyebrow">Hi, I'm HomeCue</p>
+      <h2>Never wonder what your home needs next.</h2>
+      <p>Tell me what your home has. I'll plan its care for the year, remind you before things are due, and help when something breaks.</p>
+      <div class="cta">
+        <button class="btn primary" id="startSetup">Set up my home (30 seconds)</button>
+        <button class="btn" id="startProblem">Something's wrong at home</button>
+      </div>
+    </div>
+
+    <div id="log" class="log" role="log" aria-live="polite" aria-label="Conversation"></div>
+
+    <div id="chips" class="chips" aria-label="Things you can ask">
+      <button class="chip" data-q="My AC is not cooling">My AC is not cooling</button>
+      <button class="chip" data-q="My bathroom tap is leaking, what do I need?">Tap is leaking</button>
+      <button class="chip" data-q="My geyser is making noise">Geyser making noise</button>
+      <button class="chip" data-q="What should I maintain this month?">What's due this month?</button>
+    </div>
+
+    <form id="composer" class="composer" autocomplete="off">
+      <label class="sr" for="msg">Message HomeCue</label>
+      <input id="msg" type="text" maxlength="600" placeholder="Tell me what's going on at home…" enterkeyhint="send">
+      <button class="btn primary send" type="submit" id="send">Send</button>
+    </form>
+  </section>
+
+  <!-- ============ PLAN ============ -->
+  <section id="view-plan" class="view" hidden aria-labelledby="tab-plan">
+    <div id="planEmpty" class="card empty" hidden>
+      <h2>Your plan will appear here</h2>
+      <p>Tell HomeCue what your home has and it builds a dated care plan for the year.</p>
+      <button class="btn primary" data-open-setup>Set up my home</button>
+    </div>
+    <div id="planBody" hidden>
+      <div class="plan-head card">
+        <div>
+          <h2>Your next 12 months</h2>
+          <p id="planSummary" class="muted"></p>
+        </div>
+        <div class="plan-actions">
+          <button class="btn primary" id="icsAll">Save all reminders to my calendar</button>
+        </div>
+      </div>
+      <div class="seg" role="group" aria-label="Filter plan">
+        <button class="segbtn on" data-filter="all">All</button>
+        <button class="segbtn" data-filter="pro">A professional</button>
+        <button class="segbtn" data-filter="diy">Do it yourself</button>
+      </div>
+      <div id="planList"></div>
+      <p class="muted small note">Timings are typical manufacturer and public guidance, not guarantees. Your brand, water quality and usage can change them.</p>
+    </div>
+  </section>
+
+  <!-- ============ MY HOME ============ -->
+  <section id="view-home" class="view" hidden aria-labelledby="tab-home">
+    <div class="card">
+      <h2>My home</h2>
+      <p class="muted">Stored only in this browser. Change anything and your plan updates.</p>
+      <div id="homeList"></div>
+      <div class="row-btns">
+        <button class="btn" data-open-setup>Edit what my home has</button>
+        <button class="btn danger" id="resetAll">Erase my data</button>
+      </div>
+    </div>
+    <div class="card how">
+      <h3>How HomeCue works</h3>
+      <ul>
+        <li><b>An AI agent</b> reads what you type and picks the right tool: home profile, plan builder, problem helper, service matcher or calendar file.</li>
+        <li><b>Dates, safety steps and links come from fixed rules</b>, not from the AI, so they can't be made up.</li>
+        <li><b>It never books, calls or messages anyone.</b> When a professional is needed it links to Urban Company's public page and you book there yourself.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Independent prototype for a product-management project. Not affiliated with Urban Company; service links open Urban Company's public pages. Your home details stay in this browser.</p>
+</footer>
+
+<!-- ============ SETUP SHEET ============ -->
+<div id="sheet" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <h2 id="sheetTitle">What does your home have?</h2>
+      <button class="x" id="closeSheet" aria-label="Close">&times;</button>
+    </div>
+    <p class="muted">Tap everything that applies. If you remember when it was last serviced, add the month; it's optional.</p>
+    <div id="itemChips" class="item-chips"></div>
+    <div class="two">
+      <label>City
+        <select id="city">
+          <option value="">Choose your city</option><option>Delhi NCR</option><option>Mumbai</option><option>Bengaluru</option>
+          <option>Hyderabad</option><option>Pune</option><option>Chennai</option><option>Kolkata</option><option>Other</option>
+        </select>
+      </label>
+      <label>Home type (optional)
+        <select id="homeType">
+          <option value="">Choose</option><option>1BHK flat</option><option>2BHK flat</option><option>3BHK flat</option><option>Independent house</option><option>Other</option>
+        </select>
+      </label>
+    </div>
+    <div class="row-btns">
+      <button class="btn primary" id="buildPlan">Build my plan</button>
+    </div>
+    <p class="muted small">Electricals, plumbing, pest control and deep cleaning are always included.</p>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="/app.js"></script>
+</body>
+</html>

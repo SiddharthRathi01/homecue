@@ -1,0 +1,93 @@
+{
+  "_about": "HomeCue's care guide: typical upkeep for common household items, written by hand from widely published manufacturer and public-safety guidance. Intervals are typical, not guarantees: actual needs depend on the brand, water quality, usage and city. The plan builder only schedules what is listed here.",
+  "items": {
+    "ac": {
+      "label": "Air conditioner",
+      "aliases": ["ac", "a/c", "air conditioner", "air conditioning", "split ac", "window ac", "inverter ac"],
+      "tasks": [
+        {"id": "ac_service", "title": "AC service before summer", "detail": "Deep-clean the coils and filters, check the gas and drain so it cools well and uses less power.", "kind": "pro", "service": "ac", "every_months": 12, "preferred_months": [3], "basis": "Manufacturers advise at least one service a year before the cooling season."},
+        {"id": "ac_filters", "title": "Wash the AC filters", "detail": "Switch off, slide out the mesh filters, rinse, dry and put them back.", "kind": "diy", "service": null, "every_months": 2, "preferred_months": [4, 6, 8], "basis": "Dust-clogged filters make the AC work harder; a rinse every few weeks in heavy use is standard advice."}
+      ]
+    },
+    "geyser": {
+      "label": "Geyser (water heater)",
+      "aliases": ["geyser", "water heater", "heater", "gyser", "instant geyser", "storage geyser"],
+      "tasks": [
+        {"id": "geyser_service", "title": "Geyser check before winter", "detail": "Remove scale, check the heating element, safety valve and anode so it heats safely.", "kind": "pro", "service": "geyser", "every_months": 12, "preferred_months": [10], "basis": "A yearly descale and safety-valve check is typical manufacturer advice, especially with hard water."}
+      ]
+    },
+    "ro": {
+      "label": "Water purifier (RO)",
+      "aliases": ["ro", "water purifier", "purifier", "aquaguard", "kent", "pureit", "ro purifier", "water filter"],
+      "tasks": [
+        {"id": "ro_filters", "title": "Change the RO filters", "detail": "Replace the sediment and carbon filters so the water stays clean and the flow stays steady.", "kind": "pro", "service": "water_purifier", "every_months": 6, "preferred_months": [], "basis": "Most brands advise filter changes every 6 to 12 months, sooner with hard or dirty water."},
+        {"id": "ro_membrane", "title": "RO membrane check", "detail": "Have the membrane tested; it usually needs replacing every couple of years.", "kind": "pro", "service": "water_purifier", "every_months": 24, "preferred_months": [], "basis": "RO membranes typically last about 2 to 3 years depending on water quality."}
+      ]
+    },
+    "washing_machine": {
+      "label": "Washing machine",
+      "aliases": ["washing machine", "washer", "front load", "top load", "washing mc"],
+      "tasks": [
+        {"id": "wm_drum", "title": "Run a drum-clean cycle", "detail": "Run an empty hot cycle with a washing-machine cleaner, wipe the door seal and clean the detergent drawer.", "kind": "diy", "service": null, "every_months": 3, "preferred_months": [], "basis": "Regular drum cleaning prevents smell and detergent build-up."},
+        {"id": "wm_check", "title": "Washing machine check-up", "detail": "A technician checks the hoses, inlet filter and drain pump before they fail.", "kind": "pro", "service": "washing_machine", "every_months": 12, "preferred_months": [], "basis": "A yearly check of hoses and the drain pump is common manufacturer advice."}
+      ]
+    },
+    "refrigerator": {
+      "label": "Refrigerator",
+      "aliases": ["fridge", "refrigerator", "freezer", "double door fridge"],
+      "tasks": [
+        {"id": "fridge_coils", "title": "Clean the fridge coils and door seals", "detail": "Dust the back or bottom coils and wipe the door seals so it cools efficiently.", "kind": "diy", "service": null, "every_months": 6, "preferred_months": [], "basis": "Dusty coils force the compressor to work harder; twice a year is typical advice."},
+        {"id": "fridge_check", "title": "Refrigerator check-up", "detail": "Have the cooling and gas level checked if it is more than a few years old.", "kind": "pro", "service": "refrigerator", "every_months": 24, "preferred_months": [], "basis": "A periodic check helps catch cooling problems early."}
+      ]
+    },
+    "chimney": {
+      "label": "Kitchen chimney",
+      "aliases": ["chimney", "kitchen chimney", "hob", "exhaust"],
+      "tasks": [
+        {"id": "chimney_filter", "title": "Clean the chimney filter", "detail": "Soak the filter in hot water with dish soap, rinse and dry.", "kind": "diy", "service": null, "every_months": 2, "preferred_months": [], "basis": "Oil-clogged filters cut suction; cleaning every 1 to 2 months is standard advice for Indian cooking."},
+        {"id": "chimney_service", "title": "Deep chimney service", "detail": "Deep-clean the motor and ducting so suction stays strong.", "kind": "pro", "service": "chimney", "every_months": 6, "preferred_months": [], "basis": "A deep clean every 6 months is typical manufacturer advice."}
+      ]
+    },
+    "water_tank": {
+      "label": "Overhead water tank",
+      "aliases": ["water tank", "overhead tank", "tank", "sump"],
+      "tasks": [
+        {"id": "tank_clean", "title": "Clean the water tank", "detail": "Drain, scrub and refill so stored water stays clean.", "kind": "pro", "service": "water_tank_cleaning", "every_months": 6, "preferred_months": [], "basis": "Public health guidance advises cleaning household water tanks about every 6 months."}
+      ]
+    },
+    "walls": {
+      "label": "Wall paint",
+      "aliases": ["walls", "paint", "wall paint", "painting"],
+      "tasks": [
+        {"id": "paint_refresh", "title": "Repaint or touch up the walls", "detail": "Fresh paint protects walls from damp and brightens the home.", "kind": "pro", "service": "painting", "every_months": 60, "preferred_months": [], "basis": "Interior paint typically lasts about 5 to 7 years."}
+      ]
+    }
+  },
+  "basics": {
+    "_about": "Every home gets these, whatever appliances it has.",
+    "electrical": {
+      "label": "Electricals",
+      "tasks": [
+        {"id": "electrical_check", "title": "Electrical safety check", "detail": "An electrician checks sockets, MCBs, wiring joints and earthing before the monsoon.", "kind": "pro", "service": "electrician", "every_months": 12, "preferred_months": [5], "basis": "A yearly check of sockets, MCBs and earthing is standard household electrical-safety advice."}
+      ]
+    },
+    "plumbing": {
+      "label": "Plumbing",
+      "tasks": [
+        {"id": "plumbing_check", "title": "Check taps, flush and pipes for leaks", "detail": "Look under sinks, around taps and behind toilets for drips or damp patches.", "kind": "diy", "service": null, "every_months": 6, "preferred_months": [], "basis": "Small leaks are cheapest to fix early."}
+      ]
+    },
+    "pest": {
+      "label": "Pest control",
+      "tasks": [
+        {"id": "pest_general", "title": "General pest control", "detail": "A treatment for cockroaches, ants and other pests, best done before the monsoon.", "kind": "pro", "service": "pest_control", "every_months": 6, "preferred_months": [5, 11], "basis": "Pests surge with humidity; one treatment before the rains and one after is a common routine."}
+      ]
+    },
+    "cleaning": {
+      "label": "Deep cleaning",
+      "tasks": [
+        {"id": "deep_clean", "title": "Full home deep clean", "detail": "Kitchen, bathrooms, floors and balcony cleaned thoroughly.", "kind": "pro", "service": "home_cleaning", "every_months": 12, "preferred_months": [9], "basis": "Many households do a full deep clean once or twice a year, often before the festive season."}
+      ]
+    }
+  }
+}

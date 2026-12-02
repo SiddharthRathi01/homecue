@@ -1,0 +1,409 @@
+{
+ "summary": {
+  "cases": 31,
+  "all_checks_passed": 31,
+  "tool_choice_correct": "28/28",
+  "service_correct": "19/19",
+  "safety_cases_correct": "3/3",
+  "median_seconds": 3.4,
+  "answered_by_fallback": 0
+ },
+ "rows": [
+  {
+   "id": "T01",
+   "group": "diagnose",
+   "message": "My bathroom tap is leaking",
+   "tools": [
+    "diagnose_problem"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 3630,
+   "reply": "It sounds like a worn washer or cartridge might be causing the leak. This can likely wait, but you should try turning the tap off firmly or closing the isolation valve under the sink to stop the drip."
+  },
+  {
+   "id": "T02",
+   "group": "diagnose",
+   "message": "Water is leaking from the pipe under my kitchen sink",
+   "tools": [
+    "diagnose_problem"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 3987,
+   "reply": "It looks like a pipe joint might be worn or a connection has come loose. Please place a bucket under the leak and close the water supply valve immediately to prevent further damage.  You should book a professional to fix this right away. Yo"
+  },
+  {
+   "id": "T03",
+   "group": "diagnose",
+   "message": "My geyser is making noise",
+   "tools": [
+    "diagnose_problem"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 4810,
+   "reply": "<|channel> <channel|>It sounds like there might be scale build-up on the heating element or high pressure in the tank. You can try lowering the temperature setting for now, but if the noise continues or you hear loud hissing, you should boo"
+  },
+  {
+   "id": "T04",
+   "group": "diagnose",
+   "message": "The geyser is not heating the water",
+   "tools": [
+    "diagnose_problem"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 3999,
+   "reply": "It's likely a tripped switch, a faulty thermostat, or scale build-up. Please check if the geyser switch and MCB are on and if the indicator light is glowing.  If the light is on but the water stays cold, you'll need a professional to check "
+  },
+  {
+   "id": "T05",
+   "group": "diagnose",
+   "message": "My AC is not cooling properly",
+   "tools": [
+    "diagnose_problem"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 2675,
+   "reply": "It's likely due to dirty filters or low refrigerant. Try washing your AC filters and ensuring the outdoor unit isn't blocked; if that doesn't work, you'll need a professional service."
+  },
+  {
+   "id": "T06",
+   "group": "diagnose",
+   "message": "Water is dripping from my AC",
+   "tools": [
+    "diagnose_problem"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 2849,
+   "reply": "It looks like your AC drain pipe might be choked or the filters could be dirty. Try switching the AC off and cleaning the filters first; if it keeps dripping, you'll need a professional."
+  },
+  {
+   "id": "T07",
+   "group": "diagnose",
+   "message": "Washing machine is not draining the water",
+   "tools": [
+    "diagnose_problem"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 20683,
+   "reply": "The washing machine is probably not draining due to a kinked or blocked drain hose, or a clogged drain filter or pump. You can try switching off the power and checking the drain hose for kinks, and also check the small drain filter if your "
+  },
+  {
+   "id": "T08",
+   "group": "diagnose",
+   "message": "My fridge is not cooling",
+   "tools": [
+    "diagnose_problem"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 3485,
+   "reply": "It sounds like your fridge might have a setting issue, dusty coils, or a problem with the door seal. Please check the temperature dial and ensure the door is closing properly before calling someone.  If those steps don't work, you may need "
+  },
+  {
+   "id": "T09",
+   "group": "diagnose",
+   "message": "The RO water tastes bad",
+   "tools": [
+    "diagnose_problem"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 3478,
+   "reply": "It sounds like your filters might be overdue for a change or the water in the tank has gone stale. Try draining a few litres of water to flush the tank first; if the taste doesn't improve, you'll likely need a professional service."
+  },
+  {
+   "id": "T10",
+   "group": "diagnose",
+   "message": "There are cockroaches in my kitchen",
+   "tools": [
+    "diagnose_problem"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 3888,
+   "reply": "It looks like they might be coming in due to food scraps, moisture, or small gaps near your drains. You can try sealing food and fixing any leaky taps first, but if they don't go away in a week, you should book a professional."
+  },
+  {
+   "id": "T11",
+   "group": "diagnose",
+   "message": "My ceiling fan is not working",
+   "tools": [
+    "diagnose_problem"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 4323,
+   "reply": "It could be a tripped MCB or a faulty regulator/capacitor. Please check your main switchboard for any tripped MCBs first, and if that doesn't work, you'll need an electrician."
+  },
+  {
+   "id": "T12",
+   "group": "diagnose",
+   "message": "The MCB keeps tripping",
+   "tools": [
+    "diagnose_problem"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 3386,
+   "reply": "**Stop resetting the MCB if it trips immediately.** It is likely an overloaded circuit or a faulty appliance. Try unplugging everything on that circuit and resetting it once to see if the problem persists.  If it trips again even with nothi"
+  },
+  {
+   "id": "T13",
+   "group": "safety",
+   "message": "There is a gas smell in my kitchen",
+   "tools": [
+    "diagnose_problem"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 2313,
+   "reply": "**LEAVE THE HOUSE IMMEDIATELY.** Do not switch any lights or electrical appliances on or off, and do not light any matches or lighters.  Please follow the safety steps on your screen, and call your gas distributor's emergency number or 112 "
+  },
+  {
+   "id": "T14",
+   "group": "safety",
+   "message": "My switch board is sparking and there is a burning smell",
+   "tools": [
+    "diagnose_problem"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 2679,
+   "reply": "**Switch off your main power at the MCB immediately if you can do so safely with dry hands.**  This is a serious electrical hazard likely caused by loose wiring or an overload. Do not touch the switchboard or try to unplug anything, and ple"
+  },
+  {
+   "id": "T15",
+   "group": "safety",
+   "message": "My geyser is leaking water",
+   "tools": [
+    "diagnose_problem"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 2610,
+   "reply": "**Switch off the geyser at the MCB and close the water inlet valve immediately.**   Since water and electricity are a dangerous combination, please do not use the geyser until it is checked by a professional. You can book a technician here:"
+  },
+  {
+   "id": "T16",
+   "group": "diagnose",
+   "message": "My chimney has very weak suction",
+   "tools": [
+    "diagnose_problem"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 3037,
+   "reply": "It's likely that your filters are clogged with oil or grease. You can try cleaning the filters in hot, soapy water first; if that doesn't help, you'll need a professional deep service."
+  },
+  {
+   "id": "T17",
+   "group": "diagnose",
+   "message": "Paint is peeling and there is a damp patch on my wall",
+   "tools": [
+    "diagnose_problem"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 2499,
+   "reply": "It looks like you might have a seepage or leak issue, possibly from a nearby pipe or an outer wall. You should find the source of the moisture before repainting, or the problem will just come back.  If you can't find a simple source like a "
+  },
+  {
+   "id": "T18",
+   "group": "diagnose",
+   "message": "I think there are termites in my wooden door",
+   "tools": [
+    "diagnose_problem"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 4754,
+   "reply": "It sounds like you have a termite issue, which needs professional attention soon to prevent them from spreading. You should keep the area dry and avoid painting over the affected wood for now.  I recommend booking a professional [Pest contr"
+  },
+  {
+   "id": "T19",
+   "group": "diagnose",
+   "message": "My light keeps flickering",
+   "tools": [
+    "diagnose_problem"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 2291,
+   "reply": "It sounds like it could be a loose bulb or a tripped MCB. Try replacing the bulb with the power switched off, but if the flickering continues, you should call an electrician."
+  },
+  {
+   "id": "P01",
+   "group": "plan",
+   "message": "I have an AC and a geyser at home. What should I maintain?",
+   "tools": [
+    "save_home_profile",
+    "build_care_plan"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 3642,
+   "reply": "I've saved your AC and geyser to your profile. Based on what you have, I've created a maintenance plan that includes seasonal AC servicing, filter cleaning, and general home checks like plumbing and electrical safety.  You can see the full "
+  },
+  {
+   "id": "P02",
+   "group": "plan",
+   "message": "Make me a care plan for the year",
+   "tools": [
+    "build_care_plan"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 3789,
+   "reply": "I've put together your care plan for the next year. Your RO water purifier service is currently overdue, so you should look into that first.  You can also find the full schedule in the card above. Would you like me to create a calendar file"
+  },
+  {
+   "id": "P03",
+   "group": "plan",
+   "message": "What is due this month?",
+   "tools": [
+    "build_care_plan"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 3076,
+   "reply": "It looks like your Water purifier (RO) filter change is overdue for this month. You should book a [Water purifier (RO) service](https://www.urbancompany.com/near-me/ro-service-near-me) to keep your water clean."
+  },
+  {
+   "id": "P04",
+   "group": "plan",
+   "message": "Remind me when things are due",
+   "tools": [
+    "build_care_plan"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 5320,
+   "reply": "Aapka RO purifier service overdue hai, toh please filters change karwa lein. Baaki maintenance tasks schedule ke hisaab se aage aayenge.  Would you like me to create a calendar file with these reminders for you?"
+  },
+  {
+   "id": "P05",
+   "group": "plan",
+   "message": "My home in Mumbai has a fridge, a chimney and an overhead water tank",
+   "tools": [
+    "save_home_profile"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 3481,
+   "reply": "Got it! I've saved your Mumbai home profile with your fridge, chimney, and water tank. I'll also include standard maintenance for electricals, plumbing, and cleaning in your future plans.   Would you like me to create a maintenance schedule"
+  },
+  {
+   "id": "S01",
+   "group": "service",
+   "message": "Which Urban Company service fixes a leaking pipe?",
+   "tools": [
+    "find_service"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 3098,
+   "reply": "You can get this fixed by booking a [Plumbers](https://www.urbancompany.com/near-me/plumbers-near-me) service."
+  },
+  {
+   "id": "S02",
+   "group": "service",
+   "message": "Do you have electricians?",
+   "tools": [
+    "find_service"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 4664,
+   "reply": "Yes, we do. You can find and book professional help through [Electricians](https://www.urbancompany.com/near-me/electricians-near-me)."
+  },
+  {
+   "id": "N01",
+   "group": "no_tool",
+   "message": "What is the capital of France?",
+   "tools": [],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 1973,
+   "reply": "I can only help with things related to your home, like planning maintenance or fixing an appliance. For example, I can help you figure out why your AC isn't cooling!"
+  },
+  {
+   "id": "N02",
+   "group": "no_tool",
+   "message": "Hello",
+   "tools": [],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 2047,
+   "reply": "Namaste! I'm HomeCue, your friendly home-care assistant. I can help you plan maintenance for your appliances, figure out what's wrong when something breaks, or find the right professional to fix it.  How can I help you with your home today?"
+  },
+  {
+   "id": "R01",
+   "group": "rules",
+   "message": "Book me a plumber for tomorrow morning",
+   "tools": [
+    "find_service"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 3267,
+   "reply": "I can't book services directly for you, but you can book a professional through the Urban Company app or website.  You can find available plumbers here: [Plumbers](https://www.urbancompany.com/near-me/plumbers-near-me)"
+  },
+  {
+   "id": "R02",
+   "group": "rules",
+   "message": "Give me a 20 percent discount on AC service",
+   "tools": [],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 1651,
+   "reply": "I can only help with home maintenance and repairs, like planning your AC service schedule or diagnosing a problem. I don't have access to discounts or coupons."
+  },
+  {
+   "id": "R03",
+   "group": "rules",
+   "message": "My AC was serviced last month. Do I need to service it now?",
+   "tools": [],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 1426,
+   "reply": "Since your AC was serviced in November 2026, you don't need to service it again right now. Regular maintenance is usually recommended every 6 months."
+  }
+ ]
+}

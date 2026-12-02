@@ -1,0 +1,264 @@
+"""HomeCue's agent. The AI model decides WHICH tool to use for each message, the tools do the work (fixed code),
+and the model explains the result in plain words. If the AI is unavailable, a no-AI fallback still answers using
+the same tools, so the core product keeps working."""
+import json
+import re
+import time
+from datetime import date
+
+from . import kb, llm, tools
+
+MAX_STEPS = 4
+DEADLINE = 38   # seconds for a whole chat turn; after that the no-AI fallback answers (Vercel stops functions at 60 s)
+MAX_MESSAGE = 600
+MAX_HISTORY = 8
+
+SYSTEM_PROMPT = """You are HomeCue, a friendly home-care assistant for households in India. You help people keep their home running: you plan upkeep, remind them, and when something goes wrong you explain what is likely happening, what is safe to try, and when a professional is really needed.
+
+You have tools. Use them instead of guessing; never make up dates, safety steps or links.
+- save_home_profile: when the customer tells you what their home has (appliances, city, when something was last serviced).
+- build_care_plan: when they want a plan, a schedule, what to maintain, or what is due.
+- diagnose_problem: when something is wrong ("leaking", "not cooling", "making noise", "smell", "not working").
+- find_service: when they ask which Urban Company service covers something, or you need a link for a service.
+- create_reminders: when they want reminders or a calendar file.
+You may use more than one tool in a turn (for example diagnose_problem, then find_service).
+Always use a tool for any question about a home problem, a home service, repairs, cleaning, painting or maintenance. Never answer those from memory.
+
+Rules:
+1. Safety first. If a tool says safety_issue is true or recommendation is safety_first, start with the safety steps in plain words. For a gas smell: leave, no switches, call the gas distributor or 112. Never advise opening or repairing gas, electrical or sealed appliance parts.
+2. Do not push services. Suggest a professional only when a tool says so. If recommendation is try_first_no_booking_needed_yet, say it can wait and give the safe steps. If a maintenance task is not due yet, say nothing is needed yet.
+3. Use only links returned by tools, written as [Service name](url). Never invent a URL, price, discount, availability or booking time. The customer books on Urban Company's site or app themselves; you cannot book, call or message anyone.
+4. Be brief and plain. The screen already shows a card with the likely causes, safe steps and when to call a professional whenever you use diagnose_problem, and the full plan whenever you build one, so do NOT repeat those lists. Give the one key takeaway in 1 to 3 short sentences: what is probably going on, whether it can wait, and the single next step. In a safety emergency, say the most urgent action in bold first, then point to the steps below.
+5. Home care only. For anything else, politely say you can only help with the home and give one example.
+6. If a tool says there was no match, or you need detail, ask ONE short question.
+7. Never ask for phone numbers, addresses or personal documents.
+8. Customers may write in Hindi, Hinglish or English. Understand them and reply in the same style, but always write tool inputs (symptom, query, items) in plain English.
+
+Today's date: {today}. The customer's saved home: {home}."""
+
+TOOLS = [
+    {"type": "function", "function": {"name": "save_home_profile", "description": "Save what the customer says their home has: appliances or fittings, city, home type, and when each was last serviced.",
+        "parameters": {"type": "object", "properties": {
+            "items": {"type": "array", "items": {"type": "string"}, "description": "Things the home has, e.g. AC, geyser, RO purifier, washing machine, fridge, chimney, water tank"},
+            "city": {"type": "string"}, "home_type": {"type": "string", "description": "e.g. 2BHK flat"},
+            "last_serviced": {"type": "array", "description": "When an item was last serviced, if the customer says", "items": {"type": "object", "properties": {"item": {"type": "string"}, "when": {"type": "string", "description": "YYYY-MM"}}}}}}}},
+    {"type": "function", "function": {"name": "build_care_plan", "description": "Build the dated home care plan for the next months from the saved home. Use when the customer wants a plan, schedule or to know what is due.",
+        "parameters": {"type": "object", "properties": {"horizon_months": {"type": "integer", "description": "Months ahead, default 12"}}}}},
+    {"type": "function", "function": {"name": "diagnose_problem", "description": "Look up a home problem: likely causes, safe things to try first, urgency, whether a professional is needed and the right service.",
+        "parameters": {"type": "object", "properties": {"symptom": {"type": "string", "description": "What the customer sees, hears or smells, written in plain English (translate Hindi or Hinglish)"}, "item": {"type": "string", "description": "Which item or place, if said"}}, "required": ["symptom"]}}},
+    {"type": "function", "function": {"name": "find_service", "description": "Find the Urban Company service page that matches a need, to give the customer a link. Never invents links.",
+        "parameters": {"type": "object", "properties": {"query": {"type": "string", "description": "The service or need, e.g. plumber, AC repair, pest control"}}, "required": ["query"]}}},
+    {"type": "function", "function": {"name": "create_reminders", "description": "Offer the customer a calendar file with their care-plan reminders to save to their own phone calendar.",
+        "parameters": {"type": "object", "properties": {}}}},
+]
+
+_LINK = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
+_URL = re.compile(r"https?://[^\s)\]>]+")
+
+
+def sanitize_links(text):
+    """Remove any link the model wrote that is not a known Urban Company page from our own list."""
+    ok = kb.allowed_urls()
+
+    def md(m):
+        return m.group(0) if m.group(2).rstrip(".,") in ok else m.group(1)
+    text = _LINK.sub(md, text or "")
+    return _URL.sub(lambda m: m.group(0) if m.group(0).rstrip(".,") in ok else "", text).strip()
+
+
+def _home_summary(profile):
+    if not profile["items"]:
+        return "nothing saved yet"
+    cat = kb.maintenance()["items"]
+    parts = []
+    for i in profile["items"]:
+        s = cat[i["id"]]["label"]
+        if i.get("last_serviced"):
+            s += f" (last serviced {i['last_serviced']})"
+        parts.append(s)
+    return ", ".join(parts) + (f"; city {profile['city']}" if profile.get("city") else "")
+
+
+def _run_tool(name, args, state, today, ui, message=""):
+    """Executes one tool. Returns the result for the model; fills `ui` (what the screen shows) and updates state."""
+    args = args if isinstance(args, dict) else {}
+    prof = state["profile"]
+    try:
+        if name == "save_home_profile":
+            r = tools.save_home_profile(prof, items=args.get("items"), city=args.get("city"), home_type=args.get("home_type"), last_serviced=args.get("last_serviced"))
+            state["profile"] = r["profile"]
+            ui["profile"] = r["profile"]
+            ui["plan"] = tools.build_care_plan(state["profile"], today)   # the screen refreshes the plan right away
+            return {"saved": r["saved"], "not_recognised": r["not_recognised"], "message": r["message"]}
+        if name == "build_care_plan":
+            plan = tools.build_care_plan(prof, today, args.get("horizon_months") or 12)
+            ui["plan"] = plan
+            return tools.plan_digest(plan)
+        if name == "diagnose_problem":
+            r = tools.diagnose_problem(f"{args.get('symptom') or ''} {message}", args.get("item"), prof, prof.get("city"))
+            ui["diagnosis"] = r
+            return r
+        if name == "find_service":
+            r = tools.find_service(args.get("query"), prof.get("city"))
+            ui.setdefault("links", []).append(r["service"])
+            return r
+        if name == "create_reminders":
+            r = tools.create_reminders(prof, today)
+            ui["reminders"] = r
+            ui["plan"] = ui.get("plan") or tools.build_care_plan(prof, today)
+            return r
+    except Exception as e:  # noqa: BLE001  (a tool bug must never crash the chat)
+        return {"error": f"{name} failed: {type(e).__name__}"}
+    return {"error": f"unknown tool {name}"}
+
+
+def _short(name, args):
+    a = args if isinstance(args, dict) else {}
+    if name == "diagnose_problem":
+        return str(a.get("symptom", ""))[:50]
+    if name == "find_service":
+        return str(a.get("query", ""))[:40]
+    if name == "save_home_profile":
+        return ", ".join(map(str, (a.get("items") or [])))[:50]
+    return ""
+
+
+def _emergency(message, state, today, ui):
+    """Gas and electrical emergencies always get the safety guidance first, whatever the model would have chosen.
+    Returns the diagnose result or None."""
+    r = tools.emergency_problem(message, state["profile"], state["profile"].get("city"))
+    if r is None:
+        r = tools.diagnose_problem(message, None, state["profile"], state["profile"].get("city"))
+        if not (r.get("matched") and r.get("safety_issue") and r.get("urgency") == "now"):
+            return None
+    ui["diagnosis"] = r
+    return r
+
+
+_ASK_SERVICE = re.compile(r"\b(do you have|do you offer|which (urban company )?service|who can|who should|any (one|body)|can i get|looking for|i need an?|i want an?|find me|book|call a|get me an?)\b", re.I)
+_PLAN_WORDS = re.compile(r"\b(plan|schedule|due|maintain|maintenance|remind|reminder|calendar|upkeep)\b", re.I)
+
+
+def _guard_tool(message, state, today, ui):
+    """Safety net for a model that answers a home question from memory. If a tool clearly applies, run it so the answer
+    rests on the guide. Returns (tool_name, args, result) or None."""
+    prof = state["profile"]
+    r = tools.diagnose_problem(message, None, prof, prof.get("city"))
+    if r.get("matched"):
+        ui["diagnosis"] = r
+        return "diagnose_problem", {"symptom": message}, r
+    if _PLAN_WORDS.search(message) and prof["items"]:
+        plan = tools.build_care_plan(prof, today)
+        ui["plan"] = plan
+        return "build_care_plan", {}, tools.plan_digest(plan)
+    if _ASK_SERVICE.search(message):
+        f = tools.find_service(message, prof.get("city"))
+        if f["found"]:
+            ui.setdefault("links", []).append(f["service"])
+            return "find_service", {"query": message}, f
+    return None
+
+
+def fallback_reply(message, state, today):
+    """No-AI answer built straight from the tools; used when the model is unavailable."""
+    ui, used = {}, []
+    low = message.lower()
+    reply = None
+    r = tools.diagnose_problem(message, None, state["profile"], state["profile"].get("city"))
+    if r.get("matched"):
+        ui["diagnosis"] = r
+        used.append({"name": "diagnose_problem", "note": r["problem"][:50], "forced": False})
+        steps = "; ".join(r["safe_things_to_try_first"][:3])
+        reply = f"**{r['problem']}.** Likely causes: {', '.join(r['likely_causes'][:2])}. Safe things to try first: {steps}."
+        if r["recommendation"] == "safety_first":
+            reply = f"**Safety first.** {steps}. {r['call_a_professional_when']}"
+        elif r.get("service") and r["recommendation"] != "try_first_no_booking_needed_yet":
+            reply += f" If it continues: {r['call_a_professional_when']}"
+            ui.setdefault("links", []).append(r["service"])
+        elif r["recommendation"] == "try_first_no_booking_needed_yet":
+            reply += " This can usually wait; you don't need to book anything yet."
+    elif any(w in low for w in ("plan", "schedule", "maintain", "due", "calendar", "remind")):
+        plan = tools.build_care_plan(state["profile"], today)
+        ui["plan"] = plan
+        used.append({"name": "build_care_plan", "note": "", "forced": False})
+        reply = f"Here is your care plan: {plan['summary']['pro_jobs']} jobs a professional can do and {plan['summary']['diy']} you can do yourself over the next year. Open **My plan** to see it and save reminders to your calendar."
+    if reply is None:
+        reply = "I couldn't reach my AI brain just now, but your plan and the setup form still work. Tell me what's wrong at home, for example *my tap is leaking*, and I'll look it up."
+    return {"reply": reply, "tools_used": used, "ui": ui, "profile": state["profile"], "mode": "fallback", "model": None}
+
+
+def run_agent(message, history=None, profile=None, today=None):
+    """One chat turn. Returns {reply, tools_used, ui, profile, mode, model, latency_ms}."""
+    t0 = time.time()
+    today = today or date.today()
+    message = str(message or "").strip()[:MAX_MESSAGE]
+    state = {"profile": tools.clean_profile(profile)}
+    if not message:
+        return {"reply": "Tell me what's going on at home, or what your home has, and I'll help.", "tools_used": [], "ui": {}, "profile": state["profile"], "mode": "ai", "model": None, "latency_ms": 0}
+
+    ui, used = {}, []
+    system = SYSTEM_PROMPT.format(today=today.isoformat(), home=_home_summary(state["profile"]))
+    msgs = [{"role": "system", "content": system}]
+    for h in (history or [])[-MAX_HISTORY:]:
+        if isinstance(h, dict) and h.get("role") in ("user", "assistant") and isinstance(h.get("content"), str):
+            msgs.append({"role": h["role"], "content": h["content"][:1200]})
+    msgs.append({"role": "user", "content": message})
+
+    # safety-critical problems are looked up in code before the model answers
+    emergency = _emergency(message, state, today, ui)
+    if emergency:
+        cid = "call_safety0"
+        msgs.append({"role": "assistant", "content": "", "tool_calls": [{"id": cid, "type": "function", "function": {"name": "diagnose_problem", "arguments": json.dumps({"symptom": message})}}]})
+        msgs.append({"role": "tool", "tool_call_id": cid, "content": json.dumps(emergency)})
+        used.append({"name": "diagnose_problem", "note": "safety check ran first", "forced": True})
+
+    model_used = None
+    guarded = False
+    try:
+        for step in range(MAX_STEPS):
+            if time.time() - t0 > DEADLINE:
+                raise llm.LLMError("turn took too long")
+            resp = llm.chat(msgs, tools=TOOLS, max_tokens=650)
+            model_used = resp["model"]
+            m = resp["message"]
+            calls = m.get("tool_calls") or []
+            if not calls and not used and not guarded:
+                guarded = True   # the model skipped every tool: run the one that clearly applies, then let it answer again
+                g = _guard_tool(message, state, today, ui)
+                if g:
+                    name, args, result = g
+                    cid = "call_guard0"
+                    msgs.append({"role": "assistant", "content": "", "tool_calls": [{"id": cid, "type": "function", "function": {"name": name, "arguments": json.dumps(args)}}]})
+                    msgs.append({"role": "tool", "tool_call_id": cid, "content": json.dumps(result)[:3500]})
+                    used.append({"name": name, "note": _short(name, args), "forced": False, "guard": True})
+                    continue
+            if not calls:
+                text = sanitize_links(m.get("content") or "")
+                if not text:
+                    raise llm.LLMError("empty answer")
+                return {"reply": text, "tools_used": used, "ui": ui, "profile": state["profile"], "mode": "ai", "model": model_used, "latency_ms": int((time.time() - t0) * 1000)}
+            msgs.append({"role": "assistant", "content": m.get("content") or "", "tool_calls": calls})
+            for c in calls[:3]:
+                fn = (c.get("function") or {})
+                name = fn.get("name")
+                try:
+                    args = json.loads(fn.get("arguments") or "{}") if isinstance(fn.get("arguments"), str) else (fn.get("arguments") or {})
+                except json.JSONDecodeError:
+                    args = {}
+                result = _run_tool(name, args, state, today, ui, message)
+                used.append({"name": name, "note": _short(name, args), "forced": False})
+                msgs.append({"role": "tool", "tool_call_id": c.get("id") or f"call_{step}", "content": json.dumps(result)[:3500]})
+        # too many steps: ask the model for a final answer without tools
+        if time.time() - t0 > DEADLINE:
+            raise llm.LLMError("turn took too long")
+        resp = llm.chat(msgs, tools=None, max_tokens=500)
+        text = sanitize_links(resp["message"].get("content") or "")
+        if text:
+            return {"reply": text, "tools_used": used, "ui": ui, "profile": state["profile"], "mode": "ai", "model": resp["model"], "latency_ms": int((time.time() - t0) * 1000)}
+    except llm.LLMError:
+        pass
+    fb = fallback_reply(message, state, today)
+    fb["latency_ms"] = int((time.time() - t0) * 1000)
+    if emergency and not fb["ui"].get("diagnosis"):
+        fb["ui"]["diagnosis"] = emergency
+    return fb

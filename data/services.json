@@ -1,0 +1,239 @@
+{
+  "_about": "Urban Company service pages HomeCue may link to. Every URL below was confirmed from public search results on 2 Dec 2026; nothing here was scraped. verified=false means no dedicated page was found, so HomeCue links the public 'all services' page instead. The agent may only use URLs from this file.",
+  "hub": {
+    "name": "All Urban Company services",
+    "url": "https://www.urbancompany.com/near-me",
+    "verified": true,
+    "note": null
+  },
+  "ac": {
+    "name": "AC service and repair",
+    "url": "https://www.urbancompany.com/near-me/ac-repair-near-me",
+    "verified": true,
+    "note": null,
+    "aliases": [
+      "ac",
+      "air conditioner",
+      "ac repair",
+      "ac service",
+      "cooling",
+      "split ac",
+      "window ac"
+    ]
+  },
+  "plumbing": {
+    "name": "Plumbers",
+    "url": "https://www.urbancompany.com/near-me/plumbers-near-me",
+    "verified": true,
+    "note": null,
+    "aliases": [
+      "plumber",
+      "plumbing",
+      "pipe",
+      "pipes",
+      "leak",
+      "leaking",
+      "tap",
+      "drain",
+      "flush",
+      "water leakage",
+      "bathroom fitting",
+      "blocked drain"
+    ]
+  },
+  "electrician": {
+    "name": "Electricians",
+    "url": "https://www.urbancompany.com/near-me/electricians-near-me",
+    "verified": true,
+    "note": null,
+    "aliases": [
+      "electrician",
+      "electrical",
+      "wiring",
+      "switch",
+      "socket",
+      "fan",
+      "light",
+      "mcb",
+      "inverter",
+      "short circuit"
+    ]
+  },
+  "pest_control": {
+    "name": "Pest control (cockroach, ant, general)",
+    "url": "https://www.urbancompany.com/near-me/pest-control-near-me",
+    "verified": true,
+    "note": null,
+    "aliases": [
+      "pest",
+      "cockroach",
+      "ants",
+      "termite",
+      "rodent",
+      "mosquito",
+      "insects"
+    ]
+  },
+  "bed_bugs": {
+    "name": "Bed bug control",
+    "url": "https://www.urbancompany.com/near-me/bed-bugs-control-near-me",
+    "verified": true,
+    "note": null,
+    "aliases": [
+      "bed bug",
+      "bedbug",
+      "bed bugs"
+    ]
+  },
+  "water_purifier": {
+    "name": "Water purifier (RO) service",
+    "url": "https://www.urbancompany.com/near-me/ro-service-near-me",
+    "verified": true,
+    "note": "Urban Company says it does not service some brands (for example Xiaomi, DrinkPrime, LG) or commercial units. Check the page for your brand.",
+    "aliases": [
+      "ro",
+      "water purifier",
+      "purifier",
+      "water filter",
+      "aquaguard",
+      "kent"
+    ]
+  },
+  "home_cleaning": {
+    "name": "Full home cleaning",
+    "url": "https://www.urbancompany.com/near-me/cleaning-services-near-me",
+    "verified": true,
+    "note": null,
+    "aliases": [
+      "cleaning",
+      "deep clean",
+      "deep cleaning",
+      "home cleaning",
+      "house cleaning",
+      "full home cleaning"
+    ]
+  },
+  "bathroom_cleaning": {
+    "name": "Bathroom cleaning",
+    "url": "https://www.urbancompany.com/near-me/bathroom-cleaning-services-near-me",
+    "verified": true,
+    "note": null,
+    "aliases": [
+      "bathroom cleaning",
+      "toilet cleaning",
+      "bathroom clean"
+    ]
+  },
+  "kitchen_cleaning": {
+    "name": "Kitchen cleaning",
+    "url": "https://www.urbancompany.com/near-me/kitchen-cleaning-services-near-me",
+    "verified": true,
+    "note": null,
+    "aliases": [
+      "kitchen cleaning",
+      "kitchen clean"
+    ]
+  },
+  "geyser": {
+    "name": "Geyser service and repair",
+    "url": "https://www.urbancompany.com/near-me/geyser-repair-near-me",
+    "verified": true,
+    "note": "Urban Company says it does not service gas geysers.",
+    "aliases": [
+      "geyser",
+      "water heater",
+      "heater"
+    ]
+  },
+  "refrigerator": {
+    "name": "Refrigerator repair",
+    "url": "https://www.urbancompany.com/near-me/fridge-repair-near-me",
+    "verified": true,
+    "note": null,
+    "aliases": [
+      "fridge",
+      "refrigerator",
+      "freezer"
+    ]
+  },
+  "chimney": {
+    "name": "Chimney and hob repair",
+    "url": "https://www.urbancompany.com/near-me/chimney-hob-repair-near-me",
+    "verified": true,
+    "note": null,
+    "aliases": [
+      "chimney",
+      "hob",
+      "kitchen exhaust"
+    ]
+  },
+  "washing_machine": {
+    "name": "Washing machine repair",
+    "url": "https://www.urbancompany.com/near-me",
+    "verified": false,
+    "note": "Open the appliance repair section on this page and choose washing machine.",
+    "aliases": [
+      "washing machine",
+      "washer",
+      "laundry machine"
+    ]
+  },
+  "microwave": {
+    "name": "Microwave repair",
+    "url": "https://www.urbancompany.com/near-me",
+    "verified": false,
+    "note": "Open the appliance repair section on this page and choose microwave.",
+    "aliases": [
+      "microwave",
+      "oven"
+    ]
+  },
+  "carpenter": {
+    "name": "Carpenters",
+    "url": "https://www.urbancompany.com/near-me",
+    "verified": false,
+    "note": "Open the carpenter section on this page.",
+    "aliases": [
+      "carpenter",
+      "carpentry",
+      "furniture",
+      "door",
+      "cabinet",
+      "wardrobe",
+      "hinge"
+    ]
+  },
+  "painting": {
+    "name": "Painting",
+    "url": "https://www.urbancompany.com/near-me",
+    "verified": false,
+    "note": "Open the painting section on this page.",
+    "city_urls": {
+      "mumbai": "https://www.urbancompany.com/mumbai-painting-shp-sku",
+      "pune": "https://www.urbancompany.com/pune-painting-shp-sku",
+      "bangalore": "https://www.urbancompany.com/bangalore-painting-shp-sku",
+      "bengaluru": "https://www.urbancompany.com/bangalore-painting-shp-sku",
+      "hyderabad": "https://www.urbancompany.com/hyderabad-painting-shp-sku",
+      "chennai": "https://www.urbancompany.com/chennai-painting-shp-sku"
+    },
+    "aliases": [
+      "paint",
+      "painting",
+      "painter",
+      "wall paint",
+      "repaint"
+    ]
+  },
+  "water_tank_cleaning": {
+    "name": "Water tank cleaning (plumbers)",
+    "url": "https://www.urbancompany.com/near-me/plumbers-near-me",
+    "verified": true,
+    "note": "Urban Company lists water tank cleaning under its plumber services in many cities. Check your city.",
+    "aliases": [
+      "water tank",
+      "tank cleaning",
+      "overhead tank",
+      "sump cleaning"
+    ]
+  }
+}

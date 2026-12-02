@@ -1,0 +1,1057 @@
+{
+  "_about": "HomeCue's problem guide: common home faults with likely causes, only SAFE things to try first, urgency, and when to call a professional. urgency: now | soon | can_wait. safety=true means stop and keep people safe before anything else. HomeCue never advises opening gas, electrical or sealed appliance parts.",
+  "problems": [
+    {
+      "id": "gas_smell",
+      "item": "gas",
+      "title": "Gas smell or suspected LPG leak",
+      "keywords": [
+        "gas smell",
+        "smell of gas",
+        "lpg leak",
+        "gas leak",
+        "gas leaking",
+        "cylinder leak",
+        "smells like gas",
+        "gas ki smell",
+        "gas ki badbu",
+        "gas leak ho rahi",
+        "cylinder se gas",
+        "lpg smell",
+        "smell lpg",
+        "smell gas"
+      ],
+      "causes": [
+        "Loose regulator or tube",
+        "Cylinder valve leak",
+        "Burner left on"
+      ],
+      "try_first": [
+        "Do NOT switch any lights or appliances on or off and do not light anything",
+        "Close the regulator or cylinder knob only if it is safe to reach",
+        "Open doors and windows and leave the house",
+        "Call your gas distributor's emergency number or 112 from outside"
+      ],
+      "urgency": "now",
+      "safety": true,
+      "call_pro_when": "Always. This is an emergency, not a booking.",
+      "service": null,
+      "service_note": "Urban Company is not the right place for a gas leak. Call your gas distributor or 112."
+    },
+    {
+      "id": "electrical_danger",
+      "item": "electrical",
+      "title": "Sparking, burning smell, shock or hot socket",
+      "keywords": [
+        "spark",
+        "sparking",
+        "sparks",
+        "burning smell",
+        "smell of burning",
+        "burning plastic",
+        "smoke from socket",
+        "socket smoking",
+        "hot socket",
+        "socket hot",
+        "wire burning",
+        "electric shock",
+        "got a shock",
+        "shock from",
+        "short circuit",
+        "chingari",
+        "jhatka",
+        "current laga",
+        "wire jal",
+        "socket garam",
+        "jalne ki smell"
+      ],
+      "causes": [
+        "Loose or damaged wiring",
+        "Overloaded socket",
+        "Faulty appliance"
+      ],
+      "try_first": [
+        "Switch off the main power at the MCB or mains if you can do so safely and with dry hands",
+        "Unplug nothing that is smoking or sparking; keep people away",
+        "Do not touch wires, sockets or wet surfaces",
+        "If there is smoke or fire, leave the house and call 112"
+      ],
+      "urgency": "now",
+      "safety": true,
+      "call_pro_when": "Always. Do not use the circuit again until a licensed electrician has checked it.",
+      "service": "electrician"
+    },
+    {
+      "id": "pipe_leak",
+      "item": "plumbing",
+      "title": "Leaking or burst pipe",
+      "keywords": [
+        "pipe leak",
+        "pipe leaking",
+        "burst pipe",
+        "pipe burst",
+        "leaking pipe",
+        "water leaking from pipe",
+        "leak under sink",
+        "leak under the sink",
+        "water coming from wall",
+        "flooding",
+        "water on floor",
+        "pipe se pani",
+        "pipe leak ho",
+        "water on the floor",
+        "water coming from a pipe",
+        "pipe mein leak"
+      ],
+      "causes": [
+        "Worn joint or washer",
+        "Cracked pipe",
+        "Loose connection"
+      ],
+      "try_first": [
+        "Close the water supply valve to that area or the main valve",
+        "If water is near sockets or appliances, switch off the power at the MCB first",
+        "Mop up and place a bucket under the leak"
+      ],
+      "urgency": "now",
+      "safety": false,
+      "call_pro_when": "If water keeps coming after the valve is shut or the pipe is inside a wall.",
+      "service": "plumbing"
+    },
+    {
+      "id": "tap_leak",
+      "item": "plumbing",
+      "title": "Dripping or leaking tap",
+      "keywords": [
+        "tap leaking",
+        "leaking tap",
+        "tap dripping",
+        "dripping tap",
+        "tap drip",
+        "faucet leaking",
+        "faucet dripping",
+        "tap is leaking",
+        "bathroom tap",
+        "kitchen tap",
+        "tap leak",
+        "water dripping from tap",
+        "tap won't close",
+        "tap tapak",
+        "nal se pani",
+        "nal tapak",
+        "tap dripping all night",
+        "keeps dripping"
+      ],
+      "causes": [
+        "Worn washer or cartridge",
+        "Loose tap body",
+        "Mineral build-up"
+      ],
+      "try_first": [
+        "Turn the tap fully off by hand, not with force",
+        "Close the small isolation valve under the sink or basin if it keeps dripping",
+        "Check whether the drip is from the spout or from the base"
+      ],
+      "urgency": "can_wait",
+      "safety": false,
+      "call_pro_when": "If it still drips after turning it off, or water leaks from the base or pipe. A plumber usually replaces the washer or cartridge.",
+      "service": "plumbing"
+    },
+    {
+      "id": "low_pressure",
+      "item": "plumbing",
+      "title": "Low water pressure",
+      "keywords": [
+        "low pressure",
+        "low water pressure",
+        "weak flow",
+        "water pressure",
+        "water flow is weak",
+        "trickle",
+        "no water pressure",
+        "low water flow",
+        "low flow",
+        "poor water flow",
+        "water flow low",
+        "weak water flow",
+        "shower low flow",
+        "shower very low"
+      ],
+      "causes": [
+        "Clogged tap aerator or shower head",
+        "A valve not fully open",
+        "Tank or pump issue"
+      ],
+      "try_first": [
+        "Check the isolation valve is fully open",
+        "Unscrew and rinse the tap aerator or shower head",
+        "See whether the problem is in one tap or the whole house"
+      ],
+      "urgency": "can_wait",
+      "safety": false,
+      "call_pro_when": "If every tap is weak, or the pump runs but water does not rise.",
+      "service": "plumbing"
+    },
+    {
+      "id": "drain_blocked",
+      "item": "plumbing",
+      "title": "Blocked sink or drain",
+      "keywords": [
+        "drain blocked",
+        "blocked drain",
+        "sink blocked",
+        "sink not draining",
+        "clogged sink",
+        "clogged drain",
+        "basin blocked",
+        "water not draining",
+        "choked",
+        "choke",
+        "blockage",
+        "bathroom drain"
+      ],
+      "causes": [
+        "Grease, hair or food waste",
+        "Debris in the trap"
+      ],
+      "try_first": [
+        "Pour hot water down the drain",
+        "Use a plunger",
+        "Do not mix different drain-cleaning chemicals"
+      ],
+      "urgency": "soon",
+      "safety": false,
+      "call_pro_when": "If water still will not drain after a plunger, or several drains are slow at once.",
+      "service": "plumbing"
+    },
+    {
+      "id": "flush_problem",
+      "item": "plumbing",
+      "title": "Toilet flush or cistern problem",
+      "keywords": [
+        "flush",
+        "flush tank",
+        "cistern",
+        "toilet leaking",
+        "toilet running",
+        "running toilet",
+        "flush not working",
+        "toilet tank"
+      ],
+      "causes": [
+        "Worn flush valve or float",
+        "Cracked cistern",
+        "Loose seal"
+      ],
+      "try_first": [
+        "Check the float moves freely",
+        "Close the cistern's supply valve if water keeps running"
+      ],
+      "urgency": "soon",
+      "safety": false,
+      "call_pro_when": "If water keeps running after adjusting the float, or the cistern is cracked.",
+      "service": "plumbing"
+    },
+    {
+      "id": "water_tank_dirty",
+      "item": "water_tank",
+      "title": "Dirty or smelly tank water",
+      "keywords": [
+        "tank dirty",
+        "dirty tank",
+        "tank cleaning",
+        "water smells",
+        "smelly water",
+        "green water",
+        "dirty water",
+        "muddy water",
+        "yellow water"
+      ],
+      "causes": [
+        "Sediment or algae in the tank",
+        "Old or corroded pipes"
+      ],
+      "try_first": [
+        "Do not drink untreated tap water until it clears",
+        "Run the tap for a minute to see if it clears",
+        "Check when the tank was last cleaned"
+      ],
+      "urgency": "soon",
+      "safety": false,
+      "call_pro_when": "If the water is discoloured or smelly after running, the tank is due a deep clean.",
+      "service": "water_tank_cleaning"
+    },
+    {
+      "id": "geyser_not_heating",
+      "item": "geyser",
+      "title": "Geyser not heating",
+      "keywords": [
+        "geyser not heating",
+        "geyser not working",
+        "no hot water",
+        "water heater not working",
+        "water not hot",
+        "geyser is not",
+        "geyser stopped",
+        "heater not heating",
+        "garam pani nahi",
+        "pani garam nahi"
+      ],
+      "causes": [
+        "Tripped switch or MCB",
+        "Faulty thermostat or heating element",
+        "Heavy scale build-up"
+      ],
+      "try_first": [
+        "Check the geyser switch and its MCB are on and the indicator light glows",
+        "Wait 20 to 30 minutes for a full tank to heat",
+        "Do not open the geyser cover"
+      ],
+      "urgency": "soon",
+      "safety": false,
+      "call_pro_when": "If the switch and MCB are on, the light glows and the water is still cold, the element or thermostat likely needs replacing.",
+      "service": "geyser"
+    },
+    {
+      "id": "geyser_leak",
+      "item": "geyser",
+      "title": "Geyser leaking",
+      "keywords": [
+        "geyser leaking",
+        "geyser leak",
+        "water dripping from geyser",
+        "geyser is leaking",
+        "water heater leaking",
+        "geyser pipe leaking",
+        "geyser se pani",
+        "geyser mein se pani",
+        "geyser pani tapak",
+        "pani tapak raha"
+      ],
+      "causes": [
+        "Loose inlet or outlet connection",
+        "Worn gasket",
+        "Corroded tank"
+      ],
+      "try_first": [
+        "Switch the geyser off at its MCB, then close its water inlet valve",
+        "Keep away from the wet area while the power is on",
+        "Do not touch the geyser with wet hands"
+      ],
+      "urgency": "now",
+      "safety": true,
+      "call_pro_when": "Always. Water and electricity together are dangerous, so do not use it until it is checked.",
+      "service": "geyser"
+    },
+    {
+      "id": "geyser_noise",
+      "item": "geyser",
+      "title": "Geyser making noise",
+      "keywords": [
+        "geyser noise",
+        "geyser making noise",
+        "geyser is making noise",
+        "geyser sound",
+        "rumbling geyser",
+        "geyser whistling",
+        "geyser popping",
+        "geyser banging",
+        "water heater noise",
+        "heater making noise",
+        "gyser noise"
+      ],
+      "causes": [
+        "Scale build-up on the heating element",
+        "High pressure in the tank",
+        "A faulty safety valve"
+      ],
+      "try_first": [
+        "Lower the temperature setting",
+        "Switch it off for a while if the noise is loud or hissing",
+        "Note whether it also heats slowly or the water is cloudy"
+      ],
+      "urgency": "soon",
+      "safety": false,
+      "call_pro_when": "If the noise continues, it hisses loudly, or water drips from the safety valve. Scale usually needs a descale by a technician.",
+      "service": "geyser"
+    },
+    {
+      "id": "ac_not_cooling",
+      "item": "ac",
+      "title": "AC not cooling",
+      "keywords": [
+        "ac not cooling",
+        "ac is not cooling",
+        "ac not cold",
+        "ac cooling poor",
+        "weak cooling",
+        "ac warm air",
+        "ac blowing warm",
+        "ac not working properly",
+        "ac not cooling properly",
+        "thanda nahi",
+        "cooling nahi",
+        "ac thanda nahi kar",
+        "ac cooling kam"
+      ],
+      "causes": [
+        "Dirty filters or coils",
+        "Low refrigerant gas",
+        "Blocked outdoor unit",
+        "Thermostat or sensor fault"
+      ],
+      "try_first": [
+        "Wash the filters and switch back on in Cool mode at 24 degrees",
+        "Check nothing blocks the outdoor unit and the room is closed",
+        "Check the remote batteries and mode"
+      ],
+      "urgency": "soon",
+      "safety": false,
+      "call_pro_when": "If it still does not cool after cleaning the filters, it likely needs a gas check or deep service.",
+      "service": "ac"
+    },
+    {
+      "id": "ac_leaking",
+      "item": "ac",
+      "title": "AC leaking water",
+      "keywords": [
+        "ac leaking",
+        "ac water leak",
+        "ac dripping",
+        "water from ac",
+        "ac water dripping",
+        "ac is leaking",
+        "ac leak"
+      ],
+      "causes": [
+        "Choked drain pipe",
+        "Dirty filter",
+        "Low gas causing ice"
+      ],
+      "try_first": [
+        "Switch the AC off",
+        "Wash the filters",
+        "Check the drain pipe is not kinked or blocked"
+      ],
+      "urgency": "soon",
+      "safety": false,
+      "call_pro_when": "If it still leaks after cleaning, the drain or coil needs a technician.",
+      "service": "ac"
+    },
+    {
+      "id": "ac_noise",
+      "item": "ac",
+      "title": "AC making noise",
+      "keywords": [
+        "ac noise",
+        "ac making noise",
+        "ac sound",
+        "ac rattling",
+        "ac grinding",
+        "ac buzzing",
+        "loud ac",
+        "noisy ac",
+        "ac is making noise",
+        "ac awaaz",
+        "ac se awaaz",
+        "ac rattling sound",
+        "loud rattling"
+      ],
+      "causes": [
+        "Loose panels or screws",
+        "Dirty fan",
+        "Failing fan motor or compressor"
+      ],
+      "try_first": [
+        "Switch off if the sound is grinding or squealing",
+        "Check the outdoor unit is on a firm base and nothing touches it",
+        "Check loose covers"
+      ],
+      "urgency": "soon",
+      "safety": false,
+      "call_pro_when": "If grinding, squealing or clicking continues, stop using it until a technician checks.",
+      "service": "ac"
+    },
+    {
+      "id": "ac_smell",
+      "item": "ac",
+      "title": "AC bad smell",
+      "keywords": [
+        "ac smell",
+        "ac smells",
+        "bad smell from ac",
+        "ac musty",
+        "ac stinks",
+        "smell from ac"
+      ],
+      "causes": [
+        "Dirty filters or coils",
+        "Damp drain tray"
+      ],
+      "try_first": [
+        "Wash the filters and let them dry fully",
+        "Run the fan mode for 15 minutes after use"
+      ],
+      "urgency": "can_wait",
+      "safety": false,
+      "call_pro_when": "If the smell stays after cleaning the filters, a deep clean helps.",
+      "service": "ac"
+    },
+    {
+      "id": "ac_not_starting",
+      "item": "ac",
+      "title": "AC not switching on",
+      "keywords": [
+        "ac not turning on",
+        "ac not starting",
+        "ac won't start",
+        "ac not switching on",
+        "ac dead",
+        "ac not working",
+        "ac remote not working",
+        "ac not responding"
+      ],
+      "causes": [
+        "Tripped MCB or no power",
+        "Remote batteries",
+        "Faulty board or capacitor"
+      ],
+      "try_first": [
+        "Check the AC's MCB and the wall switch",
+        "Replace the remote batteries",
+        "Try the button on the unit"
+      ],
+      "urgency": "soon",
+      "safety": false,
+      "call_pro_when": "If there is power but nothing happens, a technician needs to check the board or capacitor.",
+      "service": "ac"
+    },
+    {
+      "id": "ro_taste",
+      "item": "ro",
+      "title": "Water purifier: bad taste or smell",
+      "keywords": [
+        "water taste",
+        "bad taste",
+        "ro water taste",
+        "ro water smell",
+        "purifier taste",
+        "purifier smell",
+        "water tastes",
+        "ro bad taste",
+        "salty water",
+        "ro tds"
+      ],
+      "causes": [
+        "Filters overdue for replacement",
+        "Membrane worn",
+        "Stored water gone stale"
+      ],
+      "try_first": [
+        "Check when the filters were last changed",
+        "Flush the tank by draining a few litres"
+      ],
+      "urgency": "soon",
+      "safety": false,
+      "call_pro_when": "If it has been more than 6 to 12 months, the filters or membrane are likely due.",
+      "service": "water_purifier"
+    },
+    {
+      "id": "ro_flow",
+      "item": "ro",
+      "title": "Water purifier slow, not working or leaking",
+      "keywords": [
+        "ro not working",
+        "ro leaking",
+        "ro slow",
+        "purifier not working",
+        "purifier leaking",
+        "no water from ro",
+        "ro low flow",
+        "purifier slow",
+        "ro stopped",
+        "ro is not working",
+        "water purifier leaking"
+      ],
+      "causes": [
+        "Clogged filters",
+        "Low inlet pressure",
+        "Loose tube or faulty pump"
+      ],
+      "try_first": [
+        "Check the water supply and the inlet valve are on",
+        "Check the power adapter light",
+        "Close the inlet if it leaks"
+      ],
+      "urgency": "soon",
+      "safety": false,
+      "call_pro_when": "If it is on and getting water but not delivering, a technician should check filters and pump.",
+      "service": "water_purifier"
+    },
+    {
+      "id": "wm_not_draining",
+      "item": "washing_machine",
+      "title": "Washing machine not draining",
+      "keywords": [
+        "washing machine not draining",
+        "not draining",
+        "water stuck in washing machine",
+        "washing machine water",
+        "washer not draining",
+        "water left in drum"
+      ],
+      "causes": [
+        "Kinked or blocked drain hose",
+        "Clogged drain filter or pump"
+      ],
+      "try_first": [
+        "Switch off at the wall and check the drain hose is not kinked",
+        "Check the small drain filter if your model has one"
+      ],
+      "urgency": "soon",
+      "safety": false,
+      "call_pro_when": "If the hose is clear and it still will not drain, the pump needs a technician.",
+      "service": "washing_machine"
+    },
+    {
+      "id": "wm_noise",
+      "item": "washing_machine",
+      "title": "Washing machine noise or vibration",
+      "keywords": [
+        "washing machine noise",
+        "washing machine vibrating",
+        "washing machine shaking",
+        "washing machine banging",
+        "washer noise",
+        "washing machine loud",
+        "washing machine is making noise",
+        "shakes",
+        "shaking when",
+        "washing machine shakes",
+        "vibration when spin"
+      ],
+      "causes": [
+        "Uneven load",
+        "Machine not level",
+        "Worn bearing or shock absorbers"
+      ],
+      "try_first": [
+        "Redistribute the clothes and avoid overloading",
+        "Check the machine stands level on all four feet"
+      ],
+      "urgency": "can_wait",
+      "safety": false,
+      "call_pro_when": "If a loud grinding or banging continues with a balanced load, the bearing may be failing.",
+      "service": "washing_machine"
+    },
+    {
+      "id": "wm_not_starting",
+      "item": "washing_machine",
+      "title": "Washing machine not starting or spinning",
+      "keywords": [
+        "washing machine not starting",
+        "washing machine not working",
+        "washing machine not spinning",
+        "door not locking",
+        "washing machine dead",
+        "washer won't start",
+        "washing machine stopped"
+      ],
+      "causes": [
+        "Door not latched",
+        "No power or tripped MCB",
+        "Faulty door lock or control board"
+      ],
+      "try_first": [
+        "Check the door latch and that the power is on",
+        "Switch off at the wall for a minute and restart"
+      ],
+      "urgency": "soon",
+      "safety": false,
+      "call_pro_when": "If power and the door are fine and it still will not start.",
+      "service": "washing_machine"
+    },
+    {
+      "id": "fridge_not_cooling",
+      "item": "refrigerator",
+      "title": "Fridge not cooling",
+      "keywords": [
+        "fridge not cooling",
+        "refrigerator not cooling",
+        "fridge warm",
+        "fridge is not cooling",
+        "freezer not freezing",
+        "fridge not cold",
+        "fridge not working"
+      ],
+      "causes": [
+        "Dusty coils",
+        "Thermostat set wrong",
+        "Door seal not closing",
+        "Compressor or gas problem"
+      ],
+      "try_first": [
+        "Check the plug and the temperature dial",
+        "Make sure the door seals shut and vents are not blocked by food",
+        "Dust the coils at the back or bottom"
+      ],
+      "urgency": "soon",
+      "safety": false,
+      "call_pro_when": "If settings, seals and coils are fine, it may be a gas or compressor fault. Move perishable food meanwhile.",
+      "service": "refrigerator"
+    },
+    {
+      "id": "fridge_noise_leak",
+      "item": "refrigerator",
+      "title": "Fridge noise, ice build-up or water underneath",
+      "keywords": [
+        "fridge noise",
+        "fridge making noise",
+        "fridge leaking",
+        "water under fridge",
+        "ice build up",
+        "ice buildup",
+        "frost in fridge",
+        "refrigerator noise",
+        "fridge leaking water",
+        "fridge buzzing",
+        "fridge awaaz",
+        "fridge bahut awaaz",
+        "fridge se awaaz"
+      ],
+      "causes": [
+        "Blocked defrost drain",
+        "Door seal gap",
+        "Fan or compressor wear"
+      ],
+      "try_first": [
+        "Check the door seals and that the door closes fully",
+        "Defrost a heavily iced freezer with the power off"
+      ],
+      "urgency": "can_wait",
+      "safety": false,
+      "call_pro_when": "If the noise is loud or water keeps pooling after defrosting.",
+      "service": "refrigerator"
+    },
+    {
+      "id": "chimney_suction",
+      "item": "chimney",
+      "title": "Chimney weak suction or noise",
+      "keywords": [
+        "chimney suction",
+        "chimney not working",
+        "chimney weak",
+        "chimney noise",
+        "smoke not going",
+        "chimney oily",
+        "chimney dripping oil",
+        "chimney not sucking"
+      ],
+      "causes": [
+        "Oil-clogged filters",
+        "Dirty motor or blades"
+      ],
+      "try_first": [
+        "Clean the filters in hot soapy water",
+        "Make sure the filter is fitted back the right way"
+      ],
+      "urgency": "can_wait",
+      "safety": false,
+      "call_pro_when": "If suction is still weak after cleaning the filters, it needs a deep service.",
+      "service": "chimney"
+    },
+    {
+      "id": "light_fan",
+      "item": "electrical",
+      "title": "Light, fan or socket not working",
+      "keywords": [
+        "light not working",
+        "fan not working",
+        "fan slow",
+        "bulb",
+        "switch not working",
+        "socket not working",
+        "fan noise",
+        "light flickering",
+        "flickering",
+        "tube light",
+        "ceiling fan",
+        "regulator"
+      ],
+      "causes": [
+        "Blown bulb or loose fitting",
+        "Tripped MCB",
+        "Faulty switch, regulator or capacitor"
+      ],
+      "try_first": [
+        "Check the MCB for that room",
+        "Replace a bulb only with the power switched off at the wall",
+        "Do not open switch boards or fans yourself"
+      ],
+      "urgency": "soon",
+      "safety": false,
+      "call_pro_when": "If one point stays dead or a fan hums but will not spin, an electrician should fix the switch or capacitor.",
+      "service": "electrician"
+    },
+    {
+      "id": "mcb_trips",
+      "item": "electrical",
+      "title": "MCB or power keeps tripping",
+      "keywords": [
+        "mcb tripping",
+        "mcb trips",
+        "keeps tripping",
+        "power trips",
+        "fuse blown",
+        "fuse keeps",
+        "tripping",
+        "power cut in house",
+        "mcb"
+      ],
+      "causes": [
+        "Overloaded circuit",
+        "Faulty appliance",
+        "Wiring or earthing fault"
+      ],
+      "try_first": [
+        "Unplug appliances on that circuit, reset the MCB once, then plug in one at a time to find the culprit",
+        "Do not keep resetting it if it trips straight away"
+      ],
+      "urgency": "soon",
+      "safety": true,
+      "call_pro_when": "If it trips again with nothing plugged in, or you smell burning, call an electrician.",
+      "service": "electrician"
+    },
+    {
+      "id": "pests_general",
+      "item": "pest",
+      "title": "Cockroaches, ants or other pests",
+      "keywords": [
+        "cockroach",
+        "cockroaches",
+        "ants",
+        "ant",
+        "insects",
+        "pests",
+        "pest",
+        "bugs in kitchen",
+        "lizard",
+        "rodent",
+        "mice",
+        "rats"
+      ],
+      "causes": [
+        "Food or water access",
+        "Cracks and drains as entry points",
+        "Monsoon humidity"
+      ],
+      "try_first": [
+        "Seal food, wipe spills and take out waste daily",
+        "Fix dripping taps so there is no standing water",
+        "Block gaps near drains and pipes"
+      ],
+      "urgency": "can_wait",
+      "safety": false,
+      "call_pro_when": "If you still see them daily after a week of cleaning, a professional treatment works better.",
+      "service": "pest_control"
+    },
+    {
+      "id": "termite",
+      "item": "pest",
+      "title": "Termites in wood",
+      "keywords": [
+        "termite",
+        "termites",
+        "white ants",
+        "wood powder",
+        "wooden furniture damage",
+        "mud tubes",
+        "wood damaged",
+        "wood dust"
+      ],
+      "causes": [
+        "Moisture near wood",
+        "Untreated wooden fittings"
+      ],
+      "try_first": [
+        "Keep the area dry",
+        "Do not paint over affected wood",
+        "Note which pieces of furniture or door frames are affected"
+      ],
+      "urgency": "soon",
+      "safety": false,
+      "call_pro_when": "Always. Termites spread quietly and need a professional treatment.",
+      "service": "pest_control"
+    },
+    {
+      "id": "bed_bugs",
+      "item": "pest",
+      "title": "Bed bugs",
+      "keywords": [
+        "bed bugs",
+        "bedbugs",
+        "bed bug",
+        "mattress bites",
+        "bites at night",
+        "bugs in mattress"
+      ],
+      "causes": [
+        "Bugs carried in on luggage or second-hand furniture"
+      ],
+      "try_first": [
+        "Wash bedding on a hot cycle and dry in strong sun or heat",
+        "Do not move infested furniture to other rooms"
+      ],
+      "urgency": "soon",
+      "safety": false,
+      "call_pro_when": "If bites continue after washing, professional two-visit treatment is usually needed.",
+      "service": "bed_bugs"
+    },
+    {
+      "id": "damp_seepage",
+      "item": "walls",
+      "title": "Damp walls, seepage or peeling paint",
+      "keywords": [
+        "damp wall",
+        "dampness",
+        "seepage",
+        "paint peeling",
+        "peeling paint",
+        "moisture",
+        "water stain",
+        "ceiling stain",
+        "damp patch",
+        "wall is wet",
+        "wet wall",
+        "mould",
+        "mold",
+        "fungus on wall"
+      ],
+      "causes": [
+        "A hidden pipe or bathroom leak",
+        "Rain seeping through the roof or wall",
+        "Poor ventilation"
+      ],
+      "try_first": [
+        "Find the source first: is the patch near a bathroom, kitchen or outer wall?",
+        "Dry the area and improve airflow",
+        "Do not repaint until the leak is fixed"
+      ],
+      "urgency": "soon",
+      "safety": false,
+      "call_pro_when": "If it keeps coming back, a plumber should trace the leak before any painting.",
+      "service": "plumbing"
+    },
+    {
+      "id": "repaint",
+      "item": "walls",
+      "title": "Walls look old or need repainting",
+      "keywords": [
+        "repaint",
+        "paint the house",
+        "walls look old",
+        "touch up",
+        "wall painting",
+        "painting",
+        "walls faded"
+      ],
+      "causes": [
+        "Age and wear",
+        "Old damp stains"
+      ],
+      "try_first": [
+        "Check there is no damp first",
+        "Decide which rooms or walls to repaint"
+      ],
+      "urgency": "can_wait",
+      "safety": false,
+      "call_pro_when": "When you are ready to repaint, a professional job gives a cleaner finish.",
+      "service": "painting"
+    },
+    {
+      "id": "carpentry",
+      "item": "carpentry",
+      "title": "Door, cabinet, drawer or furniture repair",
+      "keywords": [
+        "door",
+        "hinge",
+        "cabinet",
+        "drawer",
+        "wardrobe",
+        "door stuck",
+        "door not closing",
+        "furniture",
+        "carpenter",
+        "wood repair",
+        "lock stuck"
+      ],
+      "causes": [
+        "Loose hinges or screws",
+        "Swollen wood from humidity",
+        "Worn fittings"
+      ],
+      "try_first": [
+        "Tighten loose screws",
+        "Wipe the hinge and add a drop of oil"
+      ],
+      "urgency": "can_wait",
+      "safety": false,
+      "call_pro_when": "If it is warped, broken or will not close after tightening.",
+      "service": "carpenter"
+    },
+    {
+      "id": "microwave",
+      "item": "microwave",
+      "title": "Microwave not heating or not working",
+      "keywords": [
+        "microwave not heating",
+        "microwave not working",
+        "microwave",
+        "oven not heating",
+        "microwave sparking"
+      ],
+      "causes": [
+        "Door switch or latch fault",
+        "Faulty magnetron or fuse"
+      ],
+      "try_first": [
+        "Check the plug and the door closes fully",
+        "Stop using it if it sparks or smells burnt"
+      ],
+      "urgency": "soon",
+      "safety": false,
+      "call_pro_when": "If it runs but does not heat, a technician must repair it; do not open it yourself.",
+      "service": "microwave"
+    },
+    {
+      "id": "dirty_home",
+      "item": "cleaning",
+      "title": "Home needs a deep clean",
+      "keywords": [
+        "deep clean",
+        "deep cleaning",
+        "dusty",
+        "dust",
+        "stained",
+        "greasy",
+        "dirty bathroom",
+        "dirty kitchen",
+        "cleaning",
+        "festival cleaning",
+        "diwali cleaning",
+        "move in",
+        "after renovation"
+      ],
+      "causes": [
+        "Dust, grease and hard-water stains build up over months"
+      ],
+      "try_first": [
+        "Start with the kitchen and bathrooms, which collect the most grease and scale"
+      ],
+      "urgency": "can_wait",
+      "safety": false,
+      "call_pro_when": "When you want it done thoroughly in one go, such as before a festival or after a move.",
+      "service": "home_cleaning"
+    }
+  ]
+}

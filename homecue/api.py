@@ -1,0 +1,42 @@
+"""HomeCue's web API, written as one plain function so the live site (Vercel) and the local dev server share it."""
+import time
+from datetime import date
+
+from . import agent, kb, llm, tools
+
+MAX_BODY = 24_000
+RATE_WINDOW, RATE_MAX = 600, 40      # at most 40 chat messages per visitor per 10 minutes (protects the free AI allowance)
+_hits = {}
+
+
+def _rate_ok(ip):
+    now = time.time()
+    recent = [t for t in _hits.get(ip, []) if now - t < RATE_WINDOW]
+    if len(recent) >= RATE_MAX:
+        _hits[ip] = recent
+        return False
+    recent.append(now)
+    _hits[ip] = recent
+    if len(_hits) > 5000:   # keep memory small on a long-running instance
+        _hits.clear()
+    return True
+
+
+def handle(method, path, body=None, ip="local"):
+    """Returns (status_code, json_dict)."""
+    path = (path or "").split("?")[0].rstrip("/")
+    body = body if isinstance(body, dict) else {}
+    try:
+        if method == "GET" and path == "/api/health":
+            return 200, {"ok": True, "ai_configured": llm.configured(), "model": llm.PRIMARY, "backup_model": llm.FALLBACK, "today": date.today().isoformat()}
+        if method == "GET" and path == "/api/catalog":
+            return 200, {"items": [{"id": i["id"], "label": i["label"]} for i in kb.item_catalog()]}
+        if method == "POST" and path == "/api/plan":
+            return 200, tools.build_care_plan(body.get("profile"))
+        if method == "POST" and path == "/api/chat":
+            if not _rate_ok(ip):
+                return 429, {"error": "You're sending messages very quickly. Please wait a few minutes and try again."}
+            return 200, agent.run_agent(body.get("message"), body.get("history"), body.get("profile"))
+        return 404, {"error": "Not found"}
+    except Exception:  # noqa: BLE001  (the visitor never sees a stack trace)
+        return 500, {"error": "Something went wrong on our side. Your plan and reminders still work; please try again."}

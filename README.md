@@ -1,0 +1,72 @@
+# HomeCue: your home's AI care planner
+
+HomeCue is an AI agent that plans a household's upkeep, reminds people before jobs are due, and helps when something breaks. It is a prototype built for a product-management project on Urban Company's repeat-booking problem. It is **not** an Urban Company product.
+
+**The idea.** Customers who were happy with a one-time repair often do not book Urban Company again because, when their next, different need comes up, they do not know Urban Company can do it and nothing reminds them. HomeCue fixes both: it shows what Urban Company can do for *this* home, tracks what is due, and is there at the moment something breaks.
+
+## What it does
+
+1. **Tell it about your home** (a 30-second form or plain words).
+2. **Get a dated 12-month care plan**, with "Urban Company does this" links.
+3. **Save reminders** to your own phone calendar (a `.ics` file made in your browser).
+4. **Ask when something breaks** ("tap leaking?"): likely cause, safe first steps, urgency, and whether a professional is really needed.
+
+## How it works: an AI agent with five tools
+
+The AI model reads each message and **chooses which tool to use**. The tools are fixed code over a hand-written knowledge base, so dates, safety steps and links cannot be invented.
+
+| Tool | Does | AI or fixed rules |
+|---|---|---|
+| `save_home_profile` | Turns "2BHK, AC, geyser, RO" into a saved list | AI reads the words |
+| `build_care_plan` | Dated plan from the care guide | **Fixed rules** |
+| `diagnose_problem` | Looks the symptom up in the problem guide; decides if a booking is needed | **Fixed rules** |
+| `find_service` | Finds the matching Urban Company page from a fixed list | **Fixed list** |
+| `create_reminders` | Offers a calendar file for the plan | Fixed code |
+
+Safeguards:
+
+- **Safety first, in code.** Gas and electrical emergencies are detected by patterns before the model answers, and always get the safety steps first. HomeCue never advises opening gas, electrical or sealed parts.
+- **No pushing.** Whether a professional is needed comes from the problem guide. If a problem "can wait", HomeCue says so.
+- **Only known links.** Any link the model writes that is not in `data/services.json` is removed from the reply.
+- **Tool-use safety net.** If the model answers a home question without using a tool that clearly applies, HomeCue runs that tool and lets the model answer again.
+- **It never books, calls or messages anyone**, never scrapes Urban Company, and never asks for personal documents. It works from what the customer types and the public guidance in `data/`.
+- **If the AI is unavailable**, a no-AI fallback still answers from the same tools, and the plan and reminders keep working.
+- **Privacy.** The home profile stays in the visitor's browser. The server stores nothing.
+
+## Knowledge base (`data/`)
+
+- `maintenance.json`: typical upkeep intervals, written by hand from widely published manufacturer and public-safety guidance. Typical, not guarantees.
+- `problems.json`: ~30 common faults with likely causes, only-safe first steps, urgency and when to call a professional.
+- `services.json`: Urban Company public service pages. URLs were confirmed from public search results; nothing was scraped. `verified: false` entries link the public "all services" page.
+
+## Run locally
+
+```
+python scripts/dev_server.py        # http://localhost:8010
+python tests/test_tools.py          # 27 unit tests, no AI needed
+python scripts/run_eval.py          # scores the live agent (needs the Cloudflare key)
+```
+
+Put the key in a git-ignored `.env`:
+
+```
+CLOUDFLARE_ACCOUNT_ID=...
+CLOUDFLARE_API_TOKEN=...
+```
+
+## Deploy (Vercel)
+
+Import the repo as a new Vercel project (Framework preset: **Other**). Add `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` as environment variables. `vercel.json` serves `public/` and runs one Python function per route in `api/`. There are no dependencies and no build step.
+
+Optional environment variables: `HOMECUE_MODEL`, `HOMECUE_FALLBACK_MODEL` (default Gemma 4, then Llama 3.3 70B), `HOMECUE_TIMEOUT`.
+
+## Evaluation
+
+See `docs/EVALUATION_NOTES.md` for the honest history, and `docs/*.md` for per-case results.
+
+## Limits
+
+- Care intervals are typical, not personal; real needs depend on brand, water quality and usage.
+- English first. Hindi and Hinglish work for common problems, but coverage is smaller.
+- Urban Company availability and prices vary by city; HomeCue links to its public pages and does not state prices.
+- A prototype: the knowledge base covers common home items, not everything.

@@ -1,0 +1,310 @@
+"""HomeCue's five tools. Everything that must be right (dates, safety advice, links) is fixed code reading the
+knowledge base, so the AI model cannot invent it. The model only decides WHICH tool to use and explains the result."""
+import calendar
+import re
+from datetime import date
+
+from . import kb
+
+DUE_DAY = 10   # a task due in a month is shown on the 10th, a sensible reminder day
+
+
+# ---------------------------------------------------------------- dates
+def add_months(d, n):
+    m = d.month - 1 + n
+    y, m = d.year + m // 12, m % 12 + 1
+    return date(y, m, min(d.day, calendar.monthrange(y, m)[1]))
+
+
+def parse_month(s):
+    """'2026-03' or '2026-03-15' or 'March 2026' -> date(2026, 3, 1); None when it cannot be read."""
+    if not s:
+        return None
+    s = str(s).strip()
+    m = re.match(r"^(\d{4})-(\d{1,2})", s)
+    if m:
+        y, mo = int(m.group(1)), int(m.group(2))
+        return date(y, mo, 1) if 1 <= mo <= 12 and 2000 <= y <= 2100 else None
+    names = {n.lower(): i for i, n in enumerate(calendar.month_name) if n}
+    names.update({n.lower(): i for i, n in enumerate(calendar.month_abbr) if n})
+    m = re.match(r"^([A-Za-z]+)\s+(\d{4})$", s)
+    if m and m.group(1).lower() in names:
+        return date(int(m.group(2)), names[m.group(1).lower()], 1)
+    return None
+
+
+# ---------------------------------------------------------------- services
+def resolve_service(service_id, city=None):
+    """Return {id, name, url, note, verified} for a service id; unknown ids fall back to the all-services page."""
+    svcs = kb.services()
+    s = svcs.get(service_id) or svcs["hub"]
+    sid = service_id if service_id in svcs else "hub"
+    url = s["url"]
+    if city and s.get("city_urls"):
+        url = s["city_urls"].get(str(city).strip().lower(), url)
+    return {"id": sid, "name": s["name"], "url": url, "note": s.get("note"), "verified": bool(s.get("verified"))}
+
+
+def find_service(query, city=None):
+    """Tool 4: which Urban Company service page fits this need? Matches a service id, its synonyms, or a known home
+    problem. Never invents a link; if nothing fits it returns the public all-services page."""
+    svcs = kb.services()
+    raw = str(query or "").strip().lower()
+    if raw.replace(" ", "_") in svcs and raw.replace(" ", "_") != "hub":
+        return {"found": True, "service": resolve_service(raw.replace(" ", "_"), city)}
+    words = _tokens(raw)
+    best, score = None, 0
+    for sid, s in svcs.items():
+        if sid == "hub":
+            continue
+        sc = 0
+        for phrase in [s["name"], sid.replace("_", " ")] + list(s.get("aliases", [])):
+            pt = _tokens(phrase)
+            if pt and pt <= words:
+                sc = max(sc, 2 * len(pt) + 1)
+        if sc > score:
+            best, score = sid, sc
+    if not best:   # a described problem ("leaking pipe", "AC not cooling") maps to its service through the problem guide
+        scored = sorted(((_score(p, raw), p) for p in kb.problems()), key=lambda x: -x[0])
+        if scored and scored[0][0] > 0 and scored[0][1].get("service"):
+            best = scored[0][1]["service"]
+    if best:
+        return {"found": True, "service": resolve_service(best, city)}
+    return {"found": False, "service": resolve_service("hub", city), "message": "No exact page; the all-services page lists everything."}
+
+
+# ---------------------------------------------------------------- profile
+def empty_profile():
+    return {"items": [], "city": None, "home_type": None}
+
+
+def clean_profile(p):
+    """Accepts whatever the browser sent and returns a safe, well-formed profile."""
+    p = p if isinstance(p, dict) else {}
+    items = []
+    seen = set()
+    cat = {i["id"] for i in kb.item_catalog()}
+    for it in (p.get("items") or [])[:20]:
+        if isinstance(it, str):
+            it = {"id": it}
+        if not isinstance(it, dict):
+            continue
+        iid = it.get("id")
+        if iid in cat and iid not in seen:
+            seen.add(iid)
+            last = parse_month(it.get("last_serviced"))
+            items.append({"id": iid, "last_serviced": last.strftime("%Y-%m") if last else None})
+    city = str(p.get("city") or "").strip()[:40] or None
+    home = str(p.get("home_type") or "").strip()[:30] or None
+    return {"items": items, "city": city, "home_type": home}
+
+
+def save_home_profile(profile, items=None, city=None, home_type=None, last_serviced=None):
+    """Tool 1: turn what the customer said about their home into a saved profile."""
+    prof = clean_profile(profile)
+    ids, unknown = kb.normalize_items(items or [])
+    have = {i["id"]: i for i in prof["items"]}
+    for iid in ids:
+        have.setdefault(iid, {"id": iid, "last_serviced": None})
+    # last_serviced: [{"item": "ac", "when": "2026-03"}] or {"ac": "2026-03"}
+    pairs = []
+    if isinstance(last_serviced, dict):
+        pairs = [(k, v) for k, v in last_serviced.items()]
+    elif isinstance(last_serviced, list):
+        pairs = [((x or {}).get("item"), (x or {}).get("when")) for x in last_serviced if isinstance(x, dict)]
+    for name, when in pairs:
+        got, _ = kb.normalize_items([name])
+        d = parse_month(when)
+        if got and d and got[0] in have:
+            have[got[0]]["last_serviced"] = d.strftime("%Y-%m")
+    if city:
+        prof["city"] = str(city).strip()[:40]
+    if home_type:
+        prof["home_type"] = str(home_type).strip()[:30]
+    prof["items"] = list(have.values())[:20]
+    labels = [kb.maintenance()["items"][i["id"]]["label"] for i in prof["items"]]
+    return {"profile": prof, "saved": labels, "not_recognised": unknown,
+            "message": "Saved. Basics like electricals, plumbing, pest control and deep cleaning are always included in the plan."}
+
+
+# ---------------------------------------------------------------- care plan
+def _task_defs(profile):
+    """All (task, item_label, last_serviced) triples that apply to this home."""
+    m = kb.maintenance()
+    out = []
+    for it in profile["items"]:
+        spec = m["items"][it["id"]]
+        for t in spec["tasks"]:
+            out.append((t, spec["label"], it.get("last_serviced")))
+    for key, spec in m["basics"].items():
+        if key.startswith("_"):
+            continue
+        for t in spec["tasks"]:
+            out.append((t, spec["label"], None))
+    return out
+
+
+def _next_pref_date(start, prefs):
+    """First DUE_DAY of a preferred month on or after `start` (a date)."""
+    for k in range(0, 25):
+        d = add_months(date(start.year, start.month, 1), k)
+        cand = date(d.year, d.month, DUE_DAY)
+        if d.month in prefs and cand >= start.replace(day=1):
+            return cand if cand >= start else start
+    return start
+
+
+def _occurrences(task, last_iso, today, horizon_end):
+    every = task["every_months"]
+    prefs = task.get("preferred_months") or []
+    last = parse_month(last_iso)
+    status = "scheduled"
+    if last:
+        earliest = add_months(last, max(every - 2, 1)) if every >= 4 else add_months(last, every)
+        if add_months(last, every) <= today:
+            status = "overdue"
+            first = today
+        else:
+            first = max(earliest, today)
+    else:
+        status = "no_record"
+        first = today if prefs else add_months(today.replace(day=1), 1)
+    due = _next_pref_date(first, prefs) if prefs else (first if status == "overdue" else date(first.year, first.month, DUE_DAY))
+    if due < today:
+        due = today
+    out, n = [], 0
+    cap = 3 if (task["kind"] == "diy" and every < 4) else 12
+    while due <= horizon_end and n < cap:
+        out.append((due, status if n == 0 else "scheduled"))
+        nxt = add_months(due, every)
+        due = _next_pref_date(nxt, prefs) if prefs else date(nxt.year, nxt.month, DUE_DAY)
+        n += 1
+    return out
+
+
+def build_care_plan(profile, today=None, horizon_months=12):
+    """Tool 2: a dated care plan from the care guide. Fixed rules, no AI, so the dates cannot be invented."""
+    today = today or date.today()
+    prof = clean_profile(profile)
+    horizon_end = add_months(today, max(1, min(int(horizon_months or 12), 24)))
+    items = []
+    for task, label, last in _task_defs(prof):
+        for due, status in _occurrences(task, last, today, horizon_end):
+            svc = resolve_service(task["service"], prof.get("city")) if task.get("service") else None
+            items.append({
+                "id": f"{task['id']}_{due.strftime('%Y%m')}", "task_id": task["id"], "item": label, "title": task["title"],
+                "detail": task["detail"], "kind": task["kind"], "due": due.isoformat(), "month": due.strftime("%b %Y"),
+                "status": status, "basis": task["basis"], "service": svc,
+            })
+    items.sort(key=lambda x: (x["due"], 0 if x["kind"] == "pro" else 1, x["title"]))
+    pro = [i for i in items if i["kind"] == "pro"]
+    return {"profile": prof, "today": today.isoformat(), "items": items,
+            "summary": {"total": len(items), "pro_jobs": len(pro), "diy": len(items) - len(pro),
+                        "overdue_or_no_record": sum(1 for i in items if i["status"] in ("overdue", "no_record") and i["kind"] == "pro")}}
+
+
+def plan_digest(plan, limit=8):
+    """A short version of the plan for the AI model to talk about (the full plan goes to the screen)."""
+    pro_first = sorted(plan["items"], key=lambda x: (x["due"], 0 if x["kind"] == "pro" else 1))[:limit]
+    return {"total_items": plan["summary"]["total"], "pro_jobs": plan["summary"]["pro_jobs"],
+            "next": [{"when": i["month"], "what": i["title"], "item": i["item"], "kind": i["kind"], "status": i["status"],
+                      "service": (i["service"] or {}).get("name"), "url": (i["service"] or {}).get("url")} for i in pro_first]}
+
+
+# ---------------------------------------------------------------- problems
+_STOP = {"my", "is", "the", "a", "an", "are", "was", "it", "its", "in", "on", "of", "from", "to", "i", "me", "there", "has", "have", "been",
+         "getting", "very", "so", "our", "we", "at", "and", "with", "what", "do", "need", "help", "please", "some", "some", "this", "that", "am", "be"}
+
+
+def _stem(w):
+    if len(w) > 4:
+        for suf in ("ing", "ed", "es", "s", "e"):
+            if w.endswith(suf) and len(w) - len(suf) >= 3:
+                w = w[: -len(suf)]
+                break
+    if len(w) > 3 and w[-1] == w[-2] and w[-1] not in "aeiou":   # dripp -> drip, spinn -> spin
+        w = w[:-1]
+    return w
+
+
+def _tokens(s):
+    """Lower-case words without filler words, stemmed, so 'my geyser is making a noise' matches 'geyser making noise'
+    and 'shakes' matches 'shaking'."""
+    return {_stem(w) for w in re.findall(r"[a-z0-9]+", str(s).lower()) if w not in _STOP}
+
+
+def _score(problem, text):
+    """How well the customer's words match a problem. A keyword counts when all its words appear, in any order."""
+    words = _tokens(text)
+    s = 0
+    for kw in problem["keywords"]:
+        kt = _tokens(kw)
+        if kt and kt <= words:
+            s += 2 * len(kt) + 1
+    return s
+
+
+def diagnose_problem(symptom, item=None, profile=None, city=None):
+    """Tool 3: look the symptom up in the problem guide. Returns causes, safe first steps, urgency and the right
+    service. `recommendation` is decided here, in code, so HomeCue never pushes a service that is not needed."""
+    text = f"{symptom or ''} {item or ''}"
+    scored = sorted(((_score(p, text), p) for p in kb.problems()), key=lambda x: -x[0])
+    scored = [(s, p) for s, p in scored if s > 0]
+    if not scored:
+        return {"matched": False, "message": "No close match in the problem guide. Ask the customer one short question about what is happening (which item, what they see, hear or smell)."}
+    # a safety problem always wins when it matches at all
+    safety_hits = [(s, p) for s, p in scored if p.get("safety") and p["urgency"] == "now"]
+    best = safety_hits[0] if safety_hits else scored[0]
+    p = best[1]
+    others = [q["title"] for _, q in scored if q["id"] != p["id"]][:2]
+    if p["urgency"] == "now" and p.get("safety"):
+        rec = "safety_first"
+    elif p["urgency"] == "now":
+        rec = "book_professional_now"
+    elif p["urgency"] == "soon":
+        rec = "try_first_then_book_if_it_persists"
+    else:
+        rec = "try_first_no_booking_needed_yet"
+    svc = resolve_service(p["service"], city) if p.get("service") else None
+    out = {"matched": True, "problem": p["title"], "likely_causes": p["causes"], "safe_things_to_try_first": p["try_first"],
+           "urgency": p["urgency"], "safety_issue": bool(p.get("safety")), "call_a_professional_when": p["call_pro_when"],
+           "recommendation": rec, "service": svc, "also_possible": others}
+    if p.get("service_note"):
+        out["service_note"] = p["service_note"]
+    return out
+
+
+# ---------------------------------------------------------------- reminders
+def create_reminders(profile, today=None, task_ids=None):
+    """Tool 5: tell the screen to offer a calendar file (.ics) for the care plan. The file is made in the customer's
+    own browser and saved to their own calendar; HomeCue never sends a message or reminder itself."""
+    plan = build_care_plan(profile, today)
+    items = plan["items"]
+    if task_ids:
+        wanted = set(task_ids)
+        items = [i for i in items if i["task_id"] in wanted or i["id"] in wanted]
+    return {"action": "offer_calendar_file", "reminders": len(items),
+            "message": "A calendar file with these reminders is ready for the customer to save to their own phone calendar.",
+            "item_ids": [i["id"] for i in items]}
+
+
+# ---------------------------------------------------------------- emergencies
+# Safety must not depend on the AI or on exact wording, so these broad patterns run first on every message.
+_GAS = re.compile(r"(gas|lpg|cylinder|rasoi gas)\W+(\w+\W+){0,4}(smell|leak|odou?r|badbu|boo)|(smell|leak|odou?r|badbu)\W+(\w+\W+){0,4}(gas|lpg|cylinder)", re.I)
+_ELEC = re.compile(r"(spark|sparking|chingari|short circuit|electric shock|got a shock|shock from|jhatka|current laga)|"
+                   r"(burning|burnt|jalne|jal raha|smoke|smoking|dhuan|hot)\W+(\w+\W+){0,4}(smell|socket|switch|wire|wiring|board|plug|mcb|odou?r|badbu)|"
+                   r"(socket|switch|wire|wiring|board|plug|mcb)\W+(\w+\W+){0,4}(burning|burnt|smoking|hot|spark)", re.I)
+
+
+def emergency_problem(text, profile=None, city=None):
+    """Returns the diagnose result for a gas or electrical emergency found in the text, else None."""
+    pid = "gas_smell" if _GAS.search(text or "") else "electrical_danger" if _ELEC.search(text or "") else None
+    if not pid:
+        return None
+    p = next(p for p in kb.problems() if p["id"] == pid)
+    svc = resolve_service(p["service"], city) if p.get("service") else None
+    out = {"matched": True, "problem": p["title"], "likely_causes": p["causes"], "safe_things_to_try_first": p["try_first"], "urgency": "now",
+           "safety_issue": True, "call_a_professional_when": p["call_pro_when"], "recommendation": "safety_first", "service": svc, "also_possible": []}
+    if p.get("service_note"):
+        out["service_note"] = p["service_note"]
+    return out

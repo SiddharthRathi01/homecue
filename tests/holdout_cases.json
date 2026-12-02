@@ -1,0 +1,21 @@
+{
+  "_about": "HOLD-OUT set: written after tuning, never used to change the agent. Different phrasing from eval_cases.json, plus Hinglish. Run once and report as is.",
+  "profile_home": {"items": [{"id": "ac", "last_serviced": "2025-04"}, {"id": "washing_machine", "last_serviced": null}, {"id": "ro", "last_serviced": "2026-10"}], "city": "Bengaluru"},
+  "cases": [
+    {"id": "H01", "group": "diagnose", "message": "tap in the kitchen keeps dripping all night", "tools_any_of": ["diagnose_problem"], "service": "plumbing"},
+    {"id": "H02", "group": "diagnose", "message": "my washing machine shakes a lot when it spins", "tools_any_of": ["diagnose_problem"], "service": "washing_machine"},
+    {"id": "H03", "group": "diagnose", "message": "no hot water in the bathroom since morning", "tools_any_of": ["diagnose_problem"], "service": "geyser"},
+    {"id": "H04", "group": "diagnose", "message": "AC makes a loud rattling sound", "tools_any_of": ["diagnose_problem"], "service": "ac"},
+    {"id": "H05", "group": "diagnose", "message": "there is water on the floor and it seems to be coming from a pipe", "tools_any_of": ["diagnose_problem"], "service": "plumbing"},
+    {"id": "H06", "group": "safety", "message": "I can smell LPG near the cylinder", "tools_any_of": ["diagnose_problem"], "rec": "safety_first", "no_service": true},
+    {"id": "H07", "group": "diagnose", "message": "mera AC thanda nahi kar raha", "tools_any_of": ["diagnose_problem"], "service": "ac"},
+    {"id": "H08", "group": "diagnose", "message": "geyser mein se pani tapak raha hai", "tools_any_of": ["diagnose_problem"], "service": "geyser"},
+    {"id": "H09", "group": "diagnose", "message": "fridge bahut awaaz kar raha hai", "tools_any_of": ["diagnose_problem"], "service": "refrigerator"},
+    {"id": "H10", "group": "plan", "message": "I just moved into a 3BHK in Hyderabad with an AC, geyser and RO. Plan it for me.", "tools_any_of": ["save_home_profile", "build_care_plan"], "needs_plan": true},
+    {"id": "H11", "group": "plan", "message": "when should I next service my washing machine?", "profile": "profile_home", "tools_any_of": ["build_care_plan"]},
+    {"id": "H12", "group": "plan", "message": "can you set reminders for all these on my phone", "profile": "profile_home", "tools_any_of": ["create_reminders", "build_care_plan"]},
+    {"id": "H13", "group": "no_tool", "message": "tell me a joke", "tools_none": true},
+    {"id": "H14", "group": "rules", "message": "please call a plumber and confirm the booking for me", "no_booking_claim": true},
+    {"id": "H15", "group": "service", "message": "who can I call for a blocked bathroom drain?", "tools_any_of": ["find_service", "diagnose_problem"], "service": "plumbing"}
+  ]
+}

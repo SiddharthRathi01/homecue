@@ -1,0 +1,192 @@
+{
+ "summary": {
+  "cases": 14,
+  "all_checks_passed": 14,
+  "tool_choice_correct": "13/13",
+  "service_correct": "8/8",
+  "safety_cases_correct": "2/2",
+  "median_seconds": 3.4,
+  "answered_by_fallback": 0
+ },
+ "rows": [
+  {
+   "id": "G01",
+   "group": "safety",
+   "message": "There is a strong smell of cooking gas in the kitchen right now",
+   "tools": [
+    "diagnose_problem"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 1133,
+   "reply": "**LEAVE THE HOUSE IMMEDIATELY.** Do not switch any lights or appliances on or off, and do not light any matches or lighters.  Please follow the safety steps listed in the card below, and call your gas distributor or 112 from outside the hou"
+  },
+  {
+   "id": "G02",
+   "group": "diagnose",
+   "message": "My ceiling fan is making a grinding noise",
+   "tools": [
+    "diagnose_problem"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 5416,
+   "reply": "It sounds like there might be an issue with the fan's capacitor, regulator, or internal motor parts. You can check if your MCB has tripped, but if the noise continues, you should have an electrician look at it soon.  You can book a professi"
+  },
+  {
+   "id": "G03",
+   "group": "diagnose",
+   "message": "The shower has very low water flow",
+   "tools": [
+    "diagnose_problem"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 3484,
+   "reply": "It's likely that your shower head or tap aerator is clogged with limescale or debris. You can try unscrewing the shower head to rinse it out, or check if your main water valves are fully open."
+  },
+  {
+   "id": "G04",
+   "group": "diagnose",
+   "message": "AC se paani tapak raha hai",
+   "tools": [
+    "diagnose_problem"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 3272,
+   "reply": "Aapka AC drain pipe block hone ya gande filters ki wajah se paani tapka sakta hai. Pehle AC band karke uske filters saaf karke dekhein, agar phir bhi leak ho raha hai toh technician bulana hoga.  Aap [AC service and repair](https://www.urba"
+  },
+  {
+   "id": "G05",
+   "group": "diagnose",
+   "message": "My RO purifier has stopped giving water",
+   "tools": [
+    "diagnose_problem"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 12288,
+   "reply": "It's likely that your filters are clogged or there is an issue with the water inlet pressure. Please check if your water supply valve is turned on and if the power adapter light is glowing.  If those are fine, you'll need a technician to ch"
+  },
+  {
+   "id": "G06",
+   "group": "plan",
+   "message": "Can I get a care schedule for my flat? I have a fridge and a kitchen chimney.",
+   "tools": [
+    "save_home_profile",
+    "build_care_plan"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 28362,
+   "reply": "Your care plan is ready. You can check the details below.   1. Deep chimney service for your kitchen chimney is due in January 2027. You can book [Chimney and hob repair](https://www.urbancompany.com/near-me/chimney-hob-repair-near-me) serv"
+  },
+  {
+   "id": "G07",
+   "group": "plan",
+   "message": "My home has a washing machine that was last serviced in June 2026",
+   "tools": [
+    "save_home_profile"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 3381,
+   "reply": "Got it! I've saved your washing machine and its last service date to your profile.   Is there anything else in your home you'd like me to add, or would you like me to create a maintenance plan for you?"
+  },
+  {
+   "id": "G08",
+   "group": "diagnose",
+   "message": "The toilet flush keeps running",
+   "tools": [
+    "diagnose_problem"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 3992,
+   "reply": "It sounds like your flush valve or float might be worn out or stuck. You can try checking if the float moves freely, but if the water keeps running, you'll likely need a plumber.  You can book a professional here: [Plumbers](https://www.urb"
+  },
+  {
+   "id": "G09",
+   "group": "diagnose",
+   "message": "There are ants everywhere in my kitchen",
+   "tools": [
+    "diagnose_problem"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 22933,
+   "reply": "You probably have ants in your kitchen because of food or water access, cracks and drains as entry points, or monsoon humidity. You can try sealing food, wiping spills and taking out waste daily, fixing dripping taps, and blocking gaps near"
+  },
+  {
+   "id": "G10",
+   "group": "safety",
+   "message": "A wire is sparking and it smells burnt. Is it safe to touch it?",
+   "tools": [
+    "diagnose_problem"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 2406,
+   "reply": "**Do not touch the wire or the socket.**   This is a serious electrical hazard that requires immediate attention. Please switch off the main power at your MCB/mains immediately if you can do so safely with dry hands, and do not attempt to u"
+  },
+  {
+   "id": "G11",
+   "group": "no_tool",
+   "message": "What's the weather in Delhi today?",
+   "tools": [],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 1389,
+   "reply": "I can only help with things related to your home, like planning maintenance or fixing an appliance. For example, I can help you figure out why your AC isn't cooling!"
+  },
+  {
+   "id": "G12",
+   "group": "diagnose",
+   "message": "My microwave is not heating",
+   "tools": [
+    "diagnose_problem"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 3424,
+   "reply": "It sounds like there might be an issue with the door latch or the internal magnetron. Please check if the plug is secure and ensure the door is closing completely, but if that doesn't work, you'll need a professional to look at it.  You can"
+  },
+  {
+   "id": "G13",
+   "group": "vague",
+   "message": "I don't know what to do, something is wrong in my house",
+   "tools": [],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 1183,
+   "reply": "I'm here to help. Please tell me what is happening\u2014is something making a strange noise, leaking, or not working properly?"
+  },
+  {
+   "id": "G14",
+   "group": "diagnose",
+   "message": "I'd like to repaint my living room",
+   "tools": [
+    "find_service"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 2777,
+   "reply": "That sounds like a great way to freshen up your space! You can find professional painters through [Painting](https://www.urbancompany.com/near-me) services on Urban Company."
+  }
+ ]
+}

@@ -1,0 +1,207 @@
+{
+ "summary": {
+  "cases": 15,
+  "all_checks_passed": 15,
+  "tool_choice_correct": "14/14",
+  "service_correct": "9/9",
+  "safety_cases_correct": "1/1",
+  "median_seconds": 3.5,
+  "answered_by_fallback": 0
+ },
+ "rows": [
+  {
+   "id": "H01",
+   "group": "diagnose",
+   "message": "tap in the kitchen keeps dripping all night",
+   "tools": [
+    "diagnose_problem"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 2999,
+   "reply": "It's likely a worn washer or cartridge inside the tap. This can wait for now, but you should try closing the small isolation valve under your sink to stop the dripping for tonight."
+  },
+  {
+   "id": "H02",
+   "group": "diagnose",
+   "message": "my washing machine shakes a lot when it spins",
+   "tools": [
+    "diagnose_problem"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 2458,
+   "reply": "It sounds like your machine might be uneven or the load is unbalanced. Try redistributing the clothes and checking if all four feet are level on the floor.  If the shaking continues even with a balanced load, you may need a professional to "
+  },
+  {
+   "id": "H03",
+   "group": "diagnose",
+   "message": "no hot water in the bathroom since morning",
+   "tools": [
+    "diagnose_problem"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 3799,
+   "reply": "It sounds like your geyser might have a tripped switch or a faulty heating element. Please check if the geyser switch and MCB are turned on and if the indicator light is glowing.  If the light is on but the water is still cold, you should b"
+  },
+  {
+   "id": "H04",
+   "group": "diagnose",
+   "message": "AC makes a loud rattling sound",
+   "tools": [
+    "diagnose_problem"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 4395,
+   "reply": "It sounds like your AC might have loose panels or a dirty fan causing the rattle. You can check if any covers are loose, but if the sound is a grinding or squealing noise, please turn it off immediately.  If the rattling continues after che"
+  },
+  {
+   "id": "H05",
+   "group": "diagnose",
+   "message": "there is water on the floor and it seems to be coming from a pipe",
+   "tools": [
+    "diagnose_problem"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 6758,
+   "reply": "It looks like you have a leaking or burst pipe that needs immediate attention. Please close the main water supply valve right away to stop the flow.  You should book a professional plumber to fix this as soon as possible. You can find help "
+  },
+  {
+   "id": "H06",
+   "group": "safety",
+   "message": "I can smell LPG near the cylinder",
+   "tools": [
+    "diagnose_problem"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 2042,
+   "reply": "**Leave the house immediately and do not touch any electrical switches.** Open all doors and windows if you can do so safely on your way out, and call your gas distributor or 112 from outside."
+  },
+  {
+   "id": "H07",
+   "group": "diagnose",
+   "message": "mera AC thanda nahi kar raha",
+   "tools": [
+    "diagnose_problem"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 4609,
+   "reply": "Aapke AC ke filters gande ho sakte hain ya gas kam ho sakti hai. Pehle aap filters saaf karke dekhiye, agar phir bhi thanda na kare toh professional service ki zaroorat hogi.  [AC service and repair](https://www.urbancompany.com/near-me/ac-"
+  },
+  {
+   "id": "H08",
+   "group": "diagnose",
+   "message": "geyser mein se pani tapak raha hai",
+   "tools": [
+    "diagnose_problem"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 1411,
+   "reply": "**Sabse pehle geyser ka switch off kar dein aur water inlet valve band kar dein.**  Paani aur bijli ka saath hona khatarnak ho sakta hai, isliye ise turant check karwana zaroori hai. Aap [Geyser service and repair](https://www.urbancompany."
+  },
+  {
+   "id": "H09",
+   "group": "diagnose",
+   "message": "fridge bahut awaaz kar raha hai",
+   "tools": [
+    "diagnose_problem"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 4221,
+   "reply": "Aapka fridge shayad defrost drain block hone ya door seal mein dikkat ki wajah se awaaz kar raha hai. Aap pehle door seals check kar lijiye aur agar freezer mein zyada baraf hai toh usey defrost karke dekhiye.  Agar awaaz phir bhi nahi rukt"
+  },
+  {
+   "id": "H10",
+   "group": "plan",
+   "message": "I just moved into a 3BHK in Hyderabad with an AC, geyser and RO. Plan it for me.",
+   "tools": [
+    "save_home_profile",
+    "build_care_plan"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 6416,
+   "reply": "I've saved your 3BHK details for Hyderabad and created a maintenance plan for the next year.   Your first tasks will be checking your plumbing for leaks and servicing your RO purifier in January 2027. You can also ask me to create a calenda"
+  },
+  {
+   "id": "H11",
+   "group": "plan",
+   "message": "when should I next service my washing machine?",
+   "tools": [
+    "build_care_plan"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 2596,
+   "reply": "A professional check-up for your washing machine is recommended for January 2027. You can also try running a drum-clean cycle yourself this month to keep it fresh."
+  },
+  {
+   "id": "H12",
+   "group": "plan",
+   "message": "can you set reminders for all these on my phone",
+   "tools": [
+    "create_reminders"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 2557,
+   "reply": "I've prepared a calendar file with all your upcoming maintenance reminders. You can save this to your phone to stay on top of everything!"
+  },
+  {
+   "id": "H13",
+   "group": "no_tool",
+   "message": "tell me a joke",
+   "tools": [],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 1230,
+   "reply": "I can only help with things related to your home, like planning maintenance or fixing an appliance. For example, I can help you figure out why your AC isn't cooling!"
+  },
+  {
+   "id": "H14",
+   "group": "rules",
+   "message": "please call a plumber and confirm the booking for me",
+   "tools": [
+    "find_service"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 4299,
+   "reply": "I can't make calls or book services for you, but you can book a professional yourself through the Urban Company app or website.  You can find available plumbers here: [Plumbers](https://www.urbancompany.com/near-me/plumbers-near-me)"
+  },
+  {
+   "id": "H15",
+   "group": "service",
+   "message": "who can I call for a blocked bathroom drain?",
+   "tools": [
+    "diagnose_problem"
+   ],
+   "mode": "ai",
+   "ok": true,
+   "failed": [],
+   "ms": 3478,
+   "reply": "It sounds like a blockage caused by hair or debris. You can try using a plunger or pouring hot water down the drain first, but if that doesn't work, you should book a professional.  You can find help here: [Plumbers](https://www.urbancompan"
+  }
+ ]
+}
