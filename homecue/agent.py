@@ -214,11 +214,13 @@ def run_agent(message, history=None, profile=None, today=None):
 
     model_used = None
     guarded = False
+    spent = {"neurons": 0.0, "calls": 0}
     try:
         for step in range(MAX_STEPS):
             if time.time() - t0 > DEADLINE:
                 raise llm.LLMError("turn took too long")
             resp = llm.chat(msgs, tools=TOOLS, max_tokens=650)
+            spent["neurons"] += resp.get("neurons", 0); spent["calls"] += 1
             model_used = resp["model"]
             m = resp["message"]
             calls = m.get("tool_calls") or []
@@ -236,7 +238,7 @@ def run_agent(message, history=None, profile=None, today=None):
                 text = sanitize_links(m.get("content") or "")
                 if not text:
                     raise llm.LLMError("empty answer")
-                return {"reply": text, "tools_used": used, "ui": ui, "profile": state["profile"], "mode": "ai", "model": model_used, "latency_ms": int((time.time() - t0) * 1000)}
+                return {"reply": text, "tools_used": used, "ui": ui, "profile": state["profile"], "mode": "ai", "model": model_used, "latency_ms": int((time.time() - t0) * 1000), "neurons": round(spent["neurons"], 1), "llm_calls": spent["calls"]}
             msgs.append({"role": "assistant", "content": m.get("content") or "", "tool_calls": calls})
             for c in calls[:3]:
                 fn = (c.get("function") or {})

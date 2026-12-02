@@ -52,6 +52,7 @@ def _call(model, messages, tools, max_tokens, temperature):
     try:
         with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
             data = json.load(r)
+            hdr_neurons = r.headers.get("cf-ai-neurons")
     except urllib.error.HTTPError as e:
         try:
             msg = json.load(e).get("errors", [{}])[0].get("message", "")
@@ -65,7 +66,14 @@ def _call(model, messages, tools, max_tokens, temperature):
     msg = choice.get("message") or {}
     if not msg and res.get("response"):
         msg = {"content": res["response"]}
-    return {"message": msg, "finish": choice.get("finish_reason"), "model": model}
+    usage = res.get("usage") or {}
+    neurons = usage.get("neurons")
+    if neurons is None:
+        try:
+            neurons = float(hdr_neurons or 0)
+        except (TypeError, ValueError):
+            neurons = 0.0
+    return {"message": msg, "finish": choice.get("finish_reason"), "model": model, "neurons": float(neurons or 0), "tokens": usage.get("total_tokens")}
 
 
 def chat(messages, tools=None, max_tokens=700, temperature=0.2):

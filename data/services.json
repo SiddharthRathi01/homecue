@@ -1,5 +1,5 @@
 {
-  "_about": "Urban Company service pages HomeCue may link to. Every URL below was confirmed from public search results on 2 Dec 2026; nothing here was scraped. verified=false means no dedicated page was found, so HomeCue links the public 'all services' page instead. The agent may only use URLs from this file.",
+  "_about": "Urban Company service pages HomeCue may link to. Every URL below was confirmed from public search results and a live check that each page responds (HTTP 200) on 2 Dec 2026; nothing here was scraped. verified=false means no dedicated page was found, so HomeCue links the public 'all services' page instead. The agent may only use URLs from this file.",
   "hub": {
     "name": "All Urban Company services",
     "url": "https://www.urbancompany.com/near-me",
@@ -169,9 +169,9 @@
   },
   "washing_machine": {
     "name": "Washing machine repair",
-    "url": "https://www.urbancompany.com/near-me",
-    "verified": false,
-    "note": "Open the appliance repair section on this page and choose washing machine.",
+    "url": "https://www.urbancompany.com/near-me/washing-machine-repair-near-me",
+    "verified": true,
+    "note": null,
     "aliases": [
       "washing machine",
       "washer",
@@ -180,9 +180,9 @@
   },
   "microwave": {
     "name": "Microwave repair",
-    "url": "https://www.urbancompany.com/near-me",
-    "verified": false,
-    "note": "Open the appliance repair section on this page and choose microwave.",
+    "url": "https://www.urbancompany.com/microwave-repair-near-me",
+    "verified": true,
+    "note": null,
     "aliases": [
       "microwave",
       "oven"
@@ -190,9 +190,9 @@
   },
   "carpenter": {
     "name": "Carpenters",
-    "url": "https://www.urbancompany.com/near-me",
-    "verified": false,
-    "note": "Open the carpenter section on this page.",
+    "url": "https://www.urbancompany.com/near-me/carpenters-near-me",
+    "verified": true,
+    "note": null,
     "aliases": [
       "carpenter",
       "carpentry",
@@ -234,6 +234,87 @@
       "tank cleaning",
       "overhead tank",
       "sump cleaning"
+    ]
+  },
+  "sofa_cleaning": {
+    "name": "Sofa and carpet cleaning",
+    "url": "https://www.urbancompany.com/near-me/sofa-cleaning-near-me",
+    "verified": true,
+    "note": null,
+    "aliases": [
+      "sofa",
+      "carpet",
+      "sofa cleaning",
+      "carpet cleaning",
+      "upholstery"
+    ]
+  },
+  "air_cooler": {
+    "name": "Air cooler service and repair",
+    "url": "https://www.urbancompany.com/near-me/air-cooler-repair-near-me",
+    "verified": true,
+    "note": null,
+    "aliases": [
+      "air cooler",
+      "cooler",
+      "desert cooler"
+    ]
+  },
+  "tv_repair": {
+    "name": "Television repair",
+    "url": "https://www.urbancompany.com/tv-repair-near-me",
+    "verified": true,
+    "note": null,
+    "aliases": [
+      "tv",
+      "television",
+      "led tv",
+      "smart tv"
+    ]
+  },
+  "gas_stove": {
+    "name": "Gas stove service and repair",
+    "url": "https://www.urbancompany.com/near-me/gas-stove-repair-near-me",
+    "verified": true,
+    "note": null,
+    "aliases": [
+      "gas stove",
+      "stove",
+      "burner",
+      "hob not lighting"
+    ]
+  },
+  "furniture_assembly": {
+    "name": "Furniture assembly",
+    "url": "https://www.urbancompany.com/near-me/furniture-assembly-near-me",
+    "verified": true,
+    "note": null,
+    "aliases": [
+      "furniture assembly",
+      "assemble furniture",
+      "bed assembly"
+    ]
+  },
+  "bathroom_routine": {
+    "name": "Weekly or bi-monthly bathroom cleaning",
+    "url": "https://www.urbancompany.com/near-me/routines-bathroom-cleaning-near-me",
+    "verified": true,
+    "note": null,
+    "aliases": [
+      "weekly bathroom",
+      "bathroom routine",
+      "regular bathroom cleaning"
+    ]
+  },
+  "native_purifier": {
+    "name": "Native water purifier (buy)",
+    "url": "https://www.urbancompany.com/near-me/ro-purchase-near-me",
+    "verified": true,
+    "note": null,
+    "aliases": [
+      "native purifier",
+      "buy water purifier",
+      "new water purifier"
     ]
   }
 }
