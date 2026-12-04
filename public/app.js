@@ -409,7 +409,7 @@
     return TIPS[tipOrder[(tipShown++) % TIPS.length]];
   }
   function showTip() { if (!$('#hc').hidden || sessionStorage.getItem('homecue.tipoff')) return; $('#tipText').textContent = tipLine(); $('#fabTip').hidden = false; tipTimers.push(setTimeout(() => { $('#fabTip').hidden = true; }, 3600)); }
-  function startTeaser() { try { if (sessionStorage.getItem('homecue.tipoff')) return; } catch (e) { return; } tipTimers.push(setTimeout(function loop() { if (tipShown >= 16) return; showTip(); tipTimers.push(setTimeout(loop, 6000)); }, 2500)); }
+  function startTeaser() { try { if (sessionStorage.getItem('homecue.tipoff')) return; } catch (e) { return; } tipTimers.push(setTimeout(function loop() { if (tipShown >= 16) return; showTip(); tipTimers.push(setTimeout(loop, 5000)); }, 2500)); }
   function stopTeaser() { tipTimers.forEach(clearTimeout); tipTimers = []; $('#fabTip').hidden = true; }
   $('#tipGo').addEventListener('click', () => openHC('chat'));
   $('#tipX').addEventListener('click', () => { stopTeaser(); try { sessionStorage.setItem('homecue.tipoff', '1'); } catch (e) { /* ignore */ } });
