@@ -1,0 +1,671 @@
+{
+ "_about": "Indian cities and towns that have their own public Urban Company page, read from Urban Company's public sitemap on 4 Dec 2026. Which services run in each place varies; the major cities have the widest range.",
+ "major": [
+  {
+   "name": "Delhi NCR",
+   "slug": "delhi-ncr"
+  },
+  {
+   "name": "Chennai",
+   "slug": "chennai"
+  },
+  {
+   "name": "Hyderabad",
+   "slug": "hyderabad"
+  },
+  {
+   "name": "Mumbai",
+   "slug": "mumbai"
+  },
+  {
+   "name": "Pune",
+   "slug": "pune"
+  },
+  {
+   "name": "Ahmedabad",
+   "slug": "ahmedabad"
+  },
+  {
+   "name": "Bengaluru",
+   "slug": "bangalore"
+  },
+  {
+   "name": "Jaipur",
+   "slug": "jaipur"
+  },
+  {
+   "name": "Kolkata",
+   "slug": "kolkata"
+  },
+  {
+   "name": "Lucknow",
+   "slug": "lucknow"
+  },
+  {
+   "name": "Nagpur",
+   "slug": "nagpur"
+  },
+  {
+   "name": "Vadodara",
+   "slug": "vadodara"
+  },
+  {
+   "name": "Chandigarh",
+   "slug": "chandigarh"
+  },
+  {
+   "name": "Kanpur",
+   "slug": "kanpur"
+  },
+  {
+   "name": "Varanasi",
+   "slug": "varanasi"
+  },
+  {
+   "name": "Patna",
+   "slug": "patna"
+  },
+  {
+   "name": "Visakhapatnam",
+   "slug": "visakhapatnam"
+  },
+  {
+   "name": "Bhubaneswar",
+   "slug": "bhubaneswar"
+  },
+  {
+   "name": "Indore",
+   "slug": "indore"
+  },
+  {
+   "name": "Bhopal",
+   "slug": "bhopal"
+  },
+  {
+   "name": "Guwahati",
+   "slug": "guwahati"
+  },
+  {
+   "name": "Ludhiana",
+   "slug": "ludhiana"
+  },
+  {
+   "name": "Vijayawada",
+   "slug": "vijayawada"
+  },
+  {
+   "name": "Agra",
+   "slug": "agra"
+  },
+  {
+   "name": "Kochi",
+   "slug": "kochi"
+  }
+ ],
+ "other": [
+  {
+   "name": "Ajmer",
+   "slug": "ajmer"
+  },
+  {
+   "name": "Akola",
+   "slug": "akola"
+  },
+  {
+   "name": "Aligarh",
+   "slug": "aligarh"
+  },
+  {
+   "name": "Alwar",
+   "slug": "alwar"
+  },
+  {
+   "name": "Ambala",
+   "slug": "ambala"
+  },
+  {
+   "name": "Amravati",
+   "slug": "amravati"
+  },
+  {
+   "name": "Amritsar",
+   "slug": "amritsar"
+  },
+  {
+   "name": "Aurangabad",
+   "slug": "aurangabad"
+  },
+  {
+   "name": "Ballia",
+   "slug": "ballia"
+  },
+  {
+   "name": "Banaskantha",
+   "slug": "banas-kantha"
+  },
+  {
+   "name": "Bareilly",
+   "slug": "bareilly"
+  },
+  {
+   "name": "Bathinda",
+   "slug": "bathinda"
+  },
+  {
+   "name": "Beed",
+   "slug": "beed"
+  },
+  {
+   "name": "Begusarai",
+   "slug": "begusarai"
+  },
+  {
+   "name": "Bhagalpur",
+   "slug": "bhagalpur"
+  },
+  {
+   "name": "Bhandara",
+   "slug": "bhandara"
+  },
+  {
+   "name": "Bharatpur",
+   "slug": "bharatpur"
+  },
+  {
+   "name": "Bharuch",
+   "slug": "bharuch"
+  },
+  {
+   "name": "Bhilwara",
+   "slug": "bhilwara"
+  },
+  {
+   "name": "Bhojpur",
+   "slug": "bhojpur"
+  },
+  {
+   "name": "Bilaspur",
+   "slug": "bilaspur"
+  },
+  {
+   "name": "Buldhana",
+   "slug": "buldhana"
+  },
+  {
+   "name": "Burhanpur",
+   "slug": "burhanpur"
+  },
+  {
+   "name": "Cachar",
+   "slug": "cachar"
+  },
+  {
+   "name": "Chandauli",
+   "slug": "chandauli"
+  },
+  {
+   "name": "Chandrapur",
+   "slug": "chandrapur"
+  },
+  {
+   "name": "Chhindwara",
+   "slug": "chhindwara"
+  },
+  {
+   "name": "Chikkaballapur",
+   "slug": "chikkaballapur"
+  },
+  {
+   "name": "Chitradurga",
+   "slug": "chitradurga"
+  },
+  {
+   "name": "Coimbatore",
+   "slug": "coimbatore"
+  },
+  {
+   "name": "Cuttack",
+   "slug": "cuttack"
+  },
+  {
+   "name": "Darjeeling",
+   "slug": "darjeeling"
+  },
+  {
+   "name": "Davanagere",
+   "slug": "davanagere"
+  },
+  {
+   "name": "Dehradun",
+   "slug": "dehradun"
+  },
+  {
+   "name": "Dindigul",
+   "slug": "dindigul"
+  },
+  {
+   "name": "Erode",
+   "slug": "erode"
+  },
+  {
+   "name": "Etah",
+   "slug": "etah"
+  },
+  {
+   "name": "Etawah",
+   "slug": "etawah"
+  },
+  {
+   "name": "Firozabad",
+   "slug": "firozabad"
+  },
+  {
+   "name": "Ganjam",
+   "slug": "ganjam"
+  },
+  {
+   "name": "Garhwa",
+   "slug": "garhwa"
+  },
+  {
+   "name": "Ghazipur",
+   "slug": "ghazipur"
+  },
+  {
+   "name": "Gondia",
+   "slug": "gondia"
+  },
+  {
+   "name": "Gorakhpur",
+   "slug": "gorakhpur"
+  },
+  {
+   "name": "Guna",
+   "slug": "guna"
+  },
+  {
+   "name": "Guntur",
+   "slug": "guntur"
+  },
+  {
+   "name": "Gwalior",
+   "slug": "gwalior"
+  },
+  {
+   "name": "Hapur",
+   "slug": "hapur"
+  },
+  {
+   "name": "Hassan",
+   "slug": "hassan"
+  },
+  {
+   "name": "Hazaribagh",
+   "slug": "hazaribagh"
+  },
+  {
+   "name": "Hisar",
+   "slug": "hisar"
+  },
+  {
+   "name": "Hunsur",
+   "slug": "hunsur"
+  },
+  {
+   "name": "Imphal",
+   "slug": "imphal"
+  },
+  {
+   "name": "Jabalpur",
+   "slug": "jabalpur"
+  },
+  {
+   "name": "Jalgaon",
+   "slug": "jalgaon"
+  },
+  {
+   "name": "Jalna",
+   "slug": "jalna"
+  },
+  {
+   "name": "Jammu",
+   "slug": "jammu"
+  },
+  {
+   "name": "Jamshedpur",
+   "slug": "jamshedpur"
+  },
+  {
+   "name": "Jaunpur",
+   "slug": "jaunpur"
+  },
+  {
+   "name": "Jhajjar",
+   "slug": "jhajjar"
+  },
+  {
+   "name": "Jhansi",
+   "slug": "jhansi"
+  },
+  {
+   "name": "Jodhpur",
+   "slug": "jodhpur"
+  },
+  {
+   "name": "Jorhat",
+   "slug": "jorhat"
+  },
+  {
+   "name": "Kalaburagi",
+   "slug": "kalaburgi"
+  },
+  {
+   "name": "Karur",
+   "slug": "karur"
+  },
+  {
+   "name": "Khammam",
+   "slug": "khammam"
+  },
+  {
+   "name": "Khandwa",
+   "slug": "khandwa"
+  },
+  {
+   "name": "Kolar",
+   "slug": "kolar"
+  },
+  {
+   "name": "Kolhapur",
+   "slug": "kolhapur"
+  },
+  {
+   "name": "Kota",
+   "slug": "kota"
+  },
+  {
+   "name": "Kozhikode",
+   "slug": "kozhikode"
+  },
+  {
+   "name": "Krishnagiri",
+   "slug": "krishnagiri"
+  },
+  {
+   "name": "Lakhimpur Kheri",
+   "slug": "kheri"
+  },
+  {
+   "name": "Latur",
+   "slug": "latur"
+  },
+  {
+   "name": "Madurai",
+   "slug": "madurai"
+  },
+  {
+   "name": "Maldah",
+   "slug": "maldah"
+  },
+  {
+   "name": "Mangaluru",
+   "slug": "mangaluru"
+  },
+  {
+   "name": "Mau",
+   "slug": "mau"
+  },
+  {
+   "name": "Meerut",
+   "slug": "meerut"
+  },
+  {
+   "name": "Mehsana",
+   "slug": "mahesana"
+  },
+  {
+   "name": "Mirzapur",
+   "slug": "mirzapur"
+  },
+  {
+   "name": "Moradabad",
+   "slug": "moradabad"
+  },
+  {
+   "name": "Muzaffarpur",
+   "slug": "muzaffarpur"
+  },
+  {
+   "name": "Mysuru",
+   "slug": "mysore"
+  },
+  {
+   "name": "Nagercoil",
+   "slug": "nagercoil"
+  },
+  {
+   "name": "Nainital",
+   "slug": "naini-tal"
+  },
+  {
+   "name": "Nalanda",
+   "slug": "nalanda"
+  },
+  {
+   "name": "Nanded",
+   "slug": "nanded"
+  },
+  {
+   "name": "Nandurbar",
+   "slug": "nandurbar"
+  },
+  {
+   "name": "Nashik",
+   "slug": "nashik"
+  },
+  {
+   "name": "North Goa",
+   "slug": "north-goa"
+  },
+  {
+   "name": "Palakkad",
+   "slug": "palakkad-district"
+  },
+  {
+   "name": "Patiala",
+   "slug": "patiala"
+  },
+  {
+   "name": "Pratapgarh",
+   "slug": "pratapgarh"
+  },
+  {
+   "name": "Prayagraj",
+   "slug": "prayagraj"
+  },
+  {
+   "name": "Puducherry",
+   "slug": "puducherry"
+  },
+  {
+   "name": "Purba Bardhaman",
+   "slug": "purba-bardhaman"
+  },
+  {
+   "name": "Purbi Champaran",
+   "slug": "purbi-champaran"
+  },
+  {
+   "name": "Raigad",
+   "slug": "raigad"
+  },
+  {
+   "name": "Raipur",
+   "slug": "raipur"
+  },
+  {
+   "name": "Rajahmundry",
+   "slug": "rajahmundry"
+  },
+  {
+   "name": "Rajkot",
+   "slug": "rajkot"
+  },
+  {
+   "name": "Ranchi",
+   "slug": "ranchi"
+  },
+  {
+   "name": "Ratlam",
+   "slug": "ratlam"
+  },
+  {
+   "name": "Ratnagiri",
+   "slug": "ratnagiri"
+  },
+  {
+   "name": "Sagar",
+   "slug": "sagar"
+  },
+  {
+   "name": "Saharsa",
+   "slug": "saharsa"
+  },
+  {
+   "name": "Samastipur",
+   "slug": "samastipur"
+  },
+  {
+   "name": "Sambalpur",
+   "slug": "sambalpur"
+  },
+  {
+   "name": "Sangli",
+   "slug": "sangli"
+  },
+  {
+   "name": "Saran",
+   "slug": "saran"
+  },
+  {
+   "name": "Satara",
+   "slug": "satara"
+  },
+  {
+   "name": "Satna",
+   "slug": "satna"
+  },
+  {
+   "name": "Shahjhanpur",
+   "slug": "shahjhanpur"
+  },
+  {
+   "name": "Shivamogga",
+   "slug": "shimoga"
+  },
+  {
+   "name": "Singrauli",
+   "slug": "singrauli"
+  },
+  {
+   "name": "Siwan",
+   "slug": "siwan"
+  },
+  {
+   "name": "Solan",
+   "slug": "solan"
+  },
+  {
+   "name": "Solapur",
+   "slug": "solapur"
+  },
+  {
+   "name": "Sonipat",
+   "slug": "sonipat"
+  },
+  {
+   "name": "Srikakulam",
+   "slug": "srikakulam"
+  },
+  {
+   "name": "Sultanpur",
+   "slug": "sultanpur"
+  },
+  {
+   "name": "Surat",
+   "slug": "surat"
+  },
+  {
+   "name": "Suryapet",
+   "slug": "suryapet"
+  },
+  {
+   "name": "Thiruvananthapuram",
+   "slug": "thiruvananthapuram"
+  },
+  {
+   "name": "Thoothukudi",
+   "slug": "thoothukudi"
+  },
+  {
+   "name": "Thrissur",
+   "slug": "thrissur"
+  },
+  {
+   "name": "Tiruchirappalli",
+   "slug": "tiruchirappalli"
+  },
+  {
+   "name": "Tirupati",
+   "slug": "tirupati"
+  },
+  {
+   "name": "Tiruppur",
+   "slug": "tiruppur"
+  },
+  {
+   "name": "Tumakuru",
+   "slug": "tumakuru"
+  },
+  {
+   "name": "Udaipur",
+   "slug": "udaipur"
+  },
+  {
+   "name": "Udupi",
+   "slug": "udupi"
+  },
+  {
+   "name": "Ujjain",
+   "slug": "ujjain"
+  },
+  {
+   "name": "Valsad",
+   "slug": "valsad"
+  },
+  {
+   "name": "Vellore",
+   "slug": "vellore"
+  },
+  {
+   "name": "Vijayapura",
+   "slug": "vijayapura"
+  },
+  {
+   "name": "Warangal",
+   "slug": "warangal"
+  },
+  {
+   "name": "Wardha",
+   "slug": "wardha"
+  },
+  {
+   "name": "West Tripura",
+   "slug": "west-tripura"
+  },
+  {
+   "name": "Yavatmal",
+   "slug": "yavatmal"
+  }
+ ]
+}

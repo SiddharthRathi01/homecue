@@ -6,7 +6,7 @@
   const TOOL_LABEL = { save_home_profile: 'Home profile', build_care_plan: 'Plan builder', diagnose_problem: 'Problem helper', find_service: 'Service matcher', create_reminders: 'Calendar file' };
   const URG = { now: 'Act now', soon: 'Soon', can_wait: 'Can wait' };
   const STATUS = { overdue: 'Due now', no_record: 'No record: worth doing', scheduled: 'Scheduled' };
-  const ICON = { ac: 'i-ac', geyser: 'i-geyser', ro: 'i-ro', washing_machine: 'i-wm', refrigerator: 'i-fridge', chimney: 'i-chimney', water_tank: 'i-tank', walls: 'i-paint', electrical: 'i-elec', plumbing: 'i-plumb', pest: 'i-pest', cleaning: 'i-clean' };
+  const ICON = { ac: 'i-ac', geyser: 'i-geyser', ro: 'i-ro', washing_machine: 'i-wm', refrigerator: 'i-fridge', chimney: 'i-chimney', water_tank: 'i-tank', walls: 'i-paint', electrical: 'i-elec2', plumbing: 'i-plumb', pest: 'i-pest', cleaning: 'i-clean' };
   const icon = id => `<svg class="ico"><use href="#${ICON[id] || 'i-hc'}"/></svg>`;
   const wide = () => window.matchMedia('(min-width: 900px)').matches;
   const ymNow = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
@@ -126,85 +126,77 @@
     $('#planList').innerHTML = Object.keys(groups).map(m => `<div class="month"><h3>${esc(m)}</h3><div class="tasks">${groups[m].map(taskCard).join('')}</div></div>`).join('') || '<p class="muted">Nothing in this view.</p>';
     $$('#planList [data-ics]').forEach(b => b.addEventListener('click', () => { const it = S.plan.items.find(x => x.id === b.dataset.ics); if (it) downloadICS([it], 'homecue-' + it.task_id + '.ics'); }));
   }
+  function gcalUrl(i) {
+    const d = i.due.replace(/-/g, ''); const e = new Date(i.due + 'T00:00:00'); e.setDate(e.getDate() + 1);
+    const d2 = e.getFullYear() + String(e.getMonth() + 1).padStart(2, '0') + String(e.getDate()).padStart(2, '0');
+    const svc = i.service ? 'Book it yourself on Urban Company: ' + i.service.url : '';
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('HomeCue: ' + i.title + ' (' + i.item + ')') + '&dates=' + d + '/' + d2 + '&details=' + encodeURIComponent(i.detail + (svc ? ' ' + svc : ''));
+  }
   function taskCard(i) {
     const svc = i.service ? `<a class="btn primary" href="${esc(i.service.url)}" target="_blank" rel="noopener noreferrer">See it on Urban Company &#8599;</a>` : '';
     const note = i.service && i.service.note ? `<p class="why">${esc(i.service.note)}</p>` : '';
     const due = i.status === 'scheduled' ? '' : `<span class="due ${esc(i.status)}">${esc(STATUS[i.status] || i.status)}</span>`;
+    const cal = `<details class="calmenu"><summary class="btn">Add to calendar</summary><div class="calpop"><a href="${esc(gcalUrl(i))}" target="_blank" rel="noopener noreferrer">Google Calendar<small>Opens it ready to save</small></a><button type="button" data-ics="${esc(i.id)}">Apple or Outlook<small>Saves a small calendar file</small></button></div></details>`;
     return `<article class="task ${i.kind}"><span class="tk-ic">${icon(i.item_id)}</span><div class="tk-body">
       <div class="tk-top"><h4>${esc(i.title)}</h4>${due}</div>
       <p class="tk-sub"><span>${esc(i.item)}</span><span class="who ${i.kind}">${i.kind === 'pro' ? 'Professional' : 'Do it yourself'}</span></p>
       <details><summary>What and why</summary><p>${esc(i.detail)}</p><p class="why">Why: ${esc(i.basis)}</p>${note}</details>
-      <div class="actions">${svc}<button class="btn" data-ics="${esc(i.id)}">Add to calendar</button></div></div></article>`;
+      <div class="actions">${svc}${cal}</div></div></article>`;
   }
   $$('.segbtn').forEach(b => b.addEventListener('click', () => { S.filter = b.dataset.filter; save(); renderPlan(); }));
   $('#icsAll').addEventListener('click', () => downloadICS(S.plan ? S.plan.items : [], 'homecue-reminders.ics'));
 
   // ------------------------------------------------------------ my home
-  const SPOTS = { ac: [36, 112], walls: [100, 112], chimney: [182, 112], ro: [238, 112], refrigerator: [294, 112], washing_machine: [60, 216], geyser: [236, 216], water_tank: [244, 24] };
-  const SHORT = { ac: 'AC', walls: 'Walls', chimney: 'Chimney', ro: 'RO', refrigerator: 'Fridge', washing_machine: 'Washer', geyser: 'Geyser', water_tank: 'Water tank' };
-  const ROOMS = [['Living room', 20, 88, 150, 102], ['Kitchen', 170, 88, 170, 102], ['Utility', 20, 190, 150, 102], ['Bathroom', 170, 190, 170, 102]];
-  const COL = { now: '#D93A2B', warn: '#E8A317', ok: '#1B873F' };
-  let mapSel = null;
-  function itemState(id) {
-    const its = (S.plan ? S.plan.items : []).filter(i => i.item_id === id && i.kind === 'pro'); if (!its.length) return 'ok';
-    const u = its.find(i => i.status === 'overdue' || i.status === 'no_record'); return u ? (u.status === 'overdue' ? 'now' : 'warn') : 'ok';
-  }
-  function stateText(id) {
-    const st = itemState(id); const its = (S.plan ? S.plan.items : []).filter(i => i.item_id === id && i.kind === 'pro');
-    return st === 'now' ? 'Due now' : st === 'warn' ? 'Worth doing now' : its.length ? 'Next service ' + its[0].month : 'On track';
+  function unitState(idx) {
+    const its = (S.plan ? S.plan.items : []).filter(i => i.kind === 'pro' && (i.units || []).includes(idx));
+    if (!its.length) return { cls: '', text: 'On track' };
+    const u = its.find(i => i.status === 'overdue' || i.status === 'no_record');
+    if (u) return u.status === 'overdue' ? { cls: 'now', text: 'Due now' } : { cls: 'warn', text: 'Worth doing now' };
+    return { cls: '', text: 'Next service ' + its[0].month };
   }
   function renderHome() {
-    const have = new Set(S.profile.items.map(i => i.id)); const max = ymNow();
-    const need = S.profile.items.filter(i => itemState(i.id) !== 'ok').length;
-    const g = Object.keys(SPOTS).map(id => {
-      const [x, y] = SPOTS[id]; const on = have.has(id); const st = itemState(id);
-      return `<g class="ap ${on ? '' : 'ghost'} ${mapSel === id ? 'sel' : ''}" data-ap="${id}" tabindex="0" role="button" aria-label="${esc(labelOf(id))}${on ? ', ' + esc(stateText(id)) : ', not added yet'}">
-        <circle class="halo" cx="${x + 22}" cy="${y + 24}" r="29"/><use href="#${ICON[id]}" x="${x}" y="${y}" width="44" height="44"/>
-        ${on ? `<circle class="${st === 'ok' ? '' : 'sdot'}" cx="${x + 40}" cy="${y + 6}" r="6" fill="${COL[st]}" stroke="#fff" stroke-width="2"/>` : `<text class="plus" x="${x + 40}" y="${y + 11}">+</text>`}
-        <text class="lbl" x="${id === 'water_tank' ? x - 6 : x + 22}" y="${id === 'water_tank' ? y + 28 : y + 58}" ${id === 'water_tank' ? 'style="text-anchor:end"' : ''}>${esc(SHORT[id])}</text></g>`;
-    }).join('');
-    $('#homeMap').innerHTML = `<svg viewBox="0 0 360 300" role="group" aria-label="Your home, with each appliance in its room">
-      <rect x="20" y="76" width="320" height="12" rx="3" fill="#DDD3FA"/><rect x="20" y="288" width="320" height="6" rx="3" fill="#CFCFD6"/>
-      ${ROOMS.map(r => `<rect class="room" x="${r[1]}" y="${r[2]}" width="${r[3]}" height="${r[4]}"/><text class="rname" x="${r[1] + 8}" y="${r[2] + 14}">${r[0]}</text>`).join('')}
-      <text class="rname" x="26" y="60">Terrace</text>${g}</svg>
-      <p class="mapsum">${S.profile.items.length ? (need ? `<span class="dot warn"></span>${need} of ${S.profile.items.length} need a look` : '<span class="dot ok"></span>Everything is on track') : 'Tap a faded appliance to add it to your home'}</p>`;
-    $('#mapHint').textContent = S.profile.items.length ? 'Tap an appliance to see how it is doing.' : 'Tap the appliances your home has.';
-    $$('[data-ap]', $('#homeMap')).forEach(n => { const go = async () => {
-      const id = n.dataset.ap;
-      if (!have.has(id)) { S.profile.items.push({ id, last_serviced: null }); S.profile.city = S.profile.city || 'Pune'; mapSel = id; save(); await refreshPlan(); renderHome(); toast(labelOf(id) + ' added to your home.'); return; }
-      mapSel = id; renderHome();
-    }; n.addEventListener('click', go); n.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); } }); });
-    const sel = S.profile.items.find(i => i.id === mapSel); const det = $('#mapDetail');
-    det.innerHTML = sel ? `<div class="mapdetail"><div class="ht"><span class="ht-ic">${icon(sel.id)}</span><b>${esc(labelOf(sel.id))}</b><span class="ht-st ${itemState(sel.id) === 'now' ? 'now' : itemState(sel.id) === 'warn' ? 'warn' : ''}">${esc(stateText(sel.id))}</span>
-      <label>Last serviced<input type="month" max="${max}" value="${esc(sel.last_serviced || '')}" data-ls="${esc(sel.id)}"></label>
-      <div class="acts"><button class="btn sm primary" type="button" data-askitem="${esc(sel.id)}">Ask HomeCue about it</button><button class="btn sm" type="button" data-rm="${esc(sel.id)}">Remove</button></div></div></div>` : '';
-    $('#homeMeta').textContent = (S.profile.city ? 'City: ' + S.profile.city : '') + (S.profile.home_type ? ' · ' + S.profile.home_type : '');
-    $$('[data-ls]', det).forEach(inp => inp.addEventListener('change', async () => { const it = S.profile.items.find(x => x.id === inp.dataset.ls); if (it) { it.last_serviced = inp.value || null; save(); await refreshPlan(); renderHome(); toast('Plan updated.'); } }));
-    $$('[data-rm]', det).forEach(b => b.addEventListener('click', async () => { S.profile.items = S.profile.items.filter(x => x.id !== b.dataset.rm); mapSel = null; save(); await refreshPlan(); renderHome(); toast('Removed.'); }));
-    $$('[data-askitem]', det).forEach(b => b.addEventListener('click', () => { showTab('chat'); send('Is my ' + labelOf(b.dataset.askitem).replace(/ \(.*\)/, '').toLowerCase() + ' due for maintenance?'); }));
+    const max = ymNow(); const its = S.profile.items; const st = its.map((u, i) => unitState(i));
+    const need = st.filter(x => x.cls).length;
+    $('#homeSummary').innerHTML = its.length ? `<span class="dot ${need ? 'warn' : 'ok'}"></span>${its.length} item${its.length > 1 ? 's' : ''} at home &middot; ${need ? need + ' need' + (need > 1 ? '' : 's') + ' a look' : 'everything is on track'}` : 'Nothing added yet. Tap the button below to add what your home has.';
+    $('#homeList').innerHTML = its.map((u, i) => `<div class="ucard"><span class="ht-ic">${icon(u.id)}</span><div><b>${esc(labelOf(u.id))}</b>${u.room ? `<small>${esc(u.room)}</small>` : ''}<div class="st"><span class="ht-st ${st[i].cls}">${esc(st[i].text)}</span></div></div>
+      <label>Last serviced<input type="month" max="${max}" value="${esc(u.last_serviced || '')}" data-lsx="${i}"></label><button class="rm" data-rmx="${i}" aria-label="Remove ${esc(labelOf(u.id))}">&times;</button></div>`).join('');
+    $('#homeMeta').textContent = (S.profile.city ? 'City: ' + S.profile.city : '') + (S.profile.home_type ? ' \u00b7 ' + S.profile.home_type : '');
+    $$('[data-lsx]').forEach(inp => inp.addEventListener('change', async () => { const u = S.profile.items[+inp.dataset.lsx]; if (u) { u.last_serviced = inp.value || null; save(); await refreshPlan(); renderHome(); toast('Plan updated.'); } }));
+    $$('[data-rmx]').forEach(b => b.addEventListener('click', async () => { S.profile.items.splice(+b.dataset.rmx, 1); save(); await refreshPlan(); renderHome(); toast('Removed.'); }));
   }
+
   // ------------------------------------------------------------ setup sheet
+  const unitRow = u => `<div class="unit"><input class="room" type="text" maxlength="30" placeholder="Room (optional), e.g. Bedroom" value="${esc((u && u.room) || '')}" aria-label="Room"><input class="ls" type="month" max="${ymNow()}" value="${esc((u && u.last_serviced) || '')}" aria-label="Last serviced"><button type="button" class="u-rm" aria-label="Remove this one">&times;</button></div>`;
+  function fillCities(c) {
+    const opt = x => `<option>${esc(x.name)}</option>`;
+    $('#city').innerHTML = '<option value="">Choose your city</option>' + (c && c.major ? `<optgroup label="Major cities">${c.major.map(opt).join('')}</optgroup><optgroup label="More cities and towns">${c.other.map(opt).join('')}</optgroup>` : ['Delhi NCR', 'Mumbai', 'Bengaluru', 'Hyderabad', 'Chennai', 'Kolkata', 'Pune', 'Ahmedabad'].map(n => `<option>${n}</option>`).join(''));
+  }
   function openSheet() {
-    const box = $('#itemChips'); const now = new Date(); const max = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
-    box.innerHTML = catalog.map(c => { const cur = S.profile.items.find(i => i.id === c.id);
-      return `<div class="iitem ${cur ? 'on' : ''}" data-id="${c.id}"><button type="button" class="tg" aria-pressed="${!!cur}"><span class="nm">${icon(c.id)}<span>${esc(c.label)}</span></span><span class="tick">${cur ? '&#10003;' : ''}</span></button>
-        <div class="sub"><label>Last serviced (optional) <input type="month" max="${max}" value="${esc((cur && cur.last_serviced) || '')}"></label></div></div>`; }).join('');
-    $$('.iitem .tg', box).forEach(b => b.addEventListener('click', () => { const it = b.parentElement; const on = !it.classList.contains('on'); it.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); $('.tick', b).innerHTML = on ? '&#10003;' : ''; }));
+    const box = $('#itemChips');
+    box.innerHTML = catalog.map(c => { const units = S.profile.items.filter(i => i.id === c.id); const on = units.length > 0;
+      return `<div class="iitem ${on ? 'on' : ''}" data-id="${c.id}"><button type="button" class="tg" aria-pressed="${on}"><span class="nm">${icon(c.id)}<span>${esc(c.label)}</span></span><span class="tick">${on ? '&#10003;' : ''}</span></button>
+        <div class="units">${units.map(unitRow).join('')}</div><button type="button" class="u-add">+ Add another ${esc(c.label.replace(/ \(.*\)/, '').toLowerCase())}</button></div>`; }).join('');
     $('#city').value = S.profile.city || ''; $('#homeType').value = S.profile.home_type || '';
     $('#sheet').hidden = false; $('.sheet-card').setAttribute('tabindex', '-1'); $('.sheet-card').focus({ preventScroll: true });
   }
+  $('#itemChips').addEventListener('click', e => {
+    const it = e.target.closest('.iitem'); if (!it) return;
+    const tg = e.target.closest('.tg'), add = e.target.closest('.u-add'), rm = e.target.closest('.u-rm'); const units = $('.units', it);
+    if (tg) { const on = !it.classList.contains('on'); it.classList.toggle('on', on); tg.setAttribute('aria-pressed', String(on)); $('.tick', tg).innerHTML = on ? '&#10003;' : ''; units.innerHTML = on ? unitRow(null) : ''; }
+    else if (add) { units.insertAdjacentHTML('beforeend', unitRow(null)); const r = $$('.room', units); r[r.length - 1].focus(); }
+    else if (rm) { rm.closest('.unit').remove(); }
+  });
   function closeSheet() { $('#sheet').hidden = true; }
   $('#closeSheet').addEventListener('click', closeSheet);
   $('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') closeSheet(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#sheet').hidden) closeSheet(); });
   ['#startSetup'].forEach(s => $(s).addEventListener('click', openSheet));
   document.addEventListener('click', e => { if (e.target.closest('[data-open-setup]')) openSheet(); });
-  $('#usual').addEventListener('click', () => { ['ac', 'geyser', 'ro', 'washing_machine', 'refrigerator'].forEach(id => { const it = $(`.iitem[data-id="${id}"]`); if (it && !it.classList.contains('on')) $('.tg', it).click(); }); if (!$('#city').value) $('#city').value = 'Pune'; });
   $('#buildPlan').addEventListener('click', async () => {
-    const items = $$('.iitem.on').map(el => ({ id: el.dataset.id, last_serviced: $('input', el).value || null }));
+    const items = []; $$('.iitem.on').forEach(el => $$('.unit', el).forEach(u => items.push({ id: el.dataset.id, last_serviced: $('.ls', u).value || null, room: $('.room', u).value.trim() || null })));
     S.profile = { items, city: $('#city').value || null, home_type: $('#homeType').value || null };
     const btn = $('#buildPlan'); btn.disabled = true; btn.textContent = 'Building…';
-    await refreshPlan(); btn.disabled = false; btn.textContent = 'Build my plan'; closeSheet(); save();
+    await refreshPlan(); btn.disabled = false; btn.textContent = 'Build my plan'; closeSheet(); save(); refreshIntro();
     if (S.plan) {
       const sm = S.plan.summary;
       pushBot(`Your plan is ready: **${sm.pro_jobs} jobs** a professional can do and **${sm.diy} things** you can do yourself over the next 12 months. Open **My plan** to see it and save reminders to your calendar. You can also ask me anything, like *my AC is not cooling*.`, { plan: true });
@@ -244,7 +236,7 @@
       + (m.plan ? '<button class="btn" data-go="plan">View my plan</button>' : '')
       + (m.ics ? '<button class="btn primary" data-ics-all>Save reminders to my calendar</button>' : '');
   }
-  function botHTML(m) { return '<div class="slot">' + (m.content ? md(m.content) : '') + '</div><div class="cards">' + cardsHTML(m) + '</div>' + toolsRow(m.tools, Lof(m)); }
+  function botHTML(m) { return '<div class="cards">' + cardsHTML(m) + '</div><div class="slot">' + (m.content ? md(m.content) : '') + '</div>' + toolsRow(m.tools, Lof(m)); }
   function wire(el) {
     $$('[data-go]', el).forEach(b => b.addEventListener('click', () => showTab(b.dataset.go)));
     $$('[data-ics-all]', el).forEach(b => b.addEventListener('click', () => downloadICS(S.plan ? S.plan.items : [], 'homecue-reminders.ics')));
@@ -258,8 +250,14 @@
     return el;
   }
   function pushBot(content, extra) { const m = Object.assign({ role: 'bot', content }, extra || {}); S.messages.push(m); save(); addMsgEl(m); refreshIntro(); }
+  function placeComposer() {   // before the first message the ask box sits under the greeting; after it, it docks at the bottom
+    const foot = $('.chat-foot'); const talked = S.messages.length > 0;
+    if (!talked && foot.parentElement.id !== 'intro') { $('#intro').insertBefore(foot, $('#symWrap')); foot.classList.add('top'); }
+    if (talked && foot.parentElement.id !== 'view-chat') { $('#view-chat').appendChild(foot); foot.classList.remove('top'); }
+  }
   function refreshIntro() {
     const talked = S.messages.length > 0, has = S.profile.items.length > 0;
+    placeComposer();
     $('#intro').hidden = talked; $('#introHero').hidden = has; $('#symWrap').hidden = talked;
     $('#brief').hidden = !has || !S.plan || !S.plan.items.length;
   }
@@ -271,7 +269,7 @@
     busy = true; $('#send').disabled = true; $('#msg').value = '';
     const um = { role: 'user', content: text }; S.messages.push(um); addMsgEl(um); refreshIntro(); showTab('chat');
     const pend = document.createElement('div'); pend.className = 'msg bot';
-    pend.innerHTML = '<div class="slot"><span class="typing" aria-label="HomeCue is thinking"><i></i><i></i><i></i></span></div><div class="cards"></div>';
+    pend.innerHTML = '<div class="cards"></div><div class="slot"><span class="typing" aria-label="HomeCue is thinking"><i></i><i></i><i></i></span></div>';
     log.appendChild(pend); pend.scrollIntoView({ block: 'end', behavior: 'smooth' });
     let early = false, earlyLang = null;
     try {
@@ -412,17 +410,18 @@
     return TIPS[tipOrder[(tipShown++) % TIPS.length]];
   }
   function showTip() { if (!$('#hc').hidden || sessionStorage.getItem('homecue.tipoff')) return; $('#tipText').textContent = tipLine(); $('#fabTip').hidden = false; tipTimers.push(setTimeout(() => { $('#fabTip').hidden = true; }, 6500)); }
-  function startTeaser() { try { if (sessionStorage.getItem('homecue.tipoff')) return; } catch (e) { return; } [6000, 22000, 46000].forEach(t => tipTimers.push(setTimeout(showTip, t))); }
+  function startTeaser() { try { if (sessionStorage.getItem('homecue.tipoff')) return; } catch (e) { return; } [2500, 16000, 38000].forEach(t => tipTimers.push(setTimeout(showTip, t))); }
   function stopTeaser() { tipTimers.forEach(clearTimeout); tipTimers = []; $('#fabTip').hidden = true; }
   $('#tipGo').addEventListener('click', () => openHC('chat'));
   $('#tipX').addEventListener('click', () => { stopTeaser(); try { sessionStorage.setItem('homecue.tipoff', '1'); } catch (e) { /* ignore */ } });
 
+  fillCities(null);
   // ------------------------------------------------------------ boot
   (async function boot() {
     S.messages.forEach(addMsgEl); refreshIntro(); updateBadge(); refreshBooking(); paintLang();
     startTeaser();
     if (location.hash === '#homecue') openHC('chat');
-    try { const c = await api('/api/catalog'); if (c.items && c.items.length) catalog = c.items; } catch (e) { /* keep built-in list */ }
+    try { const c = await api('/api/catalog'); if (c.items && c.items.length) catalog = c.items; if (c.cities) fillCities(c.cities); else fillCities(null); } catch (e) { /* keep built-in list */ }
     if (S.profile.items.length && !S.plan) refreshPlan();
     // Local testing only (never runs on the live site): ?script=[{"profile":{...}},{"send":"..."},{"tab":"plan"}]
     if (['localhost', '127.0.0.1'].includes(location.hostname)) {

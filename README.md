@@ -31,6 +31,8 @@ The app opens on a concept Urban Company-style home screen (a mock-up, not conne
 
 - **Two languages.** English and Hindi (Auto, English, हिन्दी). Hindi in Devanagari or in Roman letters ("mera AC thanda nahi kar raha") gets a Hindi answer. The AI writes its sentence in that language, and the problem cards and plan tasks come from a pre-translated guide (`data/i18n.json`), so the safety steps are fixed text. Matching tolerates spelling slips (`homecue/textnorm.py`). Results and the honest first-run numbers are in `docs/LANGUAGE_RESULTS.md`.
 - **The mic.** Tap, speak, and the words are typed into the chat. The browser records a short clip, the server transcribes it with Whisper (Hindi or English) and cleans up obvious slips. Answers are typed, not spoken.
+- **More than one of each.** A home can have two ACs or three fans, each with its own room and last-serviced month. Units due in the same month share one plan card ("Air conditioner (Bedroom, Hall)").
+- **Urban Company information.** 166 cities and towns, 51 verified service pages and the public Native product facts, from Urban Company's public sitemap. See `docs/UC_COVERAGE.md` for what is and is not covered.
 - **Did that fix it?** After a problem card, "Still not working" gives the next step (a professional), a link, and a plain-text summary of the problem to copy for the booking. Nothing is booked or sent.
 
 Safeguards:

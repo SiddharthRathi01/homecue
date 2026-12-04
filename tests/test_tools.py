@@ -111,7 +111,7 @@ class Diagnose(unittest.TestCase):
     def test_painting_uses_city_page(self):
         s = tools.resolve_service("painting", "Pune")
         self.assertIn("pune-painting", s["url"])
-        self.assertEqual(tools.resolve_service("painting", "Jaipur")["url"], "https://www.urbancompany.com/near-me")
+        self.assertEqual(tools.resolve_service("painting", "Jaipur")["url"], "https://www.urbancompany.com/near-me/painters-near-me")
 
 
 class Service(unittest.TestCase):

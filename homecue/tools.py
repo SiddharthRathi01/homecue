@@ -45,6 +45,17 @@ def resolve_service(service_id, city=None):
     return {"id": sid, "name": s["name"], "url": url, "note": s.get("note"), "verified": bool(s.get("verified"))}
 
 
+def _facts_for(sid):
+    """Public facts (from Native's own pages) for Native services, so the AI can answer without inventing details."""
+    if sid in ("native_purifier", "native_ro_range"):
+        return {"facts_about": "Native RO water purifiers, as listed on Urban Company's Native page on 4 Dec 2026. Prices and features can change; say so and point to the page.",
+                "facts": [{"model": m["model"], "as_listed": m["listing_title"], "details": m["description"]} for m in kb._load("uc_facts.json")["models"]]}
+    if sid == "smart_locks":
+        return {"facts_about": "Native smart locks, as listed on Urban Company's Native page on 4 Dec 2026.",
+                "facts": [{"as_listed": m["listing_title"], "details": m["description"]} for m in kb._load("uc_facts.json")["smart_locks"]]}
+    return {}
+
+
 def find_service(query, city=None):
     """Tool 4: which Urban Company service page fits this need? Matches a service id, its synonyms, or a known home
     problem. Never invents a link; if nothing fits it returns the public all-services page."""
@@ -69,7 +80,9 @@ def find_service(query, city=None):
         if scored and scored[0][0] > 0 and scored[0][1].get("service"):
             best = scored[0][1]["service"]
     if best:
-        return {"found": True, "service": resolve_service(best, city)}
+        out = {"found": True, "service": resolve_service(best, city)}
+        out.update(_facts_for(best))
+        return out
     return {"found": False, "service": resolve_service("hub", city), "message": "No exact page; the all-services page lists everything."}
 
 
@@ -79,21 +92,21 @@ def empty_profile():
 
 
 def clean_profile(p):
-    """Accepts whatever the browser sent and returns a safe, well-formed profile."""
+    """Accepts whatever the browser sent and returns a safe, well-formed profile. A home can have several units of the same
+    appliance (two ACs, three fans), each with its own room name and last-serviced month."""
     p = p if isinstance(p, dict) else {}
     items = []
-    seen = set()
     cat = {i["id"] for i in kb.item_catalog()}
-    for it in (p.get("items") or [])[:20]:
+    for it in (p.get("items") or [])[:40]:
         if isinstance(it, str):
             it = {"id": it}
         if not isinstance(it, dict):
             continue
         iid = it.get("id")
-        if iid in cat and iid not in seen:
-            seen.add(iid)
+        if iid in cat:
             last = parse_month(it.get("last_serviced"))
-            items.append({"id": iid, "last_serviced": last.strftime("%Y-%m") if last else None})
+            room = re.sub(r"\s+", " ", str(it.get("room") or "")).strip()[:30] or None
+            items.append({"id": iid, "last_serviced": last.strftime("%Y-%m") if last else None, "room": room})
     city = str(p.get("city") or "").strip()[:40] or None
     home = str(p.get("home_type") or "").strip()[:30] or None
     return {"items": items, "city": city, "home_type": home}
@@ -103,9 +116,11 @@ def save_home_profile(profile, items=None, city=None, home_type=None, last_servi
     """Tool 1: turn what the customer said about their home into a saved profile."""
     prof = clean_profile(profile)
     ids, unknown = kb.normalize_items(items or [])
-    have = {i["id"]: i for i in prof["items"]}
+    present = {i["id"] for i in prof["items"]}
     for iid in ids:
-        have.setdefault(iid, {"id": iid, "last_serviced": None})
+        if iid not in present:
+            prof["items"].append({"id": iid, "last_serviced": None, "room": None})
+            present.add(iid)
     # last_serviced: [{"item": "ac", "when": "2026-03"}] or {"ac": "2026-03"}
     pairs = []
     if isinstance(last_serviced, dict):
@@ -115,13 +130,15 @@ def save_home_profile(profile, items=None, city=None, home_type=None, last_servi
     for name, when in pairs:
         got, _ = kb.normalize_items([name])
         d = parse_month(when)
-        if got and d and got[0] in have:
-            have[got[0]]["last_serviced"] = d.strftime("%Y-%m")
+        if got and d:
+            for u in prof["items"]:
+                if u["id"] == got[0] and not u.get("last_serviced"):
+                    u["last_serviced"] = d.strftime("%Y-%m")
     if city:
         prof["city"] = str(city).strip()[:40]
     if home_type:
         prof["home_type"] = str(home_type).strip()[:30]
-    prof["items"] = list(have.values())[:20]
+    prof["items"] = prof["items"][:40]
     labels = [kb.maintenance()["items"][i["id"]]["label"] for i in prof["items"]]
     return {"profile": prof, "saved": labels, "not_recognised": unknown,
             "message": "Saved. Basics like electricals, plumbing, pest control and deep cleaning are always included in the plan."}
@@ -129,18 +146,18 @@ def save_home_profile(profile, items=None, city=None, home_type=None, last_servi
 
 # ---------------------------------------------------------------- care plan
 def _task_defs(profile):
-    """All (task, item_label, last_serviced, item_id) tuples that apply to this home."""
+    """All (task, item_label, last_serviced, item_id, unit_index, room) tuples that apply to this home."""
     m = kb.maintenance()
     out = []
-    for it in profile["items"]:
+    for idx, it in enumerate(profile["items"]):
         spec = m["items"][it["id"]]
         for t in spec["tasks"]:
-            out.append((t, spec["label"], it.get("last_serviced"), it["id"]))
+            out.append((t, spec["label"], it.get("last_serviced"), it["id"], idx, it.get("room")))
     for key, spec in m["basics"].items():
         if key.startswith("_"):
             continue
         for t in spec["tasks"]:
-            out.append((t, spec["label"], None, key))
+            out.append((t, spec["label"], None, key, None, None))
     return out
 
 
@@ -183,19 +200,31 @@ def _occurrences(task, last_iso, today, horizon_end):
 
 
 def build_care_plan(profile, today=None, horizon_months=12):
-    """Tool 2: a dated care plan from the care guide. Fixed rules, no AI, so the dates cannot be invented."""
+    """Tool 2: a dated care plan from the care guide. Fixed rules, no AI, so the dates cannot be invented.
+    Units of the same appliance that are due in the same month share one card (for example "Air conditioner (Bedroom, Hall)")."""
     today = today or date.today()
     prof = clean_profile(profile)
     horizon_end = add_months(today, max(1, min(int(horizon_months or 12), 24)))
-    items = []
-    for task, label, last, key in _task_defs(prof):
+    groups = {}
+    for task, label, last, key, idx, room in _task_defs(prof):
         for due, status in _occurrences(task, last, today, horizon_end):
-            svc = resolve_service(task["service"], prof.get("city")) if task.get("service") else None
-            items.append({
-                "id": f"{task['id']}_{due.strftime('%Y%m')}", "task_id": task["id"], "item_id": key, "item": label, "title": task["title"],
-                "detail": task["detail"], "kind": task["kind"], "due": due.isoformat(), "month": due.strftime("%b %Y"),
-                "status": status, "basis": task["basis"], "service": svc,
-            })
+            g = groups.setdefault((task["id"], due), {"task": task, "label": label, "key": key, "due": due, "units": [], "rooms": [], "statuses": []})
+            if idx is not None:
+                g["units"].append(idx)
+            if room:
+                g["rooms"].append(room)
+            g["statuses"].append(status)
+    items = []
+    for g in groups.values():
+        task, due, n = g["task"], g["due"], len(g["units"])
+        text = g["label"] + (f" ({', '.join(g['rooms'])})" if g["rooms"] else (f" \u00d7{n}" if n > 1 else ""))
+        status = "overdue" if "overdue" in g["statuses"] else "no_record" if "no_record" in g["statuses"] else "scheduled"
+        svc = resolve_service(task["service"], prof.get("city")) if task.get("service") else None
+        items.append({
+            "id": f"{task['id']}_{due.strftime('%Y%m')}", "task_id": task["id"], "item_id": g["key"], "units": g["units"], "item": text, "title": task["title"],
+            "detail": task["detail"], "kind": task["kind"], "due": due.isoformat(), "month": due.strftime("%b %Y"),
+            "status": status, "basis": task["basis"], "service": svc,
+        })
     items.sort(key=lambda x: (x["due"], 0 if x["kind"] == "pro" else 1, x["title"]))
     pro = [i for i in items if i["kind"] == "pro"]
     return {"profile": prof, "today": today.isoformat(), "items": items,

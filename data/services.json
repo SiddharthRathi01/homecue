@@ -1,320 +1,681 @@
 {
-  "_about": "Urban Company service pages HomeCue may link to. Every URL below was confirmed from public search results and a live check that each page responds (HTTP 200) on 2 Dec 2026; nothing here was scraped. verified=false means no dedicated page was found, so HomeCue links the public 'all services' page instead. The agent may only use URLs from this file.",
-  "hub": {
-    "name": "All Urban Company services",
-    "url": "https://www.urbancompany.com/near-me",
-    "verified": true,
-    "note": null
+ "_about": "Urban Company service pages HomeCue may link to. Every URL was read from Urban Company's public sitemap and answered with a live page on 4 Dec 2026 (robots.txt allows these pages). Insta Help and other services outside HomeCue's scope are not included. Nothing is scraped from the app or from logged-in pages.",
+ "hub": {
+  "name": "All Urban Company services",
+  "url": "https://www.urbancompany.com/near-me",
+  "verified": true,
+  "note": null
+ },
+ "ac": {
+  "name": "AC service and repair",
+  "url": "https://www.urbancompany.com/near-me/ac-repair-near-me",
+  "verified": true,
+  "note": null,
+  "aliases": [
+   "ac",
+   "air conditioner",
+   "ac repair",
+   "ac service",
+   "cooling",
+   "split ac",
+   "window ac"
+  ]
+ },
+ "plumbing": {
+  "name": "Plumbers",
+  "url": "https://www.urbancompany.com/near-me/plumbers-near-me",
+  "verified": true,
+  "note": null,
+  "aliases": [
+   "plumber",
+   "plumbing",
+   "pipe",
+   "pipes",
+   "leak",
+   "leaking",
+   "tap",
+   "drain",
+   "flush",
+   "water leakage",
+   "bathroom fitting",
+   "blocked drain"
+  ]
+ },
+ "electrician": {
+  "name": "Electricians",
+  "url": "https://www.urbancompany.com/near-me/electricians-near-me",
+  "verified": true,
+  "note": null,
+  "aliases": [
+   "electrician",
+   "electrical",
+   "wiring",
+   "switch",
+   "socket",
+   "fan",
+   "light",
+   "mcb",
+   "inverter",
+   "short circuit"
+  ]
+ },
+ "pest_control": {
+  "name": "Pest control (cockroach, ant, general)",
+  "url": "https://www.urbancompany.com/near-me/pest-control-near-me",
+  "verified": true,
+  "note": null,
+  "aliases": [
+   "pest",
+   "cockroach",
+   "ants",
+   "termite",
+   "rodent",
+   "mosquito",
+   "insects"
+  ]
+ },
+ "bed_bugs": {
+  "name": "Bed bug control",
+  "url": "https://www.urbancompany.com/near-me/bed-bugs-control-near-me",
+  "verified": true,
+  "note": null,
+  "aliases": [
+   "bed bug",
+   "bedbug",
+   "bed bugs"
+  ]
+ },
+ "water_purifier": {
+  "name": "Water purifier (RO) service",
+  "url": "https://www.urbancompany.com/near-me/ro-service-near-me",
+  "verified": true,
+  "note": "Urban Company says it does not service some brands (for example Xiaomi, DrinkPrime, LG) or commercial units. Check the page for your brand.",
+  "aliases": [
+   "ro",
+   "water purifier",
+   "purifier",
+   "water filter",
+   "aquaguard",
+   "kent"
+  ]
+ },
+ "home_cleaning": {
+  "name": "Full home cleaning",
+  "url": "https://www.urbancompany.com/near-me/cleaning-services-near-me",
+  "verified": true,
+  "note": null,
+  "aliases": [
+   "cleaning",
+   "deep clean",
+   "deep cleaning",
+   "home cleaning",
+   "house cleaning",
+   "full home cleaning"
+  ]
+ },
+ "bathroom_cleaning": {
+  "name": "Bathroom cleaning",
+  "url": "https://www.urbancompany.com/near-me/bathroom-cleaning-services-near-me",
+  "verified": true,
+  "note": null,
+  "aliases": [
+   "bathroom cleaning",
+   "toilet cleaning",
+   "bathroom clean"
+  ]
+ },
+ "kitchen_cleaning": {
+  "name": "Kitchen cleaning",
+  "url": "https://www.urbancompany.com/near-me/kitchen-cleaning-services-near-me",
+  "verified": true,
+  "note": null,
+  "aliases": [
+   "kitchen cleaning",
+   "kitchen clean"
+  ]
+ },
+ "geyser": {
+  "name": "Geyser service and repair",
+  "url": "https://www.urbancompany.com/near-me/geyser-repair-near-me",
+  "verified": true,
+  "note": "Urban Company says it does not service gas geysers.",
+  "aliases": [
+   "geyser",
+   "water heater",
+   "heater"
+  ]
+ },
+ "refrigerator": {
+  "name": "Refrigerator repair",
+  "url": "https://www.urbancompany.com/near-me/fridge-repair-near-me",
+  "verified": true,
+  "note": null,
+  "aliases": [
+   "fridge",
+   "refrigerator",
+   "freezer"
+  ]
+ },
+ "chimney": {
+  "name": "Chimney and hob repair",
+  "url": "https://www.urbancompany.com/near-me/chimney-hob-repair-near-me",
+  "verified": true,
+  "note": null,
+  "aliases": [
+   "chimney",
+   "hob",
+   "kitchen exhaust"
+  ]
+ },
+ "washing_machine": {
+  "name": "Washing machine repair",
+  "url": "https://www.urbancompany.com/near-me/washing-machine-repair-near-me",
+  "verified": true,
+  "note": null,
+  "aliases": [
+   "washing machine",
+   "washer",
+   "laundry machine"
+  ]
+ },
+ "microwave": {
+  "name": "Microwave repair",
+  "url": "https://www.urbancompany.com/near-me/microwave-repair-near-me",
+  "verified": true,
+  "note": null,
+  "aliases": [
+   "microwave",
+   "oven"
+  ]
+ },
+ "carpenter": {
+  "name": "Carpenters",
+  "url": "https://www.urbancompany.com/near-me/carpenters-near-me",
+  "verified": true,
+  "note": null,
+  "aliases": [
+   "carpenter",
+   "carpentry",
+   "furniture",
+   "door",
+   "cabinet",
+   "wardrobe",
+   "hinge"
+  ]
+ },
+ "painting": {
+  "name": "Painting",
+  "url": "https://www.urbancompany.com/near-me/painters-near-me",
+  "verified": true,
+  "note": "Open the painting section on this page.",
+  "city_urls": {
+   "mumbai": "https://www.urbancompany.com/mumbai-painting-shp-sku",
+   "pune": "https://www.urbancompany.com/pune-painting-shp-sku",
+   "bangalore": "https://www.urbancompany.com/bangalore-painting-shp-sku",
+   "bengaluru": "https://www.urbancompany.com/bangalore-painting-shp-sku",
+   "hyderabad": "https://www.urbancompany.com/hyderabad-painting-shp-sku",
+   "chennai": "https://www.urbancompany.com/chennai-painting-shp-sku"
   },
-  "ac": {
-    "name": "AC service and repair",
-    "url": "https://www.urbancompany.com/near-me/ac-repair-near-me",
-    "verified": true,
-    "note": null,
-    "aliases": [
-      "ac",
-      "air conditioner",
-      "ac repair",
-      "ac service",
-      "cooling",
-      "split ac",
-      "window ac"
-    ]
-  },
-  "plumbing": {
-    "name": "Plumbers",
-    "url": "https://www.urbancompany.com/near-me/plumbers-near-me",
-    "verified": true,
-    "note": null,
-    "aliases": [
-      "plumber",
-      "plumbing",
-      "pipe",
-      "pipes",
-      "leak",
-      "leaking",
-      "tap",
-      "drain",
-      "flush",
-      "water leakage",
-      "bathroom fitting",
-      "blocked drain"
-    ]
-  },
-  "electrician": {
-    "name": "Electricians",
-    "url": "https://www.urbancompany.com/near-me/electricians-near-me",
-    "verified": true,
-    "note": null,
-    "aliases": [
-      "electrician",
-      "electrical",
-      "wiring",
-      "switch",
-      "socket",
-      "fan",
-      "light",
-      "mcb",
-      "inverter",
-      "short circuit"
-    ]
-  },
-  "pest_control": {
-    "name": "Pest control (cockroach, ant, general)",
-    "url": "https://www.urbancompany.com/near-me/pest-control-near-me",
-    "verified": true,
-    "note": null,
-    "aliases": [
-      "pest",
-      "cockroach",
-      "ants",
-      "termite",
-      "rodent",
-      "mosquito",
-      "insects"
-    ]
-  },
-  "bed_bugs": {
-    "name": "Bed bug control",
-    "url": "https://www.urbancompany.com/near-me/bed-bugs-control-near-me",
-    "verified": true,
-    "note": null,
-    "aliases": [
-      "bed bug",
-      "bedbug",
-      "bed bugs"
-    ]
-  },
-  "water_purifier": {
-    "name": "Water purifier (RO) service",
-    "url": "https://www.urbancompany.com/near-me/ro-service-near-me",
-    "verified": true,
-    "note": "Urban Company says it does not service some brands (for example Xiaomi, DrinkPrime, LG) or commercial units. Check the page for your brand.",
-    "aliases": [
-      "ro",
-      "water purifier",
-      "purifier",
-      "water filter",
-      "aquaguard",
-      "kent"
-    ]
-  },
-  "home_cleaning": {
-    "name": "Full home cleaning",
-    "url": "https://www.urbancompany.com/near-me/cleaning-services-near-me",
-    "verified": true,
-    "note": null,
-    "aliases": [
-      "cleaning",
-      "deep clean",
-      "deep cleaning",
-      "home cleaning",
-      "house cleaning",
-      "full home cleaning"
-    ]
-  },
-  "bathroom_cleaning": {
-    "name": "Bathroom cleaning",
-    "url": "https://www.urbancompany.com/near-me/bathroom-cleaning-services-near-me",
-    "verified": true,
-    "note": null,
-    "aliases": [
-      "bathroom cleaning",
-      "toilet cleaning",
-      "bathroom clean"
-    ]
-  },
-  "kitchen_cleaning": {
-    "name": "Kitchen cleaning",
-    "url": "https://www.urbancompany.com/near-me/kitchen-cleaning-services-near-me",
-    "verified": true,
-    "note": null,
-    "aliases": [
-      "kitchen cleaning",
-      "kitchen clean"
-    ]
-  },
-  "geyser": {
-    "name": "Geyser service and repair",
-    "url": "https://www.urbancompany.com/near-me/geyser-repair-near-me",
-    "verified": true,
-    "note": "Urban Company says it does not service gas geysers.",
-    "aliases": [
-      "geyser",
-      "water heater",
-      "heater"
-    ]
-  },
-  "refrigerator": {
-    "name": "Refrigerator repair",
-    "url": "https://www.urbancompany.com/near-me/fridge-repair-near-me",
-    "verified": true,
-    "note": null,
-    "aliases": [
-      "fridge",
-      "refrigerator",
-      "freezer"
-    ]
-  },
-  "chimney": {
-    "name": "Chimney and hob repair",
-    "url": "https://www.urbancompany.com/near-me/chimney-hob-repair-near-me",
-    "verified": true,
-    "note": null,
-    "aliases": [
-      "chimney",
-      "hob",
-      "kitchen exhaust"
-    ]
-  },
-  "washing_machine": {
-    "name": "Washing machine repair",
-    "url": "https://www.urbancompany.com/near-me/washing-machine-repair-near-me",
-    "verified": true,
-    "note": null,
-    "aliases": [
-      "washing machine",
-      "washer",
-      "laundry machine"
-    ]
-  },
-  "microwave": {
-    "name": "Microwave repair",
-    "url": "https://www.urbancompany.com/microwave-repair-near-me",
-    "verified": true,
-    "note": null,
-    "aliases": [
-      "microwave",
-      "oven"
-    ]
-  },
-  "carpenter": {
-    "name": "Carpenters",
-    "url": "https://www.urbancompany.com/near-me/carpenters-near-me",
-    "verified": true,
-    "note": null,
-    "aliases": [
-      "carpenter",
-      "carpentry",
-      "furniture",
-      "door",
-      "cabinet",
-      "wardrobe",
-      "hinge"
-    ]
-  },
-  "painting": {
-    "name": "Painting",
-    "url": "https://www.urbancompany.com/near-me",
-    "verified": false,
-    "note": "Open the painting section on this page.",
-    "city_urls": {
-      "mumbai": "https://www.urbancompany.com/mumbai-painting-shp-sku",
-      "pune": "https://www.urbancompany.com/pune-painting-shp-sku",
-      "bangalore": "https://www.urbancompany.com/bangalore-painting-shp-sku",
-      "bengaluru": "https://www.urbancompany.com/bangalore-painting-shp-sku",
-      "hyderabad": "https://www.urbancompany.com/hyderabad-painting-shp-sku",
-      "chennai": "https://www.urbancompany.com/chennai-painting-shp-sku"
-    },
-    "aliases": [
-      "paint",
-      "painting",
-      "painter",
-      "wall paint",
-      "repaint"
-    ]
-  },
-  "water_tank_cleaning": {
-    "name": "Water tank cleaning (plumbers)",
-    "url": "https://www.urbancompany.com/near-me/plumbers-near-me",
-    "verified": true,
-    "note": "Urban Company lists water tank cleaning under its plumber services in many cities. Check your city.",
-    "aliases": [
-      "water tank",
-      "tank cleaning",
-      "overhead tank",
-      "sump cleaning"
-    ]
-  },
-  "sofa_cleaning": {
-    "name": "Sofa and carpet cleaning",
-    "url": "https://www.urbancompany.com/near-me/sofa-cleaning-near-me",
-    "verified": true,
-    "note": null,
-    "aliases": [
-      "sofa",
-      "carpet",
-      "sofa cleaning",
-      "carpet cleaning",
-      "upholstery"
-    ]
-  },
-  "air_cooler": {
-    "name": "Air cooler service and repair",
-    "url": "https://www.urbancompany.com/near-me/air-cooler-repair-near-me",
-    "verified": true,
-    "note": null,
-    "aliases": [
-      "air cooler",
-      "cooler",
-      "desert cooler"
-    ]
-  },
-  "tv_repair": {
-    "name": "Television repair",
-    "url": "https://www.urbancompany.com/tv-repair-near-me",
-    "verified": true,
-    "note": null,
-    "aliases": [
-      "tv",
-      "television",
-      "led tv",
-      "smart tv"
-    ]
-  },
-  "gas_stove": {
-    "name": "Gas stove service and repair",
-    "url": "https://www.urbancompany.com/near-me/gas-stove-repair-near-me",
-    "verified": true,
-    "note": null,
-    "aliases": [
-      "gas stove",
-      "stove",
-      "burner",
-      "hob not lighting"
-    ]
-  },
-  "furniture_assembly": {
-    "name": "Furniture assembly",
-    "url": "https://www.urbancompany.com/near-me/furniture-assembly-near-me",
-    "verified": true,
-    "note": null,
-    "aliases": [
-      "furniture assembly",
-      "assemble furniture",
-      "bed assembly"
-    ]
-  },
-  "bathroom_routine": {
-    "name": "Weekly or bi-monthly bathroom cleaning",
-    "url": "https://www.urbancompany.com/near-me/routines-bathroom-cleaning-near-me",
-    "verified": true,
-    "note": null,
-    "aliases": [
-      "weekly bathroom",
-      "bathroom routine",
-      "regular bathroom cleaning"
-    ]
-  },
-  "native_purifier": {
-    "name": "Native water purifier (buy)",
-    "url": "https://www.urbancompany.com/near-me/ro-purchase-near-me",
-    "verified": true,
-    "note": null,
-    "aliases": [
-      "native purifier",
-      "buy water purifier",
-      "new water purifier"
-    ]
-  }
+  "aliases": [
+   "home painting",
+   "house painting",
+   "paint",
+   "painter",
+   "painting",
+   "repaint",
+   "wall beautification",
+   "wall paint"
+  ]
+ },
+ "water_tank_cleaning": {
+  "name": "Water tank cleaning (plumbers)",
+  "url": "https://www.urbancompany.com/near-me/plumbers-near-me",
+  "verified": true,
+  "note": "Urban Company lists water tank cleaning under its plumber services in many cities. Check your city.",
+  "aliases": [
+   "water tank",
+   "tank cleaning",
+   "overhead tank",
+   "sump cleaning"
+  ]
+ },
+ "sofa_cleaning": {
+  "name": "Sofa and carpet cleaning",
+  "url": "https://www.urbancompany.com/near-me/sofa-cleaning-near-me",
+  "verified": true,
+  "note": null,
+  "aliases": [
+   "sofa",
+   "carpet",
+   "sofa cleaning",
+   "carpet cleaning",
+   "upholstery"
+  ]
+ },
+ "air_cooler": {
+  "name": "Air cooler service and repair",
+  "url": "https://www.urbancompany.com/near-me/air-cooler-repair-near-me",
+  "verified": true,
+  "note": null,
+  "aliases": [
+   "air cooler",
+   "cooler",
+   "desert cooler"
+  ]
+ },
+ "tv_repair": {
+  "name": "Television repair",
+  "url": "https://www.urbancompany.com/near-me/tv-repair-near-me",
+  "verified": true,
+  "note": null,
+  "aliases": [
+   "tv",
+   "television",
+   "led tv",
+   "smart tv"
+  ]
+ },
+ "gas_stove": {
+  "name": "Gas stove service and repair",
+  "url": "https://www.urbancompany.com/near-me/gas-stove-repair-near-me",
+  "verified": true,
+  "note": null,
+  "aliases": [
+   "gas stove",
+   "stove",
+   "burner",
+   "hob not lighting"
+  ]
+ },
+ "furniture_assembly": {
+  "name": "Furniture assembly",
+  "url": "https://www.urbancompany.com/near-me/furniture-assembly-near-me",
+  "verified": true,
+  "note": null,
+  "aliases": [
+   "furniture assembly",
+   "assemble furniture",
+   "bed assembly"
+  ]
+ },
+ "bathroom_routine": {
+  "name": "Weekly or bi-monthly bathroom cleaning",
+  "url": "https://www.urbancompany.com/near-me/routines-bathroom-cleaning-near-me",
+  "verified": true,
+  "note": null,
+  "aliases": [
+   "weekly bathroom",
+   "bathroom routine",
+   "regular bathroom cleaning"
+  ]
+ },
+ "native_purifier": {
+  "name": "Native water purifier (buy)",
+  "url": "https://www.urbancompany.com/near-me/ro-purchase-near-me",
+  "verified": true,
+  "note": null,
+  "aliases": [
+   "native purifier",
+   "buy water purifier",
+   "new water purifier"
+  ]
+ },
+ "termite": {
+  "name": "Termite control",
+  "url": "https://www.urbancompany.com/near-me/termite-control-near-me",
+  "verified": true,
+  "note": null,
+  "aliases": [
+   "termite",
+   "deemak",
+   "दीमक",
+   "white ants"
+  ]
+ },
+ "handyman": {
+  "name": "Handyman",
+  "url": "https://www.urbancompany.com/near-me/handyman-near-me",
+  "verified": true,
+  "note": null,
+  "aliases": [
+   "handyman",
+   "small repairs",
+   "odd jobs",
+   "fix things",
+   "hang",
+   "mount",
+   "drill",
+   "curtain rod",
+   "shelf",
+   "tv mounting"
+  ]
+ },
+ "bathroom_kitchen_cleaning": {
+  "name": "Bathroom and kitchen cleaning",
+  "url": "https://www.urbancompany.com/near-me/professional-cleaning-services-near-me",
+  "verified": true,
+  "note": null,
+  "aliases": [
+   "bathroom and kitchen cleaning",
+   "kitchen and bathroom cleaning",
+   "deep clean bathroom kitchen"
+  ]
+ },
+ "car_cleaning": {
+  "name": "Car cleaning",
+  "url": "https://www.urbancompany.com/near-me/car-cleaning-near-me",
+  "verified": true,
+  "note": null,
+  "aliases": [
+   "car cleaning",
+   "car wash",
+   "car interior cleaning",
+   "gaadi safai",
+   "गाड़ी सफाई"
+  ]
+ },
+ "laptop_repair": {
+  "name": "Laptop repair",
+  "url": "https://www.urbancompany.com/near-me/laptop-repair-near-me",
+  "verified": true,
+  "note": null,
+  "aliases": [
+   "laptop",
+   "laptop repair",
+   "laptop not working",
+   "computer repair",
+   "लैपटॉप"
+  ]
+ },
+ "mixer_grinder": {
+  "name": "Mixer grinder repair",
+  "url": "https://www.urbancompany.com/near-me/mixer-grinder-near-me",
+  "verified": true,
+  "note": null,
+  "aliases": [
+   "mixer",
+   "mixer grinder",
+   "grinder",
+   "mixie",
+   "मिक्सर"
+  ]
+ },
+ "pet_care": {
+  "name": "Pet care and grooming",
+  "url": "https://www.urbancompany.com/near-me/pet-grooming-near-me",
+  "verified": true,
+  "note": null,
+  "aliases": [
+   "pet",
+   "dog grooming",
+   "cat grooming",
+   "pet grooming",
+   "pet care",
+   "कुत्ता"
+  ]
+ },
+ "wall_makeover": {
+  "name": "Wall makeover and decor panels",
+  "url": "https://www.urbancompany.com/near-me/wall-makeover-near-me",
+  "verified": true,
+  "note": null,
+  "aliases": [
+   "wall panel",
+   "wall panels",
+   "wall decor",
+   "wall makeover",
+   "pvc panel",
+   "decor panel",
+   "wood panel"
+  ]
+ },
+ "bathroom_ceramic": {
+  "name": "Bathroom ceramic installation",
+  "url": "https://www.urbancompany.com/near-me/bathroom-ceramic-installation-near-me",
+  "verified": true,
+  "note": null,
+  "aliases": [
+   "ceramic",
+   "tiles",
+   "tile fitting",
+   "bathroom tiles",
+   "bathroom ceramic",
+   "tile installation"
+  ]
+ },
+ "smart_locks": {
+  "name": "Native smart door locks",
+  "url": "https://www.urbancompany.com/native/smart-locks",
+  "verified": true,
+  "note": null,
+  "aliases": [
+   "smart lock",
+   "smart door lock",
+   "digital lock",
+   "door lock",
+   "face unlock",
+   "native lock",
+   "lock pro",
+   "lock ultra"
+  ],
+  "summary": "Native's smart locks: Lock Ultra and Lock Pro."
+ },
+ "native_ro_range": {
+  "name": "Native RO water purifiers: every model",
+  "url": "https://www.urbancompany.com/native/ro-water-purifiers",
+  "verified": true,
+  "note": null,
+  "aliases": [
+   "native models",
+   "native ro models",
+   "compare native",
+   "native purifier models",
+   "native m3",
+   "native m2",
+   "native m1",
+   "native m0"
+  ],
+  "summary": "All Native RO purifier models side by side."
+ },
+ "native_water_quality": {
+  "name": "How safe is your water? Groundwater report by state",
+  "url": "https://www.urbancompany.com/native/ro-water-purifiers/water-quality",
+  "verified": true,
+  "note": null,
+  "aliases": [
+   "groundwater",
+   "water quality report",
+   "is my water safe",
+   "tds",
+   "hard water report"
+  ],
+  "summary": "Native's groundwater quality report by state and major city (CGWB 2024 data)."
+ },
+ "native_about": {
+  "name": "About Native",
+  "url": "https://www.urbancompany.com/native/about",
+  "verified": true,
+  "note": null,
+  "aliases": [
+   "about native",
+   "what is native"
+  ],
+  "summary": "Native is the product company inside Urban Company: water purifiers and smart locks."
+ },
+ "salon_women": {
+  "name": "Women's salon at home (Salon Prime)",
+  "url": "https://www.urbancompany.com/near-me/salons-near-me",
+  "verified": true,
+  "note": null,
+  "aliases": [
+   "salon",
+   "women's salon",
+   "beauty parlour",
+   "parlour",
+   "parlor",
+   "facial",
+   "waxing",
+   "threading",
+   "manicure",
+   "pedicure",
+   "cleanup",
+   "bleach",
+   "पार्लर",
+   "सैलून",
+   "ब्यूटी पार्लर"
+  ]
+ },
+ "hair_women": {
+  "name": "Hair studio for women",
+  "url": "https://www.urbancompany.com/near-me/women-hair-services-near-me",
+  "verified": true,
+  "note": null,
+  "aliases": [
+   "hair",
+   "haircut for women",
+   "hair colour",
+   "hair color",
+   "hair spa",
+   "keratin",
+   "blow dry",
+   "smoothening",
+   "बाल",
+   "हेयर"
+  ]
+ },
+ "salon_luxe": {
+  "name": "Salon Luxe (premium salon at home)",
+  "url": "https://www.urbancompany.com/near-me/salon-luxe-near-me",
+  "verified": true,
+  "note": null,
+  "aliases": [
+   "salon luxe",
+   "luxe salon",
+   "premium salon"
+  ]
+ },
+ "spa_women": {
+  "name": "Massage therapy for women",
+  "url": "https://www.urbancompany.com/near-me/spa-near-me",
+  "verified": true,
+  "note": null,
+  "aliases": [
+   "spa",
+   "massage for women",
+   "body massage",
+   "women massage",
+   "massage therapy",
+   "मसाज"
+  ]
+ },
+ "spa_luxe": {
+  "name": "Spa Luxe (premium massage at home)",
+  "url": "https://www.urbancompany.com/near-me/spa-luxe-near-me",
+  "verified": true,
+  "note": null,
+  "aliases": [
+   "spa luxe",
+   "luxe spa"
+  ]
+ },
+ "spa_ayurveda": {
+  "name": "Spa Ayurveda",
+  "url": "https://www.urbancompany.com/near-me/spa-ayurveda-near-me",
+  "verified": true,
+  "note": null,
+  "aliases": [
+   "ayurveda spa",
+   "ayurvedic massage",
+   "spa ayurveda"
+  ]
+ },
+ "makeup": {
+  "name": "Makeup, saree and styling",
+  "url": "https://www.urbancompany.com/near-me/party-makeup-artist-near-me",
+  "verified": true,
+  "note": null,
+  "aliases": [
+   "makeup",
+   "make up",
+   "party makeup",
+   "bridal makeup",
+   "saree draping",
+   "makeup artist",
+   "मेकअप"
+  ]
+ },
+ "skin_hair_consult": {
+  "name": "Skin and hair consultation",
+  "url": "https://www.urbancompany.com/near-me/skin-hair-consultation-near-me",
+  "verified": true,
+  "note": null,
+  "aliases": [
+   "skin consultation",
+   "hair consultation",
+   "dermatologist",
+   "skin doctor",
+   "skin clinic"
+  ]
+ },
+ "mens_grooming": {
+  "name": "Men's salon and grooming",
+  "url": "https://www.urbancompany.com/near-me/mens-grooming-near-me",
+  "verified": true,
+  "note": null,
+  "aliases": [
+   "men's salon",
+   "mens salon",
+   "men haircut",
+   "haircut for men",
+   "beard",
+   "shave",
+   "grooming",
+   "barber",
+   "नाई"
+  ]
+ },
+ "mens_salon_royale": {
+  "name": "Salon Royale for men (premium)",
+  "url": "https://www.urbancompany.com/near-me/mg-luxe-near-me",
+  "verified": true,
+  "note": null,
+  "aliases": [
+   "salon royale",
+   "royale salon",
+   "premium salon men"
+  ]
+ },
+ "massage_men": {
+  "name": "Massage for men",
+  "url": "https://www.urbancompany.com/near-me/massage-for-men-near-me",
+  "verified": true,
+  "note": null,
+  "aliases": [
+   "massage for men",
+   "men's massage",
+   "mens massage",
+   "head massage",
+   "मसाज"
+  ]
+ },
+ "massage_men_royale": {
+  "name": "Massage for men Royale (premium)",
+  "url": "https://www.urbancompany.com/near-me/massage-for-men-luxe-near-me",
+  "verified": true,
+  "note": null,
+  "aliases": [
+   "massage royale",
+   "royale massage"
+  ]
+ },
+ "massage_men_ayurveda": {
+  "name": "Massage for men Ayurveda",
+  "url": "https://www.urbancompany.com/near-me/mfm-ayurveda-near-me",
+  "verified": true,
+  "note": null,
+  "aliases": [
+   "ayurvedic massage men",
+   "ayurveda massage for men"
+  ]
+ }
 }

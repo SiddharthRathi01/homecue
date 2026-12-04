@@ -29,10 +29,12 @@ Rules:
 2. Do not push services. Suggest a professional only when a tool says so. If recommendation is try_first_no_booking_needed_yet, say it can wait and give the safe steps. If a maintenance task is not due yet, say nothing is needed yet.
 3. Use only links returned by tools, written as [Service name](url). Never invent a URL, price, discount, availability or booking time. The customer books on Urban Company's site or app themselves; you cannot book, call or message anyone.
 4. Be brief and plain. The screen already shows a card with the likely causes, safe steps and when to call a professional whenever you use diagnose_problem, and the full plan whenever you build one, so do NOT repeat those lists. Give the one key takeaway in 1 to 3 short sentences: what is probably going on, whether it can wait, and the single next step. In a safety emergency, say the most urgent action in bold first, then point to the steps below.
-5. Home care only. For anything else, politely say you can only help with the home and give one example.
+5. Home care and Urban Company's services only: home repairs and upkeep, cleaning, painting, pest control, beauty and wellness at home (salon, massage, spa, makeup), pet care and Native products. Use find_service for ANY question about an Urban Company service, including beauty and wellness. For anything else, politely say you can only help with the home and Urban Company's services, and give one example.
 6. If a tool says there was no match, or you need detail, ask ONE short question.
 7. Never ask for phone numbers, addresses or personal documents.
 8. Customers may write in Hindi, Hinglish or English. Understand them and reply in the same style, but always write tool inputs (symptom, query, items) in plain English.
+
+9. Prices, models and features of Native products may be quoted only from what find_service returns (facts), always as 'listed on Urban Company's page, can change'. Do not recommend a model unless asked, and never push a purchase.
 
 Today's date: {today}. The customer's saved home: {home}.
 
@@ -138,7 +140,7 @@ def _emergency(message, state, today, ui):
 
 
 _HOWWHEN = re.compile(r"\b(kab|kaise|kyun|kyu|how|when|why)\b|\u0915\u092c|\u0915\u0948\u0938\u0947|\u0915\u094d\u092f\u094b\u0902", re.I)
-_ASK_SERVICE = re.compile(r"(?:\b(do you have|do you offer|which (urban company )?service|who can|who should|any (one|body)|can i get|looking for|i need an?|i want an?|find me|book|call a|get me an?)\b|chahiye|chahie|milega|mil jayega|kaun sa|kon sa|kahan se|चाहिए|चाहिये|मिलेगा|कौन सा|कौन सी)", re.I)
+_ASK_SERVICE = re.compile(r"(?:\b(do you do|do you provide|does urban company|can someone|someone to|anyone to|assemble|assembly|do you (also )?(have|offer|do)|do you have|do you offer|which (urban company )?service|who can|who should|any (one|body)|can i get|looking for|i need an?|i want an?|find me|book|call a|get me an?)\b|chahiye|chahie|milega|mil jayega|kaun sa|kon sa|kahan se|चाहिए|चाहिये|मिलेगा|कौन सा|कौन सी)", re.I)
 _PLAN_WORDS = re.compile(r"\b(plan|schedule|due|maintain|maintenance|remind|reminder|calendar|upkeep)\b", re.I)
 
 

@@ -7,3 +7,8 @@ node_modules/
 research/apps/
 research/icon*.html
 research/audio/
+research/uc/*.xml
+research/uc/all_urls.txt
+research/uc/cities.json
+research/uc/sitemap.xml
+research/icon_*.html

@@ -1,0 +1,64 @@
+"""Several units of one appliance, the city list, and the wider Urban Company service catalogue."""
+import json
+import sys
+import unittest
+from datetime import date
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from homecue import kb, tools  # noqa: E402
+
+TODAY = date(2026, 12, 2)
+
+
+class Units(unittest.TestCase):
+    def test_two_acs_with_rooms_share_cards_when_due_together(self):
+        p = {"items": [{"id": "ac", "last_serviced": "2026-03", "room": "Bedroom"}, {"id": "ac", "last_serviced": "2026-03", "room": "Hall"}]}
+        plan = tools.build_care_plan(p, TODAY)
+        svc = [i for i in plan["items"] if i["task_id"] == "ac_service"]
+        self.assertEqual(len(svc), 1)
+        self.assertEqual(svc[0]["item"], "Air conditioner (Bedroom, Hall)")
+        self.assertEqual(svc[0]["units"], [0, 1])
+
+    def test_a_unit_with_no_record_makes_the_shared_card_worth_doing(self):
+        p = {"items": [{"id": "ac", "last_serviced": "2026-03"}, {"id": "ac", "last_serviced": None}]}
+        svc = [i for i in tools.build_care_plan(p, TODAY)["items"] if i["task_id"] == "ac_service"][0]
+        self.assertEqual(svc["status"], "no_record")
+        self.assertEqual(svc["item"], "Air conditioner ×2")
+
+    def test_profile_keeps_duplicates_and_cleans_rooms(self):
+        c = tools.clean_profile({"items": [{"id": "ac", "room": "  Bed   room "}, {"id": "ac"}, {"id": "nonsense"}]})
+        self.assertEqual([i["id"] for i in c["items"]], ["ac", "ac"])
+        self.assertEqual(c["items"][0]["room"], "Bed room")
+
+
+class Catalogue(unittest.TestCase):
+    def test_cities(self):
+        c = kb._load("cities.json")
+        names = [x["name"] for x in c["major"] + c["other"]]
+        self.assertGreater(len(names), 150)
+        self.assertEqual(len(names), len(set(names)))
+        for n in ("Delhi NCR", "Mumbai", "Bengaluru", "Hyderabad", "Kolkata", "Chennai", "Pune", "Jaipur", "Surat", "Coimbatore"):
+            self.assertIn(n, names)
+        for n in ("Dubai", "Singapore", "Riyadh"):
+            self.assertNotIn(n, names)
+
+    def test_services_are_urban_company_pages_and_exclude_insta_help(self):
+        for sid, s in kb.services().items():
+            self.assertTrue(s["url"].startswith("https://www.urbancompany.com/"), sid)
+            self.assertNotRegex((sid + s["name"]).lower(), r"insta[ _]?help")
+            self.assertNotIn("maid", (sid + s["name"]).lower())
+
+    def test_new_services_are_found(self):
+        for q, sid in [("I want a salon at home", "salon_women"), ("massage for men", "massage_men"), ("mixer grinder repair", "mixer_grinder"),
+                       ("smart lock for my door", "smart_locks"), ("wall panels", "wall_makeover"), ("handyman", "handyman"), ("pet grooming", "pet_care")]:
+            self.assertEqual(tools.find_service(q)["service"]["id"], sid, q)
+
+    def test_native_facts_come_from_the_page(self):
+        r = tools.find_service("native water purifier models")
+        self.assertGreaterEqual(len(r["facts"]), 7)
+        self.assertTrue(all("details" in f for f in r["facts"]))
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=1)
