@@ -62,3 +62,31 @@ class Catalogue(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=1)
+
+
+class NextThreeMonths(unittest.TestCase):
+    def test_at_most_three_and_a_mix(self):
+        for m in range(1, 13):
+            plan = tools.build_care_plan({"items": [{"id": i, "last_serviced": None} for i in ("ac", "geyser", "ro", "air_cooler", "gas_stove", "sofa", "water_tank")]}, date(2027, m, 4))
+            soon = plan["soon"]
+            self.assertLessEqual(len(soon), 3)
+            self.assertLessEqual(sum(1 for i in soon if i["status"] == "season" and i["kind"] == "pro"), 2)
+
+    def test_a_customer_who_just_serviced_their_only_appliance_still_sees_cues(self):
+        plan = tools.build_care_plan({"items": [{"id": "ac", "last_serviced": "2026-12"}]}, date(2026, 12, 4))
+        services = {(i["service"] or {}).get("id") for i in plan["soon"]}
+        self.assertTrue({"painting", "electrician"} & services)   # something that points to another Urban Company service
+        self.assertEqual(plan["summary"]["due_now"], 0)
+
+    def test_unknown_dates_are_not_counted_as_due(self):
+        plan = tools.build_care_plan({"items": [{"id": i, "last_serviced": None} for i in ("ac", "geyser", "ro", "washing_machine", "refrigerator")]}, date(2026, 12, 4))
+        self.assertEqual(plan["summary"]["due_now"], 0)
+        self.assertGreater(plan["summary"]["unknown"], 5)
+
+    def test_plumber_check_and_new_items_exist_and_are_translated(self):
+        ids = {t["id"] for spec in kb.maintenance()["items"].values() for t in spec["tasks"]} | {t["id"] for k, spec in kb.maintenance()["basics"].items() if not k.startswith("_") for t in spec["tasks"]}
+        for tid in ("plumbing_pro", "cooler_service", "stove_service", "sofa_clean"):
+            self.assertIn(tid, ids)
+        tr = kb._load("i18n.json")["hi"]["tasks"]
+        for tid in ids | {"cue_" + c["id"] for c in kb._load("seasons.json")["cues"]}:
+            self.assertIn(tid, tr, tid)

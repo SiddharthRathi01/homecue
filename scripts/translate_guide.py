@@ -16,6 +16,7 @@ maint = json.loads((ROOT / "data" / "maintenance.json").read_text(encoding="utf-
 tasks = []
 for spec in list(maint["items"].values()) + [v for k, v in maint["basics"].items() if not k.startswith("_")]:
     tasks += spec["tasks"]
+tasks += [dict(c, id="cue_" + c["id"]) for c in json.loads((ROOT / "data" / "seasons.json").read_text(encoding="utf-8"))["cues"]]
 
 LANG = {
     "hi": "Hindi in Devanagari script, simple everyday spoken Hindi that an urban Indian household uses (keep common English words such as AC, MCB, RO, TV, Urban Company in the way people say them; write other English nouns in Devanagari)",

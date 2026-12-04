@@ -215,6 +215,77 @@ def _occurrences(task, last_iso, today, horizon_end):
     return out
 
 
+def _months_since(last_iso, today):
+    d = parse_month(last_iso)
+    return None if not d else (today.year - d.year) * 12 + (today.month - d.month)
+
+
+_CUE_ICON = {"electrician": "electrical", "plumbing": "plumbing", "pest_control": "pest", "home_cleaning": "cleaning", "painting": "walls"}
+
+
+def next_90(prof, items, today, window_days=105, cap=3):
+    """The short list for the next three months: what is known to be due, then seasonal cues for what the home has, then jobs whose last
+    date is not known. At most `cap`, each with a plain reason. Same shape as a plan item."""
+    from datetime import timedelta
+    end = today + timedelta(days=window_days)
+    in_window = {(today + timedelta(days=k)).month for k in range(0, window_days + 1, 7)} | {end.month}
+    have = {}
+    for u in prof["items"]:
+        have.setdefault(u["id"], []).append(u)
+    labels = {i["id"]: i["label"] for i in kb.item_catalog()}
+    tiers = []
+    for i in items:
+        if date.fromisoformat(i["due"]) > end:
+            continue
+        tier = 0 if (i["status"] == "overdue" and i["kind"] == "pro") else 1 if i["status"] == "scheduled" else 4
+        tiers.append((tier, i["due"], i))
+    for c in kb._load("seasons.json")["cues"]:
+        if not (set(c["months"]) & in_window):
+            continue
+        units = have.get(c["applies"], []) if c["applies"] != "always" else []
+        if c["applies"] != "always":
+            if not units:
+                continue
+            n = c.get("skip_if_serviced_within_months") or 0
+            if n and all((_months_since(u.get("last_serviced"), today) is not None and _months_since(u.get("last_serviced"), today) < n) for u in units):
+                continue
+        now_in = today.month in c["months"]
+        month = next((m for m in c["months"] if m in in_window), c["months"][0])
+        year = today.year if (month >= today.month or now_in) else today.year + 1
+        due = today if now_in else date(year, month, 10)
+        key = c["applies"] if c["applies"] != "always" else _CUE_ICON.get(c.get("service") or "", "cleaning")
+        item = {"id": "cue_" + c["id"], "task_id": "cue_" + c["id"], "item_id": key, "units": [], "item": labels.get(c["applies"], "Your home"), "title": c["title"], "detail": c["detail"],
+                "kind": c["kind"], "due": due.isoformat(), "month": c["when"], "status": "season", "basis": c["basis"],
+                "service": resolve_service(c["service"], prof.get("city")) if c.get("service") else None, "every_months": None}
+        tiers.append((2 if now_in else 3, due.isoformat(), item))
+    tiers.sort(key=lambda t: (t[0], t[1]))
+    out, seen, later, paid_cues = [], set(), [], 0
+
+    def take(i):
+        k = ((i["service"] or {}).get("id"), i["kind"], i["item_id"] if not i["service"] else None)
+        if k in seen:
+            return False
+        seen.add(k)
+        out.append(i)
+        return True
+
+    for _, _, i in tiers:   # at most two seasonal cues that point to a paid service, so the list is a mix and never a sales list
+        if len(out) >= cap:
+            break
+        if i["status"] == "season" and i["kind"] == "pro":
+            if paid_cues >= 2:
+                later.append(i)
+                continue
+            if take(i):
+                paid_cues += 1
+        else:
+            take(i)
+    for i in later:
+        if len(out) < cap:
+            take(i)
+    return out
+
+
 def build_care_plan(profile, today=None, horizon_months=12):
     """Tool 2: a dated care plan from the care guide. Fixed rules, no AI, so the dates cannot be invented.
     Units of the same appliance that are due in the same month share one card (for example "Air conditioner (Bedroom, Hall)")."""
@@ -239,12 +310,15 @@ def build_care_plan(profile, today=None, horizon_months=12):
         items.append({
             "id": f"{task['id']}_{due.strftime('%Y%m')}", "task_id": task["id"], "item_id": g["key"], "units": g["units"], "item": text, "title": task["title"],
             "detail": task["detail"], "kind": task["kind"], "due": due.isoformat(), "month": due.strftime("%b %Y"),
-            "status": status, "basis": task["basis"], "service": svc,
+            "status": status, "basis": task["basis"], "service": svc, "every_months": task.get("every_months"),
         })
     items.sort(key=lambda x: (x["due"], 0 if x["kind"] == "pro" else 1, x["title"]))
     pro = [i for i in items if i["kind"] == "pro"]
-    return {"profile": prof, "today": today.isoformat(), "items": items,
+    soon = next_90(prof, items, today)
+    return {"profile": prof, "today": today.isoformat(), "items": items, "soon": soon,
             "summary": {"total": len(items), "pro_jobs": len(pro), "diy": len(items) - len(pro),
+                        "due_now": sum(1 for i in items if i["status"] == "overdue" and i["kind"] == "pro"),
+                        "unknown": sum(1 for i in items if i["status"] == "no_record" and i["kind"] == "pro"), "soon": len(soon),
                         "overdue_or_no_record": sum(1 for i in items if i["status"] in ("overdue", "no_record") and i["kind"] == "pro")}}
 
 
@@ -252,7 +326,7 @@ def plan_digest(plan, limit=8):
     """A short version of the plan for the AI model to talk about (the full plan goes to the screen)."""
     pro_first = sorted(plan["items"], key=lambda x: (x["due"], 0 if x["kind"] == "pro" else 1))[:limit]
     return {"total_items": plan["summary"]["total"], "pro_jobs": plan["summary"]["pro_jobs"],
-            "next": [{"when": i["month"], "what": i["title"], "item": i["item"], "kind": i["kind"], "status": i["status"],
+            "next": [{"when": i["month"], "what": i["title"], "item": i["item"], "kind": i["kind"], "status": {"no_record": "date not known", "scheduled": "scheduled", "overdue": "overdue"}.get(i["status"], i["status"]),
                       "service": (i["service"] or {}).get("name"), "url": (i["service"] or {}).get("url")} for i in pro_first]}
 
 

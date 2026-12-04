@@ -81,11 +81,10 @@ def localize_plan(plan, lang):
     if lang != "hi" or not plan:
         return plan
     tasks = _tr()["hi"]["tasks"]
-    items = []
-    for i in plan["items"]:
+    def tr(i):
         t = tasks.get(i["task_id"])
-        items.append(dict(i, title=t["title"], detail=t["detail"], basis=t["basis"]) if t else i)
-    return dict(plan, items=items)
+        return dict(i, title=t["title"], detail=t["detail"], basis=t["basis"]) if t else i
+    return dict(plan, items=[tr(i) for i in plan["items"]], soon=[tr(i) for i in plan.get("soon", [])])
 
 
 def localize_ui(ui, lang):

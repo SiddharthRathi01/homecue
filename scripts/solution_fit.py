@@ -23,8 +23,8 @@ for who, first, item, need, svc, typed in P:
     prof = {"items": [{"id": item, "last_serviced": ANCHOR.strftime("%Y-%m")}] if item else [], "city": "Pune"}
     plan = tools.build_care_plan(prof, ANCHOR)
     pro = [i for i in plan["items"] if i["kind"] == "pro" and i.get("service")]
-    within = [i for i in pro if date.fromisoformat(i["due"]) <= ANCHOR + timedelta(days=90)]
-    pro_ids_90 = {i["service"]["id"] for i in within}
+    within = [i for i in pro if date.fromisoformat(i["due"]) <= ANCHOR + timedelta(days=90) and i["status"] != "no_record"]
+    pro_ids_90 = {i["service"]["id"] for i in plan["soon"] if i.get("service")} | {i["service"]["id"] for i in within}
     pro_ids_all = {i["service"]["id"] for i in pro}
     r = agent.lookup(typed, prof, ANCHOR)
     d = r["ui"].get("diagnosis") or {}
@@ -42,5 +42,5 @@ plan = tools.build_care_plan(usual, ANCHOR)
 pro = [i for i in plan["items"] if i["kind"] == "pro"]
 w90 = [i for i in pro if date.fromisoformat(i["due"]) <= ANCHOR + timedelta(days=90)]
 print()
-print(f"A home with the usual five and no records: {len(pro)} professional jobs in 12 months, {len(w90)} of them in the first 90 days, {sum(1 for i in pro if i['status'] == 'no_record')} marked 'no record: worth doing'.")
+print(f"A home with the usual five and no records: {len(pro)} professional jobs in 12 months, {len(w90)} of them in the first 90 days, {sum(1 for i in pro if i['status'] == 'no_record')} with the date not known (shown neutrally, not as overdue).")
 print("Those in the first 90 days:", [(i['title'], i['month'], i['status']) for i in w90])

@@ -459,3 +459,12 @@ button { font-family: inherit; }
 @media (min-width: 900px) { .tile .ti .pic { width: 86px; height: 86px; } .sym .pic { width: 54px; height: 54px; } .sym span { height: 84px; } .cs-img .pic.big { width: 88px; height: 88px; } }
 
 .norepeat .diag { animation: none; }
+
+/* the next 3 months, neutral status chips, and the offer after a booking */
+.soon { display: flex; flex-direction: column; gap: 8px; }
+.due.no_record, .due.season { background: #EEEFF2; color: #444; }
+.ht-st.unk { background: #EEEFF2; color: #444; }
+.stars { display: flex; gap: 6px; } .stars button { background: none; border: 0; font-size: 34px; line-height: 1; color: #D3D3D8; cursor: pointer; padding: 2px; }
+.stars button.on { color: #F5B301; }
+.offer-card { display: flex; gap: 12px; align-items: center; background: #F5F5F5; border-radius: 12px; padding: 12px; font-size: 14.5px; }
+.offer-card .rb-ic { flex: none; background: #fff; }

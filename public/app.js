@@ -6,7 +6,7 @@
   const TOOL_LABEL = { save_home_profile: 'Home profile', build_care_plan: 'Plan builder', diagnose_problem: 'Problem helper', find_service: 'Service matcher', create_reminders: 'Calendar file' };
   const URG = { now: 'Act now', soon: 'Soon', can_wait: 'Can wait' };
   const STATUS = { overdue: 'Due now', no_record: 'No record: worth doing', scheduled: 'Scheduled' };
-  const PIC = { ac: 'p-ac', geyser: 'p-geyser', ro: 'p-ro', washing_machine: 'p-washer', refrigerator: 'p-fridge', chimney: 'p-chimney', water_tank: 'p-tank', walls: 'p-roller', electrical: 'p-spark', plumbing: 'p-tap', pest: 'p-bug', cleaning: 'p-spray' };
+  const PIC = { ac: 'p-ac', geyser: 'p-geyser', ro: 'p-ro', washing_machine: 'p-washer', refrigerator: 'p-fridge', chimney: 'p-chimney', water_tank: 'p-tank', walls: 'p-roller', air_cooler: 'p-cooler', gas_stove: 'p-stove', sofa: 'p-sofa', electrical: 'p-spark', plumbing: 'p-tap', pest: 'p-bug', cleaning: 'p-spray' };
   const icon = id => `<svg class="pic"><use href="#${PIC[id] || 'p-spray'}"/></svg>`;
   const wide = () => window.matchMedia('(min-width: 900px)').matches;
   const ymNow = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
@@ -94,20 +94,17 @@
     try { S.plan = await api('/api/plan', { profile: S.profile, lang: planLang() }); save(); } catch (e) { toast('Could not update the plan. Please check your connection.'); }
     updateBadge(); refreshBooking();
   }
+  const dueNow = () => (S.plan && S.plan.summary ? S.plan.summary.due_now : 0);
   function updateBadge() {
-    const items = S.plan ? S.plan.items : [];
-    const due = items.filter(i => i.kind === 'pro' && (i.status === 'overdue' || i.status === 'no_record'));
-    const n = due.length;
+    const n = dueNow();
     const bd = $('#planCount'); bd.hidden = !n; bd.textContent = n;
     const f = $('#fabBadge'); f.hidden = !n; f.textContent = n;
-    if (S.profile.items.length && items.length) {
-    }
     renderBrief();
   }
   function renderBrief() {
-    const box = $('#brief'); const items = S.plan ? S.plan.items.filter(i => i.kind === 'pro').slice(0, 3) : [];
+    const box = $('#brief'); const items = S.plan && S.plan.soon ? S.plan.soon.slice(0, 3) : [];
     if (!S.profile.items.length || !items.length) { box.hidden = true; return; }
-    box.innerHTML = '<h3>Coming up for your home</h3>' + items.map(i => `<div class="brief-row"><span class="bi">${icon(i.item_id)}</span><span>${esc(i.title)}<small>${esc(i.month)} \u00b7 ${esc(i.item)}</small></span></div>`).join('')
+    box.innerHTML = '<h3>Coming up for your home</h3>' + items.map(i => `<div class="brief-row"><span class="bi">${icon(i.item_id)}</span><span>${esc(i.title)}<small>${esc(i.month)}${i.item && i.item !== 'Your home' ? ' \u00b7 ' + esc(i.item) : ''}</small></span></div>`).join('')
       + '<button class="btn sm" type="button" data-go-plan>See my full plan</button>';
     $('[data-go-plan]', box).addEventListener('click', () => showTab('plan'));
     refreshIntro();
@@ -117,12 +114,20 @@
     $('#planEmpty').hidden = !!(S.profile.items.length); $('#planBody').hidden = !S.profile.items.length || !has;
     if (!S.profile.items.length || !has) return;
     const sm = S.plan.summary;
-    $('#stDue').textContent = sm.overdue_or_no_record; $('#stPro').textContent = sm.pro_jobs; $('#stDiy').textContent = sm.diy;
+    $('#stDue').textContent = sm.due_now; $('#stPro').textContent = sm.soon; $('#stDiy').textContent = sm.unknown;
+    const soon = S.plan.soon || []; $('#soonBox').hidden = !soon.length; $('#soonList').innerHTML = soon.map(taskCard).join(''); $('#addRest').hidden = S.profile.items.length > 2;
     $$('.segbtn').forEach(b => b.classList.toggle('on', b.dataset.filter === S.filter));
     const items = S.plan.items.filter(i => S.filter === 'all' || i.kind === S.filter);
     const groups = {}; items.forEach(i => { (groups[i.month] = groups[i.month] || []).push(i); });
     $('#planList').innerHTML = Object.keys(groups).map(m => `<div class="month"><h3>${esc(m)}</h3><div class="tasks">${groups[m].map(taskCard).join('')}</div></div>`).join('') || '<p class="muted">Nothing in this view.</p>';
-    $$('#planList [data-ics]').forEach(b => b.addEventListener('click', () => { const it = S.plan.items.find(x => x.id === b.dataset.ics); if (it) downloadICS([it], 'homecue-' + it.task_id + '.ics'); }));
+    $$('#planList [data-ics], #soonList [data-ics]').forEach(b => b.addEventListener('click', () => { const it = [...S.plan.items, ...(S.plan.soon || [])].find(x => x.id === b.dataset.ics); if (it) downloadICS([it], 'homecue-' + it.task_id + '.ics'); }));
+  }
+  const everyText = n => ({ 2: 'every 2 months', 3: 'every 3 months', 6: 'every 6 months', 12: 'every year', 24: 'every 2 years', 60: 'every 5 years' }[n] || (n ? `every ${n} months` : ''));
+  function statusChip(i) {
+    if (i.status === 'overdue') return '<span class="due overdue">Due now</span>';
+    if (i.status === 'no_record') return `<span class="due no_record">Typical: ${esc(everyText(i.every_months))}</span>`;
+    if (i.status === 'season') return `<span class="due season">${esc(i.month)}</span>`;
+    return '';
   }
   function gcalUrl(i) {
     const d = i.due.replace(/-/g, ''); const e = new Date(i.due + 'T00:00:00'); e.setDate(e.getDate() + 1);
@@ -133,13 +138,13 @@
   function taskCard(i) {
     const svc = i.service ? `<a class="btn primary" href="${esc(i.service.url)}" target="_blank" rel="noopener noreferrer">See it on Urban Company &#8599;</a>` : '';
     const note = i.service && i.service.note ? `<p class="why">${esc(i.service.note)}</p>` : '';
-    const due = i.status === 'scheduled' ? '' : `<span class="due ${esc(i.status)}">${esc(STATUS[i.status] || i.status)}</span>`;
     const cal = `<details class="calmenu"><summary class="btn">Add to calendar</summary><div class="calpop"><a href="${esc(gcalUrl(i))}" target="_blank" rel="noopener noreferrer">Google Calendar<small>Opens it ready to save</small></a><button type="button" data-ics="${esc(i.id)}">Apple or Outlook<small>Saves a small calendar file</small></button></div></details>`;
+    const date = i.status === 'no_record' ? '<button class="btn" type="button" data-open-hc="home">I know when it was done</button>' : '';
     return `<article class="task ${i.kind}"><span class="tk-ic">${icon(i.item_id)}</span><div class="tk-body">
-      <div class="tk-top"><h4>${esc(i.title)}</h4>${due}</div>
+      <div class="tk-top"><h4>${esc(i.title)}</h4>${statusChip(i)}</div>
       <p class="tk-sub"><span>${esc(i.item)}</span><span class="who ${i.kind}">${i.kind === 'pro' ? 'Professional' : 'Do it yourself'}</span></p>
       <details><summary>What and why</summary><p>${esc(i.detail)}</p><p class="why">Why: ${esc(i.basis)}</p>${note}</details>
-      <div class="actions">${svc}${cal}</div></div></article>`;
+      <div class="actions">${svc}${cal}${date}</div></div></article>`;
   }
   $$('.segbtn').forEach(b => b.addEventListener('click', () => { S.filter = b.dataset.filter; save(); renderPlan(); }));
   $('#icsAll').addEventListener('click', () => downloadICS(S.plan ? S.plan.items : [], 'homecue-reminders.ics'));
@@ -148,14 +153,14 @@
   function unitState(idx) {
     const its = (S.plan ? S.plan.items : []).filter(i => i.kind === 'pro' && (i.units || []).includes(idx));
     if (!its.length) return { cls: '', text: 'On track' };
-    const u = its.find(i => i.status === 'overdue' || i.status === 'no_record');
-    if (u) return u.status === 'overdue' ? { cls: 'now', text: 'Due now' } : { cls: 'warn', text: 'Worth doing now' };
+    if (its.some(i => i.status === 'overdue')) return { cls: 'now', text: 'Due now' };
+    if (its.some(i => i.status === 'no_record')) return { cls: 'unk', text: 'Date not known' };
     return { cls: '', text: 'Next service ' + its[0].month };
   }
   function renderHome() {
     const max = ymNow(); const its = S.profile.items; const st = its.map((u, i) => unitState(i));
-    const need = st.filter(x => x.cls).length;
-    $('#homeSummary').innerHTML = its.length ? `<span class="dot ${need ? 'warn' : 'ok'}"></span>${its.length} item${its.length > 1 ? 's' : ''} at home &middot; ${need ? need + ' need' + (need > 1 ? '' : 's') + ' a look' : 'everything is on track'}` : 'Nothing added yet. Tap the button below to add what your home has.';
+    const need = st.filter(x => x.cls === 'now').length;
+    $('#homeSummary').innerHTML = its.length ? `<span class="dot ${need ? 'warn' : 'ok'}"></span>${its.length} item${its.length > 1 ? 's' : ''} at home &middot; ${need ? need + ' due now' : 'nothing is due now'}` : 'Nothing added yet. Tap the button below to add what your home has.';
     $('#homeList').innerHTML = its.map((u, i) => `<div class="ucard"><span class="ht-ic">${icon(u.id)}</span><div><b>${esc(labelOf(u.id))}</b>${u.room ? `<small>${esc(u.room)}</small>` : ''}<div class="st"><span class="ht-st ${st[i].cls}">${esc(st[i].text)}</span></div></div>
       <label>Last serviced<input type="month" max="${max}" value="${esc(u.last_serviced || '')}" data-lsx="${i}"></label><button class="rm" data-rmx="${i}" aria-label="Remove ${esc(labelOf(u.id))}">&times;</button></div>`).join('');
     $('#homeMeta').textContent = (S.profile.city ? 'City: ' + S.profile.city : '') + (S.profile.home_type ? ' \u00b7 ' + S.profile.home_type : '');
@@ -388,14 +393,18 @@
     box.classList.toggle('done', has);
     const next = S.plan ? S.plan.items.find(i => i.item_id === 'ac' && i.kind === 'pro') : null;
     $('#rbLine').textContent = has ? `Added to HomeCue.${next ? ' Next AC service: ' + next.month + '.' : ''}` : "Happy with it? HomeCue can remind you before the next service, so you don't have to remember.";
-    $('#rbBtn').textContent = has ? 'View plan' : 'Remind me';
+    $('#rbBtn').textContent = has ? 'View plan' : 'Rate your service';
   }
-  $('#rbBtn').addEventListener('click', async () => {
-    if (!S.profile.items.some(i => i.id === 'ac')) {
-      S.profile.items.push({ id: 'ac', last_serviced: ymNow() }); S.profile.city = S.profile.city || 'Pune';
-      save(); await refreshPlan(); refreshIntro(); toast('Added. HomeCue will remind you before the next AC service.');
-    }
-    openHC('plan');
+  let stars = 0;
+  const openOffer = () => { $('#offer').hidden = false; };
+  const closeOffer = () => { $('#offer').hidden = true; };
+  $('#rbBtn').addEventListener('click', () => { if (S.profile.items.some(i => i.id === 'ac')) openHC('plan'); else openOffer(); });
+  $('#closeOffer').addEventListener('click', closeOffer); $('#offerNo').addEventListener('click', closeOffer);
+  $('#offer').addEventListener('click', e => { if (e.target.id === 'offer') closeOffer(); });
+  $$('#stars [data-star]').forEach(b => b.addEventListener('click', () => { stars = +b.dataset.star; $$('#stars [data-star]').forEach(x => x.classList.toggle('on', +x.dataset.star <= stars)); }));
+  $('#offerYes').addEventListener('click', async () => {
+    S.profile.items.push({ id: 'ac', last_serviced: ymNow(), room: null }); S.profile.city = S.profile.city || 'Pune';
+    save(); closeOffer(); await refreshPlan(); refreshIntro(); openHC('plan'); toast('Done. Here is what is coming up in the next 3 months.');
   });
 
   // ------------------------------------------------------------ the teaser bubble beside the round button
@@ -404,7 +413,7 @@
     'Leaking tap? Tell me what you see', 'What does your home need next?', '\u092c\u094b\u0932\u0915\u0930 \u092d\u0940 \u092a\u0942\u091b \u0938\u0915\u0924\u0947 \u0939\u0948\u0902', 'Ask me, in English or Hindi'];
   const tipOrder = TIPS.map((t, i) => [Math.random(), i]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
   function tipLine() {
-    const n = S.plan ? S.plan.items.filter(i => i.kind === 'pro' && (i.status === 'overdue' || i.status === 'no_record')).length : 0;
+    const n = dueNow();
     if (n && tipShown === 0) { tipShown++; return `${n} job${n > 1 ? 's' : ''} for your home. Take a look`; }
     return TIPS[tipOrder[(tipShown++) % TIPS.length]];
   }

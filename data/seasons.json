@@ -1,0 +1,179 @@
+{
+  "_about": "Seasonal cues for the 'next 90 days' list. Each one is shown only in the months listed, only if the home has the item (or applies to every home), and only if the item was not serviced recently. Each has a plain reason; none claims a deadline. At most 3 cues are shown at a time.",
+  "cues": [
+    {
+      "id": "winter_geyser",
+      "months": [
+        11,
+        12,
+        1,
+        2
+      ],
+      "applies": "geyser",
+      "skip_if_serviced_within_months": 9,
+      "kind": "pro",
+      "service": "geyser",
+      "title": "Check the geyser while it works hardest",
+      "detail": "Remove scale, check the heating element and the safety valve before the coldest weeks.",
+      "basis": "A yearly descale and safety-valve check is typical manufacturer advice, especially with hard water, and a geyser is used most in winter.",
+      "when": "Winter"
+    },
+    {
+      "id": "pre_summer_ac",
+      "months": [
+        1,
+        2,
+        3
+      ],
+      "applies": "ac",
+      "skip_if_serviced_within_months": 6,
+      "kind": "pro",
+      "service": "ac",
+      "title": "Get the AC serviced before summer",
+      "detail": "A service before the cooling season clears the coils and filters so it cools well and uses less power.",
+      "basis": "Manufacturers advise at least one service a year before the cooling season.",
+      "when": "Before summer"
+    },
+    {
+      "id": "pre_summer_cooler",
+      "months": [
+        2,
+        3
+      ],
+      "applies": "air_cooler",
+      "skip_if_serviced_within_months": 6,
+      "kind": "diy",
+      "service": null,
+      "title": "Clean the cooler tank and pads",
+      "detail": "Unplug it, wash the tank, rinse or replace the pads and dust the fan, so it does not smell or cool weakly.",
+      "basis": "Pads and tanks collect dust and scale over a season; cleaning at the start of the season is standard care.",
+      "when": "Before summer"
+    },
+    {
+      "id": "pre_summer_fans",
+      "months": [
+        2,
+        3
+      ],
+      "applies": "always",
+      "skip_if_serviced_within_months": 0,
+      "kind": "diy",
+      "service": null,
+      "title": "Dust the fan blades and grills",
+      "detail": "Wipe the blades and the guards with a damp cloth while the fan is switched off.",
+      "basis": "Dust on blades slows a fan and spreads around the room.",
+      "when": "Before summer"
+    },
+    {
+      "id": "pre_monsoon_electrical",
+      "months": [
+        3,
+        4,
+        5
+      ],
+      "applies": "always",
+      "skip_if_serviced_within_months": 0,
+      "kind": "pro",
+      "service": "electrician",
+      "title": "Electrical safety check before the rains",
+      "detail": "An electrician checks sockets, MCBs, wiring joints and earthing before damp weather arrives.",
+      "basis": "A yearly check of sockets, MCBs and earthing is standard household electrical-safety advice.",
+      "when": "Before the monsoon"
+    },
+    {
+      "id": "pre_monsoon_plumbing",
+      "months": [
+        3,
+        4,
+        5
+      ],
+      "applies": "always",
+      "skip_if_serviced_within_months": 0,
+      "kind": "pro",
+      "service": "plumbing",
+      "title": "Plumber check before the monsoon",
+      "detail": "A plumber checks taps, flush tanks, pipes and water pressure so small leaks are fixed before the rains.",
+      "basis": "Small leaks are cheapest to fix early, and damp weather makes seepage worse.",
+      "when": "Before the monsoon"
+    },
+    {
+      "id": "pre_monsoon_pest",
+      "months": [
+        4,
+        5
+      ],
+      "applies": "always",
+      "skip_if_serviced_within_months": 0,
+      "kind": "pro",
+      "service": "pest_control",
+      "title": "Pest control before the rains",
+      "detail": "A treatment for cockroaches, ants and other pests, best done before humidity rises.",
+      "basis": "Pests surge with humidity; one treatment before the rains is a common routine.",
+      "when": "Before the monsoon"
+    },
+    {
+      "id": "pre_monsoon_tank",
+      "months": [
+        4,
+        5
+      ],
+      "applies": "water_tank",
+      "skip_if_serviced_within_months": 5,
+      "kind": "pro",
+      "service": "water_tank_cleaning",
+      "title": "Clean the water tank",
+      "detail": "Drain, scrub and refill so stored water stays clean.",
+      "basis": "Public health guidance advises cleaning household water tanks about every 6 months.",
+      "when": "Before the monsoon"
+    },
+    {
+      "id": "festive_clean",
+      "months": [
+        8,
+        9,
+        10
+      ],
+      "applies": "always",
+      "skip_if_serviced_within_months": 0,
+      "kind": "pro",
+      "service": "home_cleaning",
+      "title": "Full home deep clean before the festive season",
+      "detail": "Kitchen, bathrooms, floors and balcony cleaned thoroughly before guests arrive.",
+      "basis": "Many households deep-clean once a year, often before the festive season.",
+      "when": "Before festivals"
+    },
+    {
+      "id": "festive_sofa",
+      "months": [
+        8,
+        9,
+        10
+      ],
+      "applies": "sofa",
+      "skip_if_serviced_within_months": 9,
+      "kind": "pro",
+      "service": "sofa_cleaning",
+      "title": "Deep clean the sofa and carpet",
+      "detail": "A professional cleans the upholstery and carpet before guests arrive.",
+      "basis": "Upholstery is commonly deep-cleaned once a year, often before festivals.",
+      "when": "Before festivals"
+    },
+    {
+      "id": "pre_monsoon_paint",
+      "months": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "applies": "always",
+      "skip_if_serviced_within_months": 0,
+      "kind": "pro",
+      "service": "painting",
+      "title": "Plan painting or touch-ups before the rains",
+      "detail": "Fresh paint protects walls from damp and brightens the home.",
+      "basis": "Paint and waterproofing jobs go best in dry weather, so many households do them before the monsoon.",
+      "when": "Dry season"
+    }
+  ]
+}
