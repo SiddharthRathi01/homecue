@@ -6,8 +6,8 @@
   const TOOL_LABEL = { save_home_profile: 'Home profile', build_care_plan: 'Plan builder', diagnose_problem: 'Problem helper', find_service: 'Service matcher', create_reminders: 'Calendar file' };
   const URG = { now: 'Act now', soon: 'Soon', can_wait: 'Can wait' };
   const STATUS = { overdue: 'Due now', no_record: 'No record: worth doing', scheduled: 'Scheduled' };
-  const ICON = { ac: 'i-ac', geyser: 'i-geyser', ro: 'i-ro', washing_machine: 'i-wm', refrigerator: 'i-fridge', chimney: 'i-chimney', water_tank: 'i-tank', walls: 'i-paint', electrical: 'i-elec2', plumbing: 'i-plumb', pest: 'i-pest', cleaning: 'i-clean' };
-  const icon = id => `<svg class="ico"><use href="#${ICON[id] || 'i-hc'}"/></svg>`;
+  const EMOJI = { ac: 'snowflake', geyser: 'hot_springs', ro: 'droplet', washing_machine: 'basket', refrigerator: 'ice', chimney: 'dashing_away', water_tank: 'bucket', walls: 'paintbrush', electrical: 'high_voltage', plumbing: 'potable_water', pest: 'cockroach', cleaning: 'broom' };
+  const icon = id => `<img class="ei" src="/img/${EMOJI[id] || 'sparkles'}.png" alt="" loading="lazy">`;
   const wide = () => window.matchMedia('(min-width: 900px)').matches;
   const ymNow = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
   let catalog = [
@@ -101,9 +101,7 @@
     const bd = $('#planCount'); bd.hidden = !n; bd.textContent = n;
     const f = $('#fabBadge'); f.hidden = !n; f.textContent = n;
     if (S.profile.items.length && items.length) {
-      const next = items.filter(i => i.kind === 'pro')[0];
-      $('#stripText').textContent = n ? `${n} job${n > 1 ? 's' : ''} worth doing now` : 'Your home is on track';
-    } else { $('#stripText').textContent = "New: plan your home's care"; }
+    }
     renderBrief();
   }
   function renderBrief() {
@@ -300,6 +298,7 @@
   }
   $('#composer').addEventListener('submit', e => { e.preventDefault(); send($('#msg').value); });
   $$('#chips .chip, .sym').forEach(c => c.addEventListener('click', () => send(c.dataset.q)));
+  $('#moreSym').addEventListener('click', () => { const open = $('#moreSym').dataset.open !== '1'; $$('.sym.extra').forEach(b => { b.hidden = !open; }); $('#moreSym').dataset.open = open ? '1' : ''; $('#moreSym').textContent = open ? 'Show fewer' : 'See more problems'; });
 
   // ------------------------------------------------------------ language and the mic (speech in, typed answers out)
   let rec = null, listening = false, transcribing = false;

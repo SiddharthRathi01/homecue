@@ -419,3 +419,19 @@ button { font-family: inherit; }
 .msg.bot a.svc { text-decoration: none; }
 .ph-note { font-size: 12.5px; color: #555; }
 @media (max-width: 520px) { .ucard .rm { grid-column: 3; grid-row: 1; } .ucard label { grid-column: 1 / 4; grid-row: 2; } .ucard > div:nth-child(2) { grid-column: 2; grid-row: 1; } }
+
+/* colourful pictures, like Urban Company's own illustrations */
+.ei { width: 44px; height: 44px; object-fit: contain; display: block; }
+.ei.big { width: 66px; height: 66px; }
+.tile .ti .ei { width: 56px; height: 56px; } .sym .ei { width: 38px; height: 38px; } .tk-ic .ei, .ht-ic .ei { width: 32px; height: 32px; } .rb-ic .ei { width: 38px; height: 38px; }
+.iitem .tg .ei { width: 28px; height: 28px; } .brief-row .bi .ei { width: 26px; height: 26px; }
+.sym.extra[hidden] { display: none; }
+.more-btn { grid-column: 1 / -1; justify-self: start; background: none; border: 0; padding: 6px 0; font: 600 13.5px var(--sans); color: #111; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+@media (min-width: 900px) {
+  .wrap { max-width: 1080px; }
+  .tile .ti { height: 120px; } .tile .ti .ei { width: 68px; height: 68px; }
+  .promo { padding: 20px 22px; } .promo-art { width: 60px; height: 60px; border-radius: 14px; } .promo-art .ico { width: 34px; height: 34px; }
+  .card-s { width: 180px; } .cs-img { width: 180px; height: 130px; } .cs-img .ei.big { width: 72px; height: 72px; }
+  .sym .ei { width: 44px; height: 44px; }
+  .uc-h { font-size: 20px; padding-top: 26px; }
+}

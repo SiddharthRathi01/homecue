@@ -1,6 +1,7 @@
 """Local test server: python scripts/dev_server.py  ->  http://localhost:8010  (serves /public and the same API as the live site)."""
 import json
 import mimetypes
+import os
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -25,6 +26,11 @@ class H(BaseHTTPRequestHandler):
         p = self.path.split("?")[0]
         if p.startswith("/api/"):
             return self._json(*api.handle("GET", p, None))
+        if p == "/phone":   # a phone-sized preview of the app for the laptop (local only, never part of the live site)
+            html = (b"<!doctype html><meta charset=utf-8><title>HomeCue on a phone</title><body style='margin:0;background:#E4E4E8;display:grid;place-items:center;min-height:100vh;font-family:Arial'>"
+                    b"<div style='text-align:center'><div style='width:390px;height:844px;border-radius:34px;border:10px solid #111;overflow:hidden;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.25)'>"
+                    b"<iframe src='/' allow='microphone' style='border:0;width:100%;height:100%'></iframe></div><p style='color:#555;font-size:13px'>This is how HomeCue looks on a phone. On a real phone it fills the whole screen.</p></div>")
+            self.send_response(200); self.send_header("Content-Type", "text/html"); self.send_header("Content-Length", str(len(html))); self.end_headers(); self.wfile.write(html); return
         if p == "/__frame":   # test-only: show the app inside a phone-sized frame (width = ?w=390)
             from urllib.parse import parse_qs, urlparse
             q = parse_qs(urlparse(self.path).query); w = int(q.get("w", ["390"])[0]); h = int(q.get("h", ["844"])[0])
@@ -56,4 +62,4 @@ class H(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8010
     print(f"HomeCue dev server on http://localhost:{port}")
-    ThreadingHTTPServer(("127.0.0.1", port), H).serve_forever()
+    ThreadingHTTPServer((os.environ.get("HOMECUE_HOST", "127.0.0.1"), port), H).serve_forever()

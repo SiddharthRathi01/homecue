@@ -1051,6 +1051,166 @@
       "safety": false,
       "call_pro_when": "When you want it done thoroughly in one go, such as before a festival or after a move.",
       "service": "home_cleaning"
+    },
+    {
+      "id": "tv_problem",
+      "item": "tv",
+      "title": "TV not turning on, no picture or no sound",
+      "keywords": [
+        "tv not working",
+        "tv not turning on",
+        "tv not starting",
+        "tv no picture",
+        "tv no sound",
+        "tv black screen",
+        "tv blank screen",
+        "television not working",
+        "tv remote not working",
+        "tv screen lines",
+        "tv screen flickering",
+        "tv won't turn on"
+      ],
+      "causes": [
+        "Power cable or socket problem",
+        "Wrong input source or remote batteries",
+        "Software hang",
+        "Panel or board fault"
+      ],
+      "try_first": [
+        "Check the plug and the socket by trying another device in the same socket",
+        "Press the power button on the TV itself, not the remote",
+        "Put fresh batteries in the remote and check the input source (HDMI or AV)",
+        "Unplug the TV for 5 minutes, then plug it back in to reset it",
+        "Do not open the TV: there is high voltage inside"
+      ],
+      "urgency": "soon",
+      "safety": false,
+      "call_pro_when": "If it still does not turn on, the picture or sound is missing, or you see lines or patches on the screen. A cracked screen cannot be fixed at home.",
+      "service": "tv_repair"
+    },
+    {
+      "id": "gas_stove_burner",
+      "item": "gas stove",
+      "title": "Gas stove burner not lighting or weak flame",
+      "keywords": [
+        "gas stove not lighting",
+        "burner not lighting",
+        "stove not igniting",
+        "stove not lighting",
+        "weak flame",
+        "yellow flame",
+        "gas stove problem",
+        "burner problem",
+        "stove ignition not working",
+        "gas stove spark not working"
+      ],
+      "causes": [
+        "Blocked burner holes",
+        "Wet or badly seated burner cap",
+        "Weak ignition battery or spark",
+        "Low gas in the cylinder"
+      ],
+      "try_first": [
+        "If you can smell gas, stop: leave the area, no switches or flames, and call your gas distributor or 112",
+        "Check that the regulator and the burner knob are on and that the cylinder is not nearly empty",
+        "When the burner is cool, clean the holes with a pin or a stiff brush and dry the burner cap, then seat it properly",
+        "Change the ignition battery if it is an auto-ignite stove"
+      ],
+      "urgency": "soon",
+      "safety": false,
+      "call_pro_when": "If cleaning does not help, the flame stays yellow or weak, or the knob feels loose. Never use a match or lighter if you can smell gas.",
+      "service": "gas_stove"
+    },
+    {
+      "id": "air_cooler",
+      "item": "air cooler",
+      "title": "Air cooler not cooling, leaking or smelling",
+      "keywords": [
+        "air cooler not cooling",
+        "cooler not cooling",
+        "cooler leaking",
+        "cooler pump not working",
+        "cooler smell",
+        "cooler not working",
+        "desert cooler problem"
+      ],
+      "causes": [
+        "Dry or dirty cooling pads",
+        "Low water or a pump that is not running",
+        "Dust on the fan or the grill"
+      ],
+      "try_first": [
+        "Unplug the cooler, then fill the tank and check that the pads are wet all over",
+        "Wash or replace dirty pads and clean the tank to remove smell",
+        "Clean the fan blades and the grill with a soft brush while it is unplugged",
+        "Check that the pump makes a sound and the water pipe is not blocked"
+      ],
+      "urgency": "can_wait",
+      "safety": false,
+      "call_pro_when": "If the pump does not run, the motor makes a burning smell, or it leaks even after the tank is clean.",
+      "service": "air_cooler"
+    },
+    {
+      "id": "mixer_grinder",
+      "item": "mixer grinder",
+      "title": "Mixer grinder not starting or making noise",
+      "keywords": [
+        "mixer not working",
+        "mixer grinder not working",
+        "mixie not working",
+        "mixer jar leaking",
+        "mixer noise",
+        "mixer not starting",
+        "grinder not working",
+        "mixer stopped"
+      ],
+      "causes": [
+        "Jar not locked properly",
+        "Overload cut-off after heavy use",
+        "Worn coupler or motor brushes"
+      ],
+      "try_first": [
+        "Unplug it first. Lock the jar firmly: most mixers will not start otherwise",
+        "If it stopped while running, let it cool for 20 to 30 minutes, then try again with less in the jar",
+        "Check the rubber ring under the jar if it leaks",
+        "Look at the coupler (the part the jar sits on) for wear"
+      ],
+      "urgency": "can_wait",
+      "safety": false,
+      "call_pro_when": "If it hums but does not spin, smells of burning, or sparks.",
+      "service": "mixer_grinder"
+    },
+    {
+      "id": "laptop_problem",
+      "item": "laptop",
+      "title": "Laptop not turning on, not charging or very slow",
+      "keywords": [
+        "laptop not working",
+        "laptop not turning on",
+        "laptop not starting",
+        "laptop not charging",
+        "laptop very slow",
+        "laptop screen problem",
+        "laptop battery problem",
+        "laptop won't turn on"
+      ],
+      "causes": [
+        "Charger or socket problem",
+        "Drained battery",
+        "Too many startup programs or low storage",
+        "Hardware fault"
+      ],
+      "try_first": [
+        "Check the charger, the cable and the socket, and try a different socket",
+        "Hold the power button for 15 seconds, then press it once to start",
+        "Remove USB devices and other accessories, then restart",
+        "For slowness: close extra programs and free up storage",
+        "Do not open the laptop yourself"
+      ],
+      "urgency": "soon",
+      "safety": false,
+      "call_pro_when": "If it still will not start or charge, the screen is damaged, or it gets very hot or smells burnt.",
+      "service": "laptop_repair"
     }
   ]
 }

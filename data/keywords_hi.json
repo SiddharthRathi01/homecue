@@ -396,6 +396,71 @@
       "घर सफाई",
       "सफाई करवानी",
       "डीप क्लीनिंग"
+    ],
+    "tv_problem": [
+      "tv chalu nahi",
+      "tv on nahi",
+      "tv band",
+      "tv nahi chal",
+      "tv screen kali",
+      "tv me awaaz nahi",
+      "tv ki awaaz nahi",
+      "tv picture nahi",
+      "टीवी चालू नहीं",
+      "टीवी नहीं चल",
+      "टीवी में आवाज़ नहीं",
+      "टीवी की स्क्रीन काली",
+      "टीवी खराब",
+      "टीवी में तस्वीर नहीं"
+    ],
+    "gas_stove_burner": [
+      "chulha jal nahi",
+      "gas chulha nahi jal",
+      "burner nahi jal",
+      "chulha nahi jal",
+      "gas stove nahi jal",
+      "flame kam",
+      "चूल्हा नहीं जल",
+      "गैस चूल्हा नहीं जल",
+      "बर्नर नहीं जल",
+      "लौ कमजोर",
+      "लौ पीली",
+      "गैस चूल्हा खराब"
+    ],
+    "air_cooler": [
+      "cooler thanda nahi",
+      "cooler se paani",
+      "cooler kharab",
+      "cooler pump",
+      "cooler chalu nahi",
+      "कूलर ठंडा नहीं",
+      "कूलर से पानी",
+      "कूलर खराब",
+      "कूलर चालू नहीं",
+      "कूलर पंप"
+    ],
+    "mixer_grinder": [
+      "mixer nahi chal",
+      "mixer chalu nahi",
+      "mixer kharab",
+      "mixie nahi chal",
+      "mixer awaaz",
+      "मिक्सर नहीं चल",
+      "मिक्सर चालू नहीं",
+      "मिक्सर खराब",
+      "मिक्सी नहीं चल",
+      "मिक्सर आवाज"
+    ],
+    "laptop_problem": [
+      "laptop chalu nahi",
+      "laptop on nahi",
+      "laptop slow",
+      "laptop charge nahi",
+      "laptop kharab",
+      "लैपटॉप चालू नहीं",
+      "लैपटॉप खराब",
+      "लैपटॉप धीमा",
+      "लैपटॉप चार्ज नहीं"
     ]
   },
   "services": {

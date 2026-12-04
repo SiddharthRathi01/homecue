@@ -18,8 +18,7 @@ for spec in list(maint["items"].values()) + [v for k, v in maint["basics"].items
     tasks += spec["tasks"]
 
 LANG = {
-    "hi": "Hindi in Devanagari script, simple everyday spoken Hindi that an urban Indian household uses (keep common English words such as AC, MCB, RO, geyser, filter, switch, plumber, electrician, Urban Company in the way people say them, written in Devanagari where natural)",
-    "hing": "Hinglish: Hindi written in Roman (English) letters, the way urban Indians type to each other on WhatsApp (for example 'AC ka filter saaf karein'); keep common English words as they are",
+    "hi": "Hindi in Devanagari script, simple everyday spoken Hindi that an urban Indian household uses (keep common English words such as AC, MCB, RO, TV, Urban Company in the way people say them; write other English nouns in Devanagari)",
 }
 
 
@@ -48,8 +47,9 @@ def translate(kind, item, lang):
     raise RuntimeError(f"{kind} {item.get('id')} {lang}: {err}")
 
 
-jobs = [("problem", p["id"], p, l) for p in problems for l in LANG] + [("task", t["id"], t, l) for t in tasks for l in LANG]
-res = {"hi": {"problems": {}, "tasks": {}}, "hing": {"problems": {}, "tasks": {}}}
+EXIST = json.loads((ROOT / "data" / "i18n.json").read_text(encoding="utf-8"))
+jobs = [("problem", p["id"], p, l) for p in problems for l in LANG if p["id"] not in EXIST[l]["problems"]] + [("task", t["id"], t, l) for t in tasks for l in LANG if t["id"] not in EXIST[l]["tasks"]]
+res = EXIST
 total = 0.0
 
 

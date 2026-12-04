@@ -33,6 +33,8 @@ The app opens on a concept Urban Company-style home screen (a mock-up, not conne
 - **The mic.** Tap, speak, and the words are typed into the chat. The browser records a short clip, the server transcribes it with Whisper (Hindi or English) and cleans up obvious slips. Answers are typed, not spoken.
 - **More than one of each.** A home can have two ACs or three fans, each with its own room and last-serviced month. Units due in the same month share one plan card ("Air conditioner (Bedroom, Hall)").
 - **Urban Company information.** 166 cities and towns, 51 verified service pages and the public Native product facts, from Urban Company's public sitemap. See `docs/UC_COVERAGE.md` for what is and is not covered.
+- **Pictures.** The colourful illustrations are Microsoft's Fluent Emoji (3D), MIT licence, in `public/img` with the licence text.
+- **Phone preview.** On the laptop, `/phone` shows the app in a phone-sized frame; `start-homecue-phone.cmd` lets a real phone on the same Wi-Fi open it (the mic needs https, so it works after deploy).
 - **Did that fix it?** After a problem card, "Still not working" gives the next step (a professional), a link, and a plain-text summary of the problem to copy for the booking. Nothing is booked or sent.
 
 Safeguards:
