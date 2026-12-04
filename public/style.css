@@ -435,3 +435,25 @@ button { font-family: inherit; }
   .sym .ei { width: 44px; height: 44px; }
   .uc-h { font-size: 20px; padding-top: 26px; }
 }
+
+/* drawn illustrations */
+.pic { width: 44px; height: 44px; display: block; }
+.pic.big { width: 66px; height: 66px; }
+.tile .ti .pic { width: 58px; height: 58px; } .sym .pic { width: 40px; height: 40px; } .tk-ic .pic, .ht-ic .pic { width: 34px; height: 34px; } .rb-ic .pic { width: 40px; height: 40px; }
+.iitem .tg .pic { width: 30px; height: 30px; } .brief-row .bi .pic { width: 28px; height: 28px; }
+@media (min-width: 900px) { .tile .ti .pic { width: 76px; height: 76px; } .cs-img .pic.big { width: 78px; height: 78px; } .sym .pic { width: 46px; height: 46px; } }
+
+/* native and account */
+.ngrid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 700px) { .ngrid { grid-template-columns: 1fr 1fr; } }
+.ncard { display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: start; border: 1px solid var(--line); border-radius: 12px; padding: 12px; text-decoration: none; color: inherit; }
+.ncard .nt { background: #F5F5F5; border-radius: 10px; height: 64px; display: grid; place-items: center; } .ncard .nt .pic { width: 44px; height: 44px; }
+.ncard b { display: block; font-size: 15px; } .ncard p { font-size: 13px; color: #444; margin: 2px 0 4px; } .ncard .go { font: 600 13px var(--sans); text-decoration: underline; text-underline-offset: 3px; }
+.acc { display: flex; flex-direction: column; gap: 10px; padding-top: 14px; max-width: 720px; }
+.acc-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; flex-wrap: wrap; }
+.acc-row b { display: block; font-size: 15px; } .acc-row small { color: var(--soft); font-size: 12.5px; }
+.acc-row select { font: 15px var(--sans); padding: 9px 10px; border: 1px solid #D0D0D5; border-radius: 8px; background: #fff; max-width: 220px; }
+
+.tile .ti, .sym span, .rb-ic, .cs-img { background: #EEEFF2; }
+.tile .ti .pic { width: 66px; height: 66px; } .sym .pic { width: 46px; height: 46px; } .sym span { height: 66px; } .rb-ic .pic { width: 44px; height: 44px; }
+@media (min-width: 900px) { .tile .ti .pic { width: 86px; height: 86px; } .sym .pic { width: 54px; height: 54px; } .sym span { height: 84px; } .cs-img .pic.big { width: 88px; height: 88px; } }

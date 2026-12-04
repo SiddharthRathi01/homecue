@@ -35,7 +35,7 @@ def handle(method, path, body=None, ip="local"):
         if method == "GET" and path == "/api/health":
             return 200, {"ok": True, "ai_configured": llm.configured(), "model": llm.PRIMARY, "backup_model": llm.FALLBACK, "today": date.today().isoformat()}
         if method == "GET" and path == "/api/catalog":
-            return 200, {"items": [{"id": i["id"], "label": i["label"]} for i in kb.item_catalog()], "cities": kb._load("cities.json")}
+            return 200, {"items": [{"id": i["id"], "label": i["label"]} for i in kb.item_catalog()], "cities": kb._load("cities.json"), "native": kb._load("uc_facts.json")}
         if method == "POST" and path == "/api/plan":
             return 200, lang.localize_plan(tools.build_care_plan(body.get("profile")), body.get("lang") if body.get("lang") in ("hi", "hing") else "en")
         if method == "POST" and path == "/api/lookup":   # the instant, no-AI half of a chat turn

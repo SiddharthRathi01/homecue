@@ -6,8 +6,8 @@
   const TOOL_LABEL = { save_home_profile: 'Home profile', build_care_plan: 'Plan builder', diagnose_problem: 'Problem helper', find_service: 'Service matcher', create_reminders: 'Calendar file' };
   const URG = { now: 'Act now', soon: 'Soon', can_wait: 'Can wait' };
   const STATUS = { overdue: 'Due now', no_record: 'No record: worth doing', scheduled: 'Scheduled' };
-  const EMOJI = { ac: 'snowflake', geyser: 'hot_springs', ro: 'droplet', washing_machine: 'basket', refrigerator: 'ice', chimney: 'dashing_away', water_tank: 'bucket', walls: 'paintbrush', electrical: 'high_voltage', plumbing: 'potable_water', pest: 'cockroach', cleaning: 'broom' };
-  const icon = id => `<img class="ei" src="/img/${EMOJI[id] || 'sparkles'}.png" alt="" loading="lazy">`;
+  const PIC = { ac: 'p-ac', geyser: 'p-geyser', ro: 'p-ro', washing_machine: 'p-washer', refrigerator: 'p-fridge', chimney: 'p-chimney', water_tank: 'p-tank', walls: 'p-roller', electrical: 'p-spark', plumbing: 'p-tap', pest: 'p-bug', cleaning: 'p-spray' };
+  const icon = id => `<svg class="pic"><use href="#${PIC[id] || 'p-spray'}"/></svg>`;
   const wide = () => window.matchMedia('(min-width: 900px)').matches;
   const ymNow = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
   let catalog = [
@@ -408,19 +408,40 @@
     if (n && tipShown === 0) { tipShown++; return `${n} job${n > 1 ? 's' : ''} for your home. Take a look`; }
     return TIPS[tipOrder[(tipShown++) % TIPS.length]];
   }
-  function showTip() { if (!$('#hc').hidden || sessionStorage.getItem('homecue.tipoff')) return; $('#tipText').textContent = tipLine(); $('#fabTip').hidden = false; tipTimers.push(setTimeout(() => { $('#fabTip').hidden = true; }, 6500)); }
-  function startTeaser() { try { if (sessionStorage.getItem('homecue.tipoff')) return; } catch (e) { return; } [2500, 16000, 38000].forEach(t => tipTimers.push(setTimeout(showTip, t))); }
+  function showTip() { if (!$('#hc').hidden || sessionStorage.getItem('homecue.tipoff')) return; $('#tipText').textContent = tipLine(); $('#fabTip').hidden = false; tipTimers.push(setTimeout(() => { $('#fabTip').hidden = true; }, 3600)); }
+  function startTeaser() { try { if (sessionStorage.getItem('homecue.tipoff')) return; } catch (e) { return; } tipTimers.push(setTimeout(function loop() { if (tipShown >= 16) return; showTip(); tipTimers.push(setTimeout(loop, 6000)); }, 2500)); }
   function stopTeaser() { tipTimers.forEach(clearTimeout); tipTimers = []; $('#fabTip').hidden = true; }
   $('#tipGo').addEventListener('click', () => openHC('chat'));
   $('#tipX').addEventListener('click', () => { stopTeaser(); try { sessionStorage.setItem('homecue.tipoff', '1'); } catch (e) { /* ignore */ } });
 
-  fillCities(null);
+  fillCities(null); $('#acCity').innerHTML = $('#city').innerHTML;
+  // ------------------------------------------------------------ Native and Account screens
+  let nativeFacts = null;
+  function showPane(name) {
+    ['ucHome', 'nativeView', 'accountView'].forEach(id => { $('#' + id).hidden = id !== name; });
+    $$('[data-pane]').forEach(b => b.classList.toggle('on', b.dataset.pane === name));
+    window.scrollTo(0, 0); if (name === 'nativeView') renderNative(); if (name === 'accountView') renderAccount();
+  }
+  $$('[data-pane]').forEach(b => b.addEventListener('click', () => showPane(b.dataset.pane)));
+  function renderNative() {
+    if (!nativeFacts) return;
+    const card = (m, pic) => `<a class="ncard" href="${esc(m.url)}" target="_blank" rel="noopener noreferrer"><span class="nt"><svg class="pic"><use href="#${pic}"/></svg></span><span><b>${esc(m.listing_title.replace(/ \| Native.*$/, '').replace(/ — .*$/, ''))}</b><p>${esc(m.description)}</p><span class="go">See it on Urban Company &#8599;</span></span></a>`;
+    $('#nativeRO').innerHTML = nativeFacts.models.map(m => card(m, 'p-ro')).join('');
+    $('#nativeLocks').innerHTML = nativeFacts.smart_locks.map(m => card(m, 'p-lock')).join('');
+  }
+  function renderAccount() {
+    $('#acCity').value = S.profile.city || ''; paintLang();
+    const n = S.profile.items.length; $('#acHome').textContent = n ? `${n} item${n > 1 ? 's' : ''} saved` : 'Nothing added yet';
+  }
+  $('#acCity').addEventListener('change', async () => { S.profile.city = $('#acCity').value || null; save(); if (S.profile.items.length) await refreshPlan(); toast('City saved.'); });
+  $('#acErase').addEventListener('click', () => { try { localStorage.removeItem(LS); } catch (e) { /* ignore */ } location.reload(); });
+
   // ------------------------------------------------------------ boot
   (async function boot() {
     S.messages.forEach(addMsgEl); refreshIntro(); updateBadge(); refreshBooking(); paintLang();
     startTeaser();
     if (location.hash === '#homecue') openHC('chat');
-    try { const c = await api('/api/catalog'); if (c.items && c.items.length) catalog = c.items; if (c.cities) fillCities(c.cities); else fillCities(null); } catch (e) { /* keep built-in list */ }
+    try { const c = await api('/api/catalog'); if (c.items && c.items.length) catalog = c.items; if (c.cities) fillCities(c.cities); else fillCities(null); nativeFacts = c.native || null; $('#acCity').innerHTML = $('#city').innerHTML; renderAccount(); } catch (e) { /* keep built-in list */ }
     if (S.profile.items.length && !S.plan) refreshPlan();
     // Local testing only (never runs on the live site): ?script=[{"profile":{...}},{"send":"..."},{"tab":"plan"}]
     if (['localhost', '127.0.0.1'].includes(location.hostname)) {
@@ -434,6 +455,7 @@
             if (step.close) closeHC();
             if (step.tab) showTab(step.tab);
             if (step.sheet) openSheet();
+            if (step.pane) showPane(step.pane);
             if (step.mic) $('#mic').click();
             if (step.wait) await new Promise(r => setTimeout(r, step.wait));
           }
