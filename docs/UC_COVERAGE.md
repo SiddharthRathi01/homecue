@@ -19,4 +19,4 @@ The services are: home repairs (AC, geyser, fridge, washing machine, microwave, 
 - **Which service runs in which small town.** A page existing for a town does not guarantee every service there.
 - **Insta Help** (excluded on purpose) and **memberships or offers** (the brief forbids HomeCue from offering them).
 - **Service warranty and policy terms.** Not found on a public page we could read reliably, so HomeCue says nothing rather than guess.
-- **Dead or generic pages.** 26 pages listed in the sitemap returned "not found" and 7 had no readable title; they are not linked.
+- **Dead or generic pages.** 26 of the 123 service and Native pages checked returned "not found" and are not linked; 7 live pages have only a generic title, so their names come from their web address.
