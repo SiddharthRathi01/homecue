@@ -457,3 +457,5 @@ button { font-family: inherit; }
 .tile .ti, .sym span, .rb-ic, .cs-img { background: #EEEFF2; }
 .tile .ti .pic { width: 66px; height: 66px; } .sym .pic { width: 46px; height: 46px; } .sym span { height: 66px; } .rb-ic .pic { width: 44px; height: 44px; }
 @media (min-width: 900px) { .tile .ti .pic { width: 86px; height: 86px; } .sym .pic { width: 54px; height: 54px; } .sym span { height: 84px; } .cs-img .pic.big { width: 88px; height: 88px; } }
+
+.norepeat .diag { animation: none; }

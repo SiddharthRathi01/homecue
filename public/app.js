@@ -286,7 +286,7 @@
       const bm = msgFromUI(ui, r.tools_used, r.reply);
       S.messages.push(bm); save(); pend._m = bm;
       $('.slot', pend).innerHTML = md(r.reply);
-      if (!early || (r.lang && r.lang !== earlyLang)) { $('.cards', pend).innerHTML = cardsHTML(bm); wire(pend); }
+      { const c = $('.cards', pend); if (early) c.classList.add('norepeat'); c.innerHTML = cardsHTML(bm); wire(pend); }   // the final card adds the 'Did that fix it?' row
       pend.insertAdjacentHTML('beforeend', toolsRow(bm.tools, Lof(bm)));
       pend.scrollIntoView({ block: 'end', behavior: 'smooth' });
       if (r.mode === 'fallback') toast('The AI is busy right now, so this answer came from the built-in guide.');
@@ -456,6 +456,7 @@
             if (step.tab) showTab(step.tab);
             if (step.sheet) openSheet();
             if (step.pane) showPane(step.pane);
+            if (step.click) { const el = $(step.click); if (el) el.click(); }
             if (step.mic) $('#mic').click();
             if (step.wait) await new Promise(r => setTimeout(r, step.wait));
           }

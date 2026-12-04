@@ -56,6 +56,22 @@ def _facts_for(sid):
     return {}
 
 
+def extract_items(text):
+    """Every appliance named in a sentence ("AC and geyser", "fridge, chimney and a water tank", "एसी और गीजर"), found by their names."""
+    words = [_DEV.get(textnorm.canon(w), w) for w in re.findall(r"[a-z0-9/]+|[\u0900-\u097f]+", str(text).lower())]
+    low = " " + " ".join(words) + " "
+    return [it["id"] for it in kb.item_catalog() if any(f" {a} " in low for a in it["aliases"])]
+
+
+def diagnose_for(pid, profile=None, city=None):
+    """The full problem card for a problem the matcher has already chosen."""
+    p = next((q for q in kb.problems() if q["id"] == pid), None)
+    if not p:
+        return None
+    r = diagnose_problem(p["keywords"][0], None, profile, city)
+    return r if r.get("problem_id") == pid else None
+
+
 def find_service(query, city=None):
     """Tool 4: which Urban Company service page fits this need? Matches a service id, its synonyms, or a known home
     problem. Never invents a link; if nothing fits it returns the public all-services page."""

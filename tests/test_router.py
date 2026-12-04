@@ -38,7 +38,9 @@ class FastPath(unittest.TestCase):
 
     def test_the_ai_decides_when_it_is_not_obvious(self):
         self.assertIsNone(route("Hello"))
-        self.assertIsNone(route("I have an AC and a geyser in my flat in Pune"))   # describing the home: save_home_profile
+        self.assertEqual(route("I have an AC and a geyser in my flat in Pune"), "save_home_profile")   # a plain list is saved in code
+        self.assertIsNone(route("AC serviced in March 2026 and I also have a geyser"))   # dates: the AI reads the sentence
+        self.assertEqual(route("मेरे घर में एसी और गीजर है"), "save_home_profile")
         self.assertIsNone(route("My AC was last serviced in March 2026", HOME))
 
     def test_it_is_instant(self):
