@@ -48,7 +48,7 @@ def resolve_service(service_id, city=None):
 def _facts_for(sid):
     """Public facts (from Native's own pages) for Native services, so the AI can answer without inventing details."""
     if sid in ("native_purifier", "native_ro_range"):
-        return {"facts_about": "Native RO water purifiers, as listed on Urban Company's Native page on 4 Dec 2026. Prices and features can change; say so and point to the page.",
+        return {"facts_about": "Native RO water purifiers, as shown on Urban Company's Native page on 4 Dec 2026. Prices are not included here: if asked about price, say prices vary and point to the page.",
                 "facts": [{"model": m["model"], "as_listed": m["listing_title"], "details": m["description"]} for m in kb._load("uc_facts.json")["models"]]}
     if sid == "smart_locks":
         return {"facts_about": "Native smart locks, as listed on Urban Company's Native page on 4 Dec 2026.",
@@ -91,6 +91,8 @@ def find_service(query, city=None):
                 sc = max(sc, 2 * len(pt) + 1)
         if sc > score:
             best, score = sid, sc
+    if best in ("water_purifier", "native_purifier") and re.search(r"\bnative\b", raw):   # "Native water purifiers" means Native's own range, not the RO repair page
+        best = "native_ro_range"
     if not best:   # a described problem ("leaking pipe", "AC not cooling") maps to its service through the problem guide
         scored = sorted(((_score(p, raw), p) for p in kb.problems()), key=lambda x: -x[0])
         if scored and scored[0][0] > 0 and scored[0][1].get("service"):

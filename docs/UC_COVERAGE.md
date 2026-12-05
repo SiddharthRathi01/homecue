@@ -7,7 +7,7 @@ Sources: Urban Company's robots.txt (which allows these pages), its public sitem
 |---|---|---|
 | Cities and towns with an Urban Company page (India) | 166 (25 major + 141 more) | `data/cities.json`, the city picker |
 | Services HomeCue can name and link, each page checked live | 51 | `data/services.json` |
-| Native RO water purifier models, with listed prices and features | 7 | `data/uc_facts.json` |
+| Native RO water purifier models and features (no prices) | 7 | `data/uc_facts.json` |
 | Native smart locks (Lock Ultra, Lock Pro) | 2 | `data/uc_facts.json` |
 | Native water-quality (groundwater) report and "About Native" pages | 2 | `data/services.json` |
 
@@ -15,7 +15,7 @@ The services are: home repairs (AC, geyser, fridge, washing machine, microwave, 
 
 ## Not covered, and why
 - **Anything that is only visible after signing in to the app** (your bookings, offers, membership, rebooking). The brief forbids using it.
-- **Service prices.** Prices differ by city and change; HomeCue quotes only the Native list prices printed on Native's own public pages, always as "can change".
+- **Prices.** Not shown anywhere. They differ by city and change, so HomeCue points to Urban Company's page.
 - **Which service runs in which small town.** A page existing for a town does not guarantee every service there.
 - **Insta Help** (excluded on purpose) and **memberships or offers** (the brief forbids HomeCue from offering them).
 - **Service warranty and policy terms.** Not found on a public page we could read reliably, so HomeCue says nothing rather than guess.

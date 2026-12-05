@@ -15,3 +15,10 @@ research/icon_*.html
 research/uc/t.html
 research/icons/emoji/
 research/icons/preview.*
+
+# local working files, not part of the product
+scripts/shots/
+research/
+docs/TEST_CHECKLIST.md
+docs/APP_RESEARCH.md
+docs/NEURON_TEST.md

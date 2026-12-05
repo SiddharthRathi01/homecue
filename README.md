@@ -1,87 +1,109 @@
-# HomeCue: your home's AI care planner
+# HomeCue
 
-HomeCue is an AI agent that plans a household's upkeep, reminds people before jobs are due, and helps when something breaks. It is a prototype built for a product-management project on Urban Company's repeat-booking problem. It is **not** an Urban Company product.
+**An AI home care planner for Urban Company customers.** It tells you what your home needs and when, shows which Urban Company service does each job, and helps when something breaks.
 
-**The idea.** Customers who were happy with a one-time repair often do not book Urban Company again because, when their next, different need comes up, they do not know Urban Company can do it and nothing reminds them. HomeCue fixes both: it shows what Urban Company can do for *this* home, tracks what is due, and is there at the moment something breaks.
+A prototype built for the NextLeap PM Fellowship, on Urban Company's repeat-booking problem. It is not an official Urban Company product and is not connected to any Urban Company account.
+
+## The problem
+
+A customer who books Urban Company once often doesn't come back within 90 days. Our interviews pointed to two causes: they don't know Urban Company can do their *next* job, and nothing reminds them. HomeCue works on both. It is built for the customer's side, so it never books, messages or discounts anything.
+
+## Try it in three minutes
+
+1. **Set up your home.** Open the app, tap the round HomeCue button, then **Plan my home's care**. Tick an AC, a geyser and a water purifier.
+2. **Read your plan.** Open **My plan**: the next three months, the other Urban Company services you haven't tried, and a 12-month view. Tap **Save all reminders to my calendar**.
+3. **Ask when something breaks.** In **Chat**, tap *My AC is not cooling*. Tick the safe steps as you try them. Try Hindi too: *मेरा एसी ठंडा नहीं कर रहा*, or tap the mic and speak.
 
 ## What it does
 
-1. **Tell it about your home** (a 30-second form or plain words).
-2. **Get a dated 12-month care plan**, with "Urban Company does this" links.
-3. **Save reminders** to your own phone calendar (a `.ics` file made in your browser).
-4. **Ask when something breaks** ("tap leaking?"): likely cause, safe first steps, urgency, and whether a professional is really needed.
-5. **See what else exists (awareness).** A short "Next 3 months" list with seasonal cues, and a "Not tried yet" list of other Urban Company home services, chosen from what the customer says about their home (flat or house, balcony, pets, kids, water tank) and which services they have used. Each has a plain reason, none is urgent, and nothing is booked.
+- **A dated care plan** for the year, built from your home (several units per appliance, each with a room and last-service month).
+- **Next 3 months**: what is due, plus seasonal cues (geyser before winter, AC before summer, pest control before the rains), each with its reason.
+- **Not tried yet**: other Urban Company home services, picked from what you say about your home (flat or house, balcony, pets, kids, water tank) and what you have already used. Never urgent, never pushy.
+- **A problem helper** for about 40 common faults: likely causes, safe steps to try first, whether a professional is really needed, and the matching Urban Company page. Gas and electrical emergencies always get safety steps first.
+- **Calendar reminders** saved to your own calendar (Google Calendar or a `.ics` file made in your browser).
+- **English and Hindi**, typed or spoken. Hindi works in Devanagari or Roman letters.
+- **Any-service questions**: "do you do sofa cleaning?" returns the right Urban Company page.
 
-## How it works: an AI agent with five tools
+## How it works
 
-Every message goes down one of two paths. **Fast path:** when the right tool is obvious (a problem, a plan question, a reminder request, a service question, and always a gas or electrical emergency), plain code runs the tool at once, the screen shows the card in about 20 ms, and the AI is called **once**, only to explain the result in a sentence or two. **AI path:** when it is not obvious (someone describing their home, small talk, Hindi or Hinglish), the AI reads the message and **chooses which tool to use**, then explains. Either way the tools are fixed code over a hand-written knowledge base, so dates, safety steps and links cannot be invented.
+HomeCue is an AI agent with five tools. The AI decides which tool to use and explains the result in a sentence or two. The tools themselves are fixed code over a hand-written knowledge base, so dates, safety steps and links cannot be invented.
 
-Speed: about 2 seconds to a full answer (it was about 4 seconds when the AI also had to pick the tool), and the card is on screen before the AI has answered. The screen calls `/api/lookup` (no AI) and `/api/chat` (AI) at the same time.
-
-| Tool | Does | AI or fixed rules |
+| Tool | What it does | Made by |
 |---|---|---|
-| `save_home_profile` | Turns "2BHK, AC, geyser, RO" into a saved list | AI reads the words |
-| `build_care_plan` | Dated plan from the care guide | **Fixed rules** |
-| `diagnose_problem` | Looks the symptom up in the problem guide; decides if a booking is needed | **Fixed rules** |
-| `find_service` | Finds the matching Urban Company page from a fixed list | **Fixed list** |
-| `create_reminders` | Offers a calendar file for the plan | Fixed code |
+| `save_home_profile` | Turns "2BHK with AC, geyser, RO" into a saved home | AI reads the words |
+| `build_care_plan` | Dated plan and next-3-months list | Fixed rules |
+| `diagnose_problem` | Looks a symptom up in the problem guide | Fixed rules |
+| `find_service` | Finds the matching Urban Company page | Fixed list |
+| `create_reminders` | Makes the calendar file | Fixed code |
 
-The app opens on a concept Urban Company-style home screen (a mock-up, not connected to any real account). A floating HomeCue button at the bottom right, and the purple strip at the top, open the AI planner as a full app screen with Chat, My plan and My home tabs. On a phone the home screen is a single column; on a laptop it is a full-width page and HomeCue opens as a wide screen with the plan and home in columns. A sample booking card shows the moment the idea targets: right after a happy booking, "Remind me" adds that appliance to HomeCue.
+Every message takes one of two paths. When the right tool is obvious, code runs it at once and the card appears in about 40 ms, with one AI call to explain it. Otherwise the AI picks the tool first. A meaning-based matcher (embeddings plus a closed-list AI check) catches faults described in plain words. If the AI is unavailable, a built-in answer still works.
 
-## Hindi, English and the mic
+**Stack:** plain HTML, CSS and JavaScript front end; Python standard library back end (no dependencies); Cloudflare Workers AI (Gemma 4 for chat, Llama 4 Scout as backup, Whisper for speech, bge-m3 for matching); deployed on Vercel.
 
-- **Two languages.** English and Hindi (Auto, English, हिन्दी). Hindi in Devanagari or in Roman letters ("mera AC thanda nahi kar raha") gets a Hindi answer. The AI writes its sentence in that language, and the problem cards and plan tasks come from a pre-translated guide (`data/i18n.json`), so the safety steps are fixed text. Matching tolerates spelling slips (`homecue/textnorm.py`). Results and the honest first-run numbers are in `docs/LANGUAGE_RESULTS.md`.
-- **The mic.** Tap, speak, and the words are typed into the chat. The browser records a short clip, the server transcribes it with Whisper (Hindi or English) and cleans up obvious slips. Answers are typed, not spoken.
-- **More than one of each.** A home can have two ACs or three fans, each with its own room and last-serviced month. Units due in the same month share one plan card ("Air conditioner (Bedroom, Hall)").
-- **Urban Company information.** 166 cities and towns, 51 verified service pages and the public Native product facts, from Urban Company's public sitemap. See `docs/UC_COVERAGE.md` for what is and is not covered.
-- **Pictures.** Every appliance picture is an original illustration drawn for HomeCue (SVG symbols in `public/index.html`), so there is nothing to license or credit.
-- **Phone preview.** On the laptop, `/phone` shows the app in a phone-sized frame; `start-homecue-phone.cmd` lets a real phone on the same Wi-Fi open it (the mic needs https, so it works after deploy).
-- **Did that fix it?** After a problem card, "Still not working" gives the next step (a professional), a link, and a plain-text summary of the problem to copy for the booking. Nothing is booked or sent.
+## What it will never do
 
-Safeguards:
+- Book a service, message Urban Company or a professional, or act on an account.
+- Scrape Urban Company. Nothing is fetched from Urban Company while the app runs.
+- Offer discounts, coupons or memberships, or state prices.
+- Push. If a problem can wait, it says so.
+- Store anything on a server. Your home details stay in your browser.
 
-- **Safety first, in code.** Gas and electrical emergencies are detected by patterns before the model answers, and always get the safety steps first. HomeCue never advises opening gas, electrical or sealed parts.
-- **No pushing.** Whether a professional is needed comes from the problem guide. If a problem "can wait", HomeCue says so.
-- **Only known links.** Any link the model writes that is not in `data/services.json` is removed from the reply.
-- **Tool-use safety net.** If the model answers a home question without using a tool that clearly applies, HomeCue runs that tool and lets the model answer again.
-- **It never books, calls or messages anyone**, never scrapes Urban Company, and never asks for personal documents. It works from what the customer types and the public guidance in `data/`.
-- **If the AI is unavailable**, a no-AI fallback still answers from the same tools, and the plan and reminders keep working.
-- **Privacy.** The home profile stays in the visitor's browser. The server stores nothing.
+## Tested
 
-## Knowledge base (`data/`)
+| Check | Result |
+|---|---|
+| Full AI test, 197 questions across 10 areas | 196 answered correctly, all by the AI |
+| Areas re-run after the last fix (Hindi, services, plan, setup) | 104 of 104 |
+| Speed | median 2.3 s to a full answer; instant card in about 40 ms |
+| Hindi and English language sets | 78 of 78 and 30 of 30 |
+| Unit tests / screen checks in Chrome | 60 / 22, all passing |
+| Walking our 6 real interviewees through it | right service found when asked 6 of 6; reminded within 12 months 5 of 6; within the first 3 months depends on the season |
 
-- `maintenance.json`: typical upkeep intervals, written by hand from widely published manufacturer and public-safety guidance. Typical, not guarantees.
-- `problems.json`: ~30 common faults with likely causes, only-safe first steps, urgency and when to call a professional.
-- `services.json`: Urban Company public service pages. URLs were confirmed from public search results; nothing was scraped. `verified: false` entries link the public "all services" page.
+Details: [`docs/TESTING_SUMMARY.md`](docs/TESTING_SUMMARY.md), [`docs/FULL_TEST_RESULTS.md`](docs/FULL_TEST_RESULTS.md), [`docs/SOLUTION_FIT.md`](docs/SOLUTION_FIT.md), [`docs/LANGUAGE_RESULTS.md`](docs/LANGUAGE_RESULTS.md).
 
-## Run locally
+## Run it locally
+
+You need Python 3.10 or newer. There is nothing to install.
 
 ```
-python scripts/dev_server.py        # http://localhost:8010
-python tests/test_tools.py          # 27 unit tests, no AI needed
-python scripts/run_eval.py          # scores the live agent (needs the Cloudflare key)
+python scripts/dev_server.py          # opens at http://localhost:8010
+python -m unittest discover -s tests  # unit tests, no AI needed
+python scripts/ui_e2e.py              # screen checks (needs Chrome and the server running)
+python scripts/run_full_test.py       # the 197-question AI test (about 9 minutes)
 ```
 
-Put the key in a git-ignored `.env`:
+The AI features need a Cloudflare Workers AI key in a git-ignored `.env` file:
 
 ```
 CLOUDFLARE_ACCOUNT_ID=...
 CLOUDFLARE_API_TOKEN=...
 ```
 
-## Deploy (Vercel)
+## Deploy
 
-Import the repo as a new Vercel project (Framework preset: **Other**). Add `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` as environment variables. `vercel.json` serves `public/` and runs one Python function per route in `api/`. There are no dependencies and no build step.
+Import the repo into Vercel (framework preset **Other**) and add the two variables above. `vercel.json` serves `public/` and runs one small Python function per route in `api/`. No build step.
 
-Optional environment variables: `HOMECUE_MODEL`, `HOMECUE_FALLBACK_MODEL` (default Gemma 4, then Llama 3.3 70B), `HOMECUE_TIMEOUT`.
+## Project layout
 
-## Evaluation
+```
+public/      the app (index.html, app.js, style.css)
+api/         one Vercel function per route
+homecue/     agent, tools, language, speech, matching
+data/        care guide, problem guide, service pages, seasons, Hindi text
+tests/       unit tests and test questions
+scripts/     test runners and dev server
+docs/        test results and notes
+```
 
-See `docs/EVALUATION_NOTES.md` for the honest history, and `docs/*.md` for per-case results.
+## Data and sources
+
+- **Care intervals and problem advice** are written by hand from widely published manufacturer and public-safety guidance. They are typical values, not guarantees.
+- **Urban Company information** (service pages, cities, Native product features) was read once, at build time, from public pages, and saved as static files in `data/`. Nothing is fetched at run time. See [`docs/UC_COVERAGE.md`](docs/UC_COVERAGE.md) for what is and isn't covered.
+- **Pictures** are original illustrations drawn for HomeCue.
 
 ## Limits
 
-- Care intervals are typical, not personal; real needs depend on brand, water quality and usage.
-- English first. Hindi and Hinglish work for common problems, but coverage is smaller.
-- Urban Company availability and prices vary by city; HomeCue links to its public pages and does not state prices.
-- A prototype: the knowledge base covers common home items, not everything.
+- Care intervals are typical, not personal; real needs depend on the brand, water quality and usage.
+- The home screen with the sample booking card is a mock-up that shows where HomeCue would sit. It is not real Urban Company data.
+- HomeCue only helps people who open it. Its reach depends on where it is placed in the booking journey.
+- The knowledge base covers common home items, not everything.

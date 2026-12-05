@@ -123,3 +123,17 @@ class AwarenessFeatures(unittest.TestCase):
         p = tools.clean_profile({"traits": ["pets", "evil", "pets"], "used": ["plumbing", "nope", "plumbing"]})
         self.assertEqual(p["traits"], ["pets"])
         self.assertEqual(p["used"], ["plumbing"])
+
+
+class NoPrices(unittest.TestCase):
+    def test_native_facts_carry_no_prices(self):
+        blob = json.dumps(kb._load("uc_facts.json"), ensure_ascii=False)
+        self.assertNotIn("₹", blob)
+        self.assertNotIn("Rs.", blob)
+
+    def test_native_purifier_question_reaches_native_facts(self):
+        for q in ("Which Native water purifiers do you have?", "native water purifier", "What Native water purifier models do you have?"):
+            r = tools.find_service(q)
+            self.assertEqual(r["service"]["id"], "native_ro_range", q)
+            self.assertIn("facts", r)
+        self.assertEqual(tools.find_service("water purifier service")["service"]["id"], "water_purifier")

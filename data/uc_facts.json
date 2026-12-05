@@ -1,59 +1,59 @@
 {
- "_about": "Facts from Native's own public pages (urbancompany.com/native), read on 4 Dec 2026. Prices and features can change; always check the page.",
- "models": [
-  {
-   "model": "M0",
-   "listing_title": "Native M0 RO Water Purifier — ₹12,999 | Native India",
-   "description": "Native M0 RO Water Purifier: 2-year filter life, 8-stage RO + UV + Minerals purification, wall-mount or countertop, free pre-filter and a 2-year unconditional warranty.",
-   "url": "https://www.urbancompany.com/native/ro-water-purifiers/m0"
-  },
-  {
-   "model": "M1",
-   "listing_title": "Native M1 RO Water Purifier — ₹14,999 | Native India",
-   "description": "Native M1 RO Water Purifier: 2-year filter life, 10-stage RO + UV + Copper + Mineraliser purification, 8L tank, ₹18,500 savings on service costs over 8 years and a 2-year unconditional warranty.",
-   "url": "https://www.urbancompany.com/native/ro-water-purifiers/m1"
-  },
-  {
-   "model": "M1 Pro",
-   "listing_title": "Native M1 Pro RO Water Purifier — ₹16,499 | Native India",
-   "description": "Native M1 Pro RO Water Purifier: smart water tracking on the UC app, 2-year filter life, 10-stage RO + UV + Copper + Alkaline purification, 7 L tank and a 2-year unconditional warranty.",
-   "url": "https://www.urbancompany.com/native/ro-water-purifiers/m1-pro"
-  },
-  {
-   "model": "M2 Pro",
-   "listing_title": "Native M2 Pro RO Water Purifier — ₹18,499 | Native India",
-   "description": "Native M2 Pro RO Water Purifier: 2-year filter life, in-built battery backup, 10-stage RO + UV + Copper + Alkaline purification, 12-parameter RO health diagnosis and a 2-year unconditional warranty.",
-   "url": "https://www.urbancompany.com/native/ro-water-purifiers/m2-pro"
-  },
-  {
-   "model": "M2 Pro / Limited Edition",
-   "listing_title": "Native M2 Pro / Limited Edition RO Water Purifier — ₹18,499 | Native India",
-   "description": "Native M2 Pro / Limited Edition RO Water Purifier: the M2 Pro in a limited edition colour, a glossy laser-finished fascia in a slim bronze frame. 2-year filter life, in-built battery backup, 10-stage RO + UV + Copper + Alkaline purification and a 2-year unconditional warranty.",
-   "url": "https://www.urbancompany.com/native/ro-water-purifiers/m2-pro-limited-edition"
-  },
-  {
-   "model": "M3",
-   "listing_title": "Native M3 RO Water Purifier — ₹21,999 | Native India",
-   "description": "Native M3 RO Water Purifier: 3-year filter life, 3-year unconditional warranty, 10-stage RO purification, built-in battery and mineralised water in every glass.",
-   "url": "https://www.urbancompany.com/native/ro-water-purifiers/m3"
-  },
-  {
-   "model": "M3 Pro",
-   "listing_title": "Native M3 Pro RO Water Purifier — ₹25,999 | Native India",
-   "description": "Native M3 Pro RO Water Purifier: 3-year filter life, 3-year unconditional warranty, 10-stage RO purification, stainless steel tank and built-in battery. Full price ₹25,999.",
-   "url": "https://www.urbancompany.com/native/ro-water-purifiers/m3-pro"
-  }
- ],
- "smart_locks": [
-  {
-   "listing_title": "Native Lock Pro Smart Door Lock — Doorbell Connect, Steel-protected Mortise | Native India",
-   "description": "Native Lock Pro smart door lock: the only smart lock that activates from your home doorbell, unlock mechanism hidden inside a steel mortise, 100 fingerprints, 7 ways to unlock and a 3-year unconditional warranty.",
-   "url": "https://www.urbancompany.com/native/smart-locks/pro"
-  },
-  {
-   "listing_title": "Native Lock Ultra Smart Door Lock — Face Unlock, Doorbell Connect | Native India",
-   "description": "Native Lock Ultra smart door lock: Face Unlock, Doorbell Connect with your existing doorbell, live video and two-way talk, reinforced steel mortise, 9 ways to unlock and a 3-year unconditional warranty.",
-   "url": "https://www.urbancompany.com/native/smart-locks/ultra"
-  }
- ]
+  "_about": "Features of Native products as shown on Native's own public pages (urbancompany.com/native), noted on 4 Dec 2026. Prices are deliberately left out: they change and differ by city, so HomeCue points to the page instead.",
+  "models": [
+    {
+      "model": "M0",
+      "listing_title": "Native M0 RO Water Purifier | Native India",
+      "description": "Native M0 RO Water Purifier: 2-year filter life, 8-stage RO + UV + Minerals purification, wall-mount or countertop, free pre-filter and a 2-year unconditional warranty.",
+      "url": "https://www.urbancompany.com/native/ro-water-purifiers/m0"
+    },
+    {
+      "model": "M1",
+      "listing_title": "Native M1 RO Water Purifier | Native India",
+      "description": "Native M1 RO Water Purifier: 2-year filter life, 10-stage RO + UV + Copper + Mineraliser purification, 8L tank and a 2-year unconditional warranty.",
+      "url": "https://www.urbancompany.com/native/ro-water-purifiers/m1"
+    },
+    {
+      "model": "M1 Pro",
+      "listing_title": "Native M1 Pro RO Water Purifier | Native India",
+      "description": "Native M1 Pro RO Water Purifier: smart water tracking on the UC app, 2-year filter life, 10-stage RO + UV + Copper + Alkaline purification, 7 L tank and a 2-year unconditional warranty.",
+      "url": "https://www.urbancompany.com/native/ro-water-purifiers/m1-pro"
+    },
+    {
+      "model": "M2 Pro",
+      "listing_title": "Native M2 Pro RO Water Purifier | Native India",
+      "description": "Native M2 Pro RO Water Purifier: 2-year filter life, in-built battery backup, 10-stage RO + UV + Copper + Alkaline purification, 12-parameter RO health diagnosis and a 2-year unconditional warranty.",
+      "url": "https://www.urbancompany.com/native/ro-water-purifiers/m2-pro"
+    },
+    {
+      "model": "M2 Pro / Limited Edition",
+      "listing_title": "Native M2 Pro / Limited Edition RO Water Purifier | Native India",
+      "description": "Native M2 Pro / Limited Edition RO Water Purifier: the M2 Pro in a limited edition colour, a glossy laser-finished fascia in a slim bronze frame. 2-year filter life, in-built battery backup, 10-stage RO + UV + Copper + Alkaline purification and a 2-year unconditional warranty.",
+      "url": "https://www.urbancompany.com/native/ro-water-purifiers/m2-pro-limited-edition"
+    },
+    {
+      "model": "M3",
+      "listing_title": "Native M3 RO Water Purifier | Native India",
+      "description": "Native M3 RO Water Purifier: 3-year filter life, 3-year unconditional warranty, 10-stage RO purification, built-in battery and mineralised water in every glass.",
+      "url": "https://www.urbancompany.com/native/ro-water-purifiers/m3"
+    },
+    {
+      "model": "M3 Pro",
+      "listing_title": "Native M3 Pro RO Water Purifier | Native India",
+      "description": "Native M3 Pro RO Water Purifier: 3-year filter life, 3-year unconditional warranty, 10-stage RO purification, stainless steel tank and built-in battery.",
+      "url": "https://www.urbancompany.com/native/ro-water-purifiers/m3-pro"
+    }
+  ],
+  "smart_locks": [
+    {
+      "listing_title": "Native Lock Pro Smart Door Lock — Doorbell Connect, Steel-protected Mortise | Native India",
+      "description": "Native Lock Pro smart door lock: the only smart lock that activates from your home doorbell, unlock mechanism hidden inside a steel mortise, 100 fingerprints, 7 ways to unlock and a 3-year unconditional warranty.",
+      "url": "https://www.urbancompany.com/native/smart-locks/pro"
+    },
+    {
+      "listing_title": "Native Lock Ultra Smart Door Lock — Face Unlock, Doorbell Connect | Native India",
+      "description": "Native Lock Ultra smart door lock: Face Unlock, Doorbell Connect with your existing doorbell, live video and two-way talk, reinforced steel mortise, 9 ways to unlock and a 3-year unconditional warranty.",
+      "url": "https://www.urbancompany.com/native/smart-locks/ultra"
+    }
+  ]
 }
