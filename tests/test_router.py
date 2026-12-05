@@ -68,3 +68,12 @@ class HowOftenQuestions(unittest.TestCase):
         from datetime import date
         r = agent.lookup("my tap drips, how often should I clean it", self.HOME, date(2026, 12, 5))
         self.assertEqual(r["route"], "diagnose_problem")
+
+
+class ModelOutputCleanup(unittest.TestCase):
+    def test_leaked_thought_marker_and_control_tokens_are_removed(self):
+        from homecue import guards
+        self.assertEqual(guards.clean_text("thoughtThere are several Native models."), "There are several Native models.")
+        self.assertEqual(guards.clean_text("<|channel>thought\nplanning...<channel|>Here is the answer."), "Here is the answer.")
+        self.assertEqual(guards.clean_text("Hello <|tool_call> there"), "Hello  there")
+        self.assertEqual(guards.clean_text("I thought about it."), "I thought about it.")   # a real sentence is left alone

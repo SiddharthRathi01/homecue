@@ -591,3 +591,8 @@ a.task.row .what-s { margin: 0; }
 .rib-scroll { -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
 @media (min-width: 900px) { .rib-in { min-width: 0; } .rib-scroll { -webkit-mask-image: none; mask-image: none; } }
 .ribbon { margin-bottom: 8px; } #soonBox, #exploreBox { margin-top: 6px; }
+.chips-t { font: 700 12px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--soft); margin: 2px 2px 6px; }
+.chip { font-size: 14px; padding: 8px 14px; }
+.chat-foot.top .chips .chip:nth-child(n+7) { display: none; }
+.chat-foot.top .chips { gap: 8px; }
+.chat-foot:not(.top) .chips-t { display: none; }

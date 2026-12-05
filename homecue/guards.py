@@ -17,6 +17,13 @@ def parse_inline_calls(text):
     return calls
 
 
+_THINK = re.compile(r"<\|channel>.*?<channel\|>", re.S)
+_THOUGHT_WORD = re.compile(r"^\s*thought(?=[A-Z\u0900-\u097f*\[])")
+
+
 def clean_text(text):
-    """Removes any leftover model control tokens from what the customer will read."""
-    return _TOKEN.sub("", text or "").strip()
+    """Removes any leftover model control tokens from what the customer will read, including a leaked 'thought' marker
+    (the model sometimes starts an answer with its thinking channel, which shows up as the word 'thought' stuck to the first word)."""
+    t = _THINK.sub("", text or "")
+    t = _TOKEN.sub("", t).strip()
+    return _THOUGHT_WORD.sub("", t).strip()

@@ -328,7 +328,7 @@
   }
   function refreshIntro() {
     const talked = S.messages.length > 0, has = S.profile.items.length > 0;
-    placeComposer();
+    placeComposer(); renderChips();
     $('#intro').hidden = talked; $('#introHero').hidden = has; $('#symWrap').hidden = talked;
     $('#brief').hidden = !has || !S.plan || !S.plan.items.length;
   }
@@ -370,7 +370,25 @@
     busy = false; $('#send').disabled = false; if (!('ontouchstart' in window)) $('#msg').focus({ preventScroll: true });
   }
   $('#composer').addEventListener('submit', e => { e.preventDefault(); send($('#msg').value); });
-  $$('#chips .chip, .sym').forEach(c => c.addEventListener('click', () => send(c.dataset.q)));
+  $$('.sym').forEach(c => c.addEventListener('click', () => send(c.dataset.q)));
+  // suggested questions: each one is a question the app answers well; they change with the language and with whether a home is saved
+  const CHIPS = {
+    en: { title: 'Try asking', setup: ['I have an AC, geyser and RO at home'], home: ['What should I do for my home this month?', 'Remind me when jobs are due'],
+      any: ['How often should I service my AC?', 'Cockroaches keep coming back in my kitchen', 'Do you do sofa cleaning?', 'My washing machine is not draining water', 'My geyser makes a loud noise', 'Which Native water purifier should I buy?', 'There is a gas smell in the kitchen'] },
+    hi: { title: '\य\े \प\ू\छ\क\र \द\े\ख\े\ं', setup: ['\म\े\र\े \घ\र \म\े\ं \ए\स\ी, \ग\ी\ज\़\र \औ\र \आ\र\ओ \ह\ै'],
+      home: ['\इ\स \म\ह\ी\न\े \घ\र \म\े\ं \क\्\य\ा-\क\्\य\ा \क\र\व\ा\न\ा \च\ा\ह\ि\ए?'],
+      any: ['\म\े\र\े \ए\स\ी \क\ी \स\र\्\व\ि\स \क\ि\त\न\ी \ब\ा\र \क\र\ा\न\ी \च\ा\ह\ि\ए?', '\म\े\र\ा \ए\स\ी \ठ\ं\ड\ा \न\ह\ी\ं \क\र \र\ह\ा',
+        '\क\ि\च\न \म\े\ं \त\ि\ल\च\ट\्\ट\े \ब\ह\ु\त \ह\ो \ग\ए \ह\ै\ं', '\क\्\य\ा \आ\प \स\ो\फ\़\ा \क\्\ल\ी\न\ि\ं\ग \क\र\त\े \ह\ै\ं?',
+        '\व\ॉ\श\ि\ं\ग \म\श\ी\न \म\े\ं \प\ा\न\ी \न\ह\ी\ं \न\ि\क\ल \र\ह\ा', '\ग\ी\ज\़\र \स\े \अ\ज\ी\ब \आ\व\ा\ज\़ \आ \र\ह\ी \ह\ै',
+        '\र\स\ो\ई \म\े\ं \ग\ै\स \क\ी \ब\द\ब\ू \आ \र\ह\ी \ह\ै'] },
+  };
+  function renderChips() {
+    const L = CHIPS[planLang() === 'hi' ? 'hi' : 'en']; const has = S.profile.items.length > 0;
+    const list = has ? [...L.home, ...L.any] : [...L.setup, ...L.any, ...L.home];
+    $('#chipsT').textContent = L.title;
+    $('#chips').innerHTML = list.map(q => `<button class="chip" type="button" data-q="${esc(q)}">${esc(q)}</button>`).join('');
+  }
+  $('#chips').addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) send(c.dataset.q); });
   $('#moreSym').addEventListener('click', () => { const open = $('#moreSym').dataset.open !== '1'; $$('.sym.extra').forEach(b => { b.hidden = !open; }); $('#moreSym').dataset.open = open ? '1' : ''; $('#moreSym').textContent = open ? 'Show fewer' : 'See more problems'; });
 
   // ------------------------------------------------------------ language and the mic (speech in, typed answers out)
@@ -378,7 +396,7 @@
   const PLACEHOLDER = $('#msg').placeholder;
   if (!['auto', 'en', 'hi'].includes(S.lang)) S.lang = 'auto';
   function paintLang() { $$('.lang-seg button').forEach(b => b.classList.toggle('on', b.dataset.lang === S.lang)); }
-  $$('.lang-seg button').forEach(b => b.addEventListener('click', async () => { S.lang = b.dataset.lang; save(); paintLang(); if (S.profile.items.length) { await refreshPlan(); renderPlan(); } }));
+  $$('.lang-seg button').forEach(b => b.addEventListener('click', async () => { S.lang = b.dataset.lang; save(); paintLang(); renderChips(); if (S.profile.items.length) { await refreshPlan(); renderPlan(); } }));
   function b64(bytes) { let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s); }
   async function toWav(blob) {   // any recording -> 16 kHz mono WAV, as base64
     const AC = window.AudioContext || window.webkitAudioContext; const ctx = new AC();
