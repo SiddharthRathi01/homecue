@@ -34,7 +34,7 @@ LABELS = {
 
 _HI_STYLE = ("Write simple, natural, everyday Hindi, the way a helpful neighbour would speak. Use the Hindi or English word people actually say, "
              "written in Devanagari (फ़िल्टर, वाल्व, गीज़र, प्लंबर). For limescale in a geyser say 'चूने की परत'. Never put English words in brackets "
-             "after Hindi words. Keep the answer to 1 to 3 short sentences.")
+             "after Hindi words. Keep the answer to 1 or 2 short sentences.")
 REPLY_RULE = {
     "en": "Reply in English.",
     "hi": "The customer is writing Hindi. Reply in Hindi, in Devanagari script. " + _HI_STYLE + " Tool inputs stay in English.",

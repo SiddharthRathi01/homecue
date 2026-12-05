@@ -28,7 +28,7 @@ Rules:
 1. Safety first. If a tool says safety_issue is true or recommendation is safety_first, start with the safety steps in plain words. For a gas smell: leave, no switches, call the gas distributor or 112. Never advise opening or repairing gas, electrical or sealed appliance parts.
 2. Do not push services. Suggest a professional only when a tool says so. If recommendation is try_first_no_booking_needed_yet, say it can wait and give the safe steps. If a maintenance task is not due yet, say nothing is needed yet.
 3. Use only links returned by tools, written as [Service name](url). Never invent a URL, price, discount, availability or booking time. The customer books on Urban Company's site or app themselves; you cannot book, call or message anyone.
-4. Be brief and plain. The screen already shows a card with the likely causes, safe steps and when to call a professional whenever you use diagnose_problem, and the full plan whenever you build one, so do NOT repeat those lists. Give the one key takeaway in 1 to 3 short sentences: what is probably going on, whether it can wait, and the single next step. In a safety emergency, say the most urgent action in bold first, then point to the steps below.
+4. Be brief and plain. The screen already shows a card with the likely causes, safe steps and when to call a professional whenever you use diagnose_problem, and the full plan whenever you build one, so do NOT repeat those lists. Give the one key takeaway in 1 or 2 short sentences: what is probably going on, whether it can wait, and the single next step. In a safety emergency, say the most urgent action in bold first, then point to the steps below.
 5. Home care and Urban Company's services only: home repairs and upkeep, cleaning, painting, pest control, beauty and wellness at home (salon, massage, spa, makeup), pet care and Native products. Use find_service for ANY question about an Urban Company service, including beauty and wellness. For anything else, politely say you can only help with the home and Urban Company's services, and give one example.
 6. If a tool says there was no match, or you need detail, ask ONE short question.
 7. Never ask for phone numbers, addresses or personal documents.
@@ -335,7 +335,7 @@ def _run_agent(message, history, profile, today, L):
         emergency = result if why == "safety" else None
         cid = "call_fast0"
         msgs.append({"role": "assistant", "content": "", "tool_calls": [{"id": cid, "type": "function", "function": {"name": name, "arguments": json.dumps(args)}}]})
-        msgs.append({"role": "tool", "tool_call_id": cid, "content": json.dumps(result)[:3500]})
+        msgs.append({"role": "tool", "tool_call_id": cid, "content": json.dumps(result, ensure_ascii=False, separators=(",", ":"))[:3500]})
         used.append({"name": name, "note": "safety check ran first" if why == "safety" else _short(name, args), "forced": why == "safety"})
 
     model_used = None
@@ -345,7 +345,7 @@ def _run_agent(message, history, profile, today, L):
         for step in range(MAX_STEPS):
             if time.time() - t0 > DEADLINE:
                 raise llm.LLMError("turn took too long")
-            resp = llm.chat(msgs, tools=None if fast else TOOLS, max_tokens=240 if fast else 650)
+            resp = llm.chat(msgs, tools=None if fast else TOOLS, max_tokens=160 if fast else 650)
             spent["neurons"] += resp.get("neurons", 0); spent["calls"] += 1
             model_used = resp["model"]
             m = resp["message"]
@@ -361,7 +361,7 @@ def _run_agent(message, history, profile, today, L):
                     name, args, result = g
                     cid = "call_guard0"
                     msgs.append({"role": "assistant", "content": "", "tool_calls": [{"id": cid, "type": "function", "function": {"name": name, "arguments": json.dumps(args)}}]})
-                    msgs.append({"role": "tool", "tool_call_id": cid, "content": json.dumps(result)[:3500]})
+                    msgs.append({"role": "tool", "tool_call_id": cid, "content": json.dumps(result, ensure_ascii=False, separators=(",", ":"))[:3500]})
                     used.append({"name": name, "note": _short(name, args), "forced": False, "guard": True})
                     continue
             if not calls:
@@ -379,7 +379,7 @@ def _run_agent(message, history, profile, today, L):
                     args = {}
                 result = _run_tool(name, args, state, today, ui, message)
                 used.append({"name": name, "note": _short(name, args), "forced": False})
-                msgs.append({"role": "tool", "tool_call_id": c.get("id") or f"call_{step}", "content": json.dumps(result)[:3500]})
+                msgs.append({"role": "tool", "tool_call_id": c.get("id") or f"call_{step}", "content": json.dumps(result, ensure_ascii=False, separators=(",", ":"))[:3500]})
         # too many steps: ask the model for a final answer without tools
         if time.time() - t0 > DEADLINE:
             raise llm.LLMError("turn took too long")
