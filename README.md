@@ -6,7 +6,7 @@ Tell HomeCue what your home has. It shows what needs doing and when, which Urban
 
 > A prototype for the NextLeap PM Fellowship. It is not an official Urban Company product.
 
-**Live app: https://uc-homecue.vercel.app** (best on a phone, or a narrow browser window)
+**Live app: https://uc-homecue.vercel.app** 
 
 ## Why it exists
 
