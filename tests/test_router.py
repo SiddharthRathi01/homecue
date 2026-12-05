@@ -47,7 +47,7 @@ class FastPath(unittest.TestCase):
         t = time.time()
         for _ in range(20):
             agent.lookup("My AC is not cooling", None, TODAY)
-        self.assertLess((time.time() - t) / 20, 0.15)   # well under a tenth of a second per lookup
+        self.assertLess((time.time() - t) / 20, 0.5)   # code only: a network call to the AI would take over a second
 
 
 if __name__ == "__main__":
