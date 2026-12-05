@@ -103,8 +103,11 @@ def find_service(query, city=None):
 
 
 # ---------------------------------------------------------------- profile
+TRAITS = ("flat", "house", "balcony", "pets", "kids", "tank")
+
+
 def empty_profile():
-    return {"items": [], "city": None, "home_type": None}
+    return {"items": [], "city": None, "home_type": None, "traits": [], "used": []}
 
 
 def clean_profile(p):
@@ -125,7 +128,10 @@ def clean_profile(p):
             items.append({"id": iid, "last_serviced": last.strftime("%Y-%m") if last else None, "room": room})
     city = str(p.get("city") or "").strip()[:40] or None
     home = str(p.get("home_type") or "").strip()[:30] or None
-    return {"items": items, "city": city, "home_type": home}
+    traits = [t for t in TRAITS if t in (p.get("traits") or [])]
+    ids = {e["id"] for e in kb._load("explore.json")["services"]}
+    used = [u for u in dict.fromkeys(p.get("used") or []) if u in ids]
+    return {"items": items, "city": city, "home_type": home, "traits": traits, "used": used}
 
 
 def save_home_profile(profile, items=None, city=None, home_type=None, last_serviced=None):
@@ -286,6 +292,86 @@ def next_90(prof, items, today, window_days=105, cap=3):
     return out
 
 
+def explore(prof, soon, lang="en", cap=4):
+    """'Not tried yet': home services the customer has not marked as used, for awareness. Matching home facts come first and add a plain
+    'You mentioned ...' line. Never urgent, never more than `cap`. Services already in the next-3-months list are left out."""
+    data = kb._load("explore.json")
+    traits = set(prof.get("traits") or []) | ({"tank"} if any(u["id"] == "water_tank" for u in prof["items"]) else set())
+    used = set(prof.get("used") or [])
+    shown = {(i.get("service") or {}).get("id") for i in soon}
+    names = data["traits"]
+    out = []
+    for pos, e in enumerate(data["services"]):
+        if e["id"] in used or e["service"] in shown or any(r not in traits for r in e.get("requires", [])):
+            continue
+        hit = [t for t in e["traits"] if t in traits]
+        out.append((-len(hit), pos, e, hit))
+    out.sort(key=lambda x: (x[0], x[1]))
+    res = []
+    for _, _, e, hit in out[:cap]:
+        tr = e["hi"] if lang == "hi" else e
+        because = ""
+        if hit:
+            lst = ", ".join(names[t]["hi" if lang == "hi" else "en"] for t in hit)
+            because = data["because"]["hi" if lang == "hi" else "en"].format(list=lst)
+        res.append({"id": e["id"], "title": tr["title"], "what": tr["what"], "because": because, "icon": e["icon"],
+                    "service": resolve_service(e["service"], prof.get("city"))})
+    return res
+
+
+# ---------------------------------------------------------------- a pasted booking confirmation
+_SERVICE_TO_ITEM = {"ac": "ac", "geyser": "geyser", "water_purifier": "ro", "refrigerator": "refrigerator", "washing_machine": "washing_machine",
+                    "chimney": "chimney", "water_tank_cleaning": "water_tank", "painting": "walls", "sofa_cleaning": "sofa", "air_cooler": "air_cooler",
+                    "gas_stove": "gas_stove"}
+_MON = {n.lower(): i for i, n in enumerate(calendar.month_name) if n}
+_MON.update({n.lower(): i for i, n in enumerate(calendar.month_abbr) if n})
+_MON["sept"] = 9
+_MN = r"(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)"
+_DATE_PATTERNS = [
+    (re.compile(r"\b(\d{4})-(\d{1,2})-(\d{1,2})\b"), lambda m: (int(m[1]), int(m[2]), int(m[3]))),
+    (re.compile(r"\b(\d{1,2})(?:st|nd|rd|th)?[\s,.\-]*" + _MN + r"[\s,.\-]*(\d{4})\b", re.I), lambda m: (int(m[3]), _MON[m[2].lower()], int(m[1]))),
+    (re.compile(_MN + r"\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})\b", re.I), lambda m: (int(m[3]), _MON[m[1].lower()], int(m[2]))),
+    (re.compile(r"\b(\d{1,2})[/\-.](\d{1,2})[/\-.](\d{4}|\d{2})\b"), lambda m: ((int(m[3]) + 2000 if int(m[3]) < 100 else int(m[3])), int(m[2]), int(m[1]))),
+    (re.compile(r"\b(\d{1,2})(?:st|nd|rd|th)?\s+" + _MN + r"\b(?![\s,.\-]*\d)", re.I), lambda m: (None, _MON[m[2].lower()], int(m[1]))),
+    (re.compile(_MN + r"\s+(\d{1,2})(?:st|nd|rd|th)?\b(?![,\s]*\d{2,4}\b)", re.I), lambda m: (None, _MON[m[1].lower()], int(m[2]))),
+]
+
+
+def parse_booking(text, today=None):
+    """Reads a booking confirmation the customer pasted: which service and when. Fixed rules, no AI, nothing stored. The customer
+    confirms the result before anything is added. Returns {found, service, item_id, month, used_id, future}."""
+    today = today or date.today()
+    raw = str(text or "")[:4000]
+    words = _tokens(raw.lower())
+    best, score = None, 0
+    for sid, sv in kb.services().items():
+        if sid in ("hub", "native_purifier"):
+            continue
+        for phrase in [sv["name"], sid.replace("_", " ")] + list(sv.get("aliases", [])):
+            pt = _tokens(phrase)
+            if pt and pt <= words and 2 * len(pt) + 1 > score:
+                best, score = sid, 2 * len(pt) + 1
+    found, past, future = [], [], []
+    for rx, conv in _DATE_PATTERNS:
+        for m in rx.finditer(raw):
+            try:
+                y, mo, d = conv(m)
+                if y is None:
+                    y = today.year
+                    if date(y, mo, d) > today:
+                        y -= 1
+                found.append(date(y, mo, d))
+            except (ValueError, KeyError):
+                continue
+    for d in found:
+        (future if d > today else past).append(d)
+    when = max(past) if past else None
+    ids = {e["id"] for e in kb._load("explore.json")["services"]}
+    return {"found": bool(best), "service": resolve_service(best) if best else None, "item_id": _SERVICE_TO_ITEM.get(best),
+            "month": when.strftime("%Y-%m") if when else None, "date": when.isoformat() if when else None,
+            "used_id": best if best in ids else None, "future": bool(future and not past)}
+
+
 def build_care_plan(profile, today=None, horizon_months=12):
     """Tool 2: a dated care plan from the care guide. Fixed rules, no AI, so the dates cannot be invented.
     Units of the same appliance that are due in the same month share one card (for example "Air conditioner (Bedroom, Hall)")."""
@@ -315,7 +401,7 @@ def build_care_plan(profile, today=None, horizon_months=12):
     items.sort(key=lambda x: (x["due"], 0 if x["kind"] == "pro" else 1, x["title"]))
     pro = [i for i in items if i["kind"] == "pro"]
     soon = next_90(prof, items, today)
-    return {"profile": prof, "today": today.isoformat(), "items": items, "soon": soon,
+    return {"profile": prof, "today": today.isoformat(), "items": items, "soon": soon, "explore": explore(prof, soon),
             "summary": {"total": len(items), "pro_jobs": len(pro), "diy": len(items) - len(pro),
                         "due_now": sum(1 for i in items if i["status"] == "overdue" and i["kind"] == "pro"),
                         "unknown": sum(1 for i in items if i["status"] == "no_record" and i["kind"] == "pro"), "soon": len(soon),

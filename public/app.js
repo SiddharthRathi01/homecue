@@ -6,7 +6,7 @@
   const TOOL_LABEL = { save_home_profile: 'Home profile', build_care_plan: 'Plan builder', diagnose_problem: 'Problem helper', find_service: 'Service matcher', create_reminders: 'Calendar file' };
   const URG = { now: 'Act now', soon: 'Soon', can_wait: 'Can wait' };
   const STATUS = { overdue: 'Due now', no_record: 'No record: worth doing', scheduled: 'Scheduled' };
-  const PIC = { ac: 'p-ac', geyser: 'p-geyser', ro: 'p-ro', washing_machine: 'p-washer', refrigerator: 'p-fridge', chimney: 'p-chimney', water_tank: 'p-tank', walls: 'p-roller', air_cooler: 'p-cooler', gas_stove: 'p-stove', sofa: 'p-sofa', electrical: 'p-spark', plumbing: 'p-tap', pest: 'p-bug', cleaning: 'p-spray' };
+  const PIC = { ac: 'p-ac', geyser: 'p-geyser', ro: 'p-ro', washing_machine: 'p-washer', refrigerator: 'p-fridge', chimney: 'p-chimney', water_tank: 'p-tank', walls: 'p-roller', air_cooler: 'p-cooler', gas_stove: 'p-stove', sofa: 'p-sofa', carpenter: 'p-drill', electrical: 'p-spark', plumbing: 'p-tap', pest: 'p-bug', cleaning: 'p-spray' };
   const icon = id => `<svg class="pic"><use href="#${PIC[id] || 'p-spray'}"/></svg>`;
   const wide = () => window.matchMedia('(min-width: 900px)').matches;
   const ymNow = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
@@ -17,8 +17,11 @@
 
   try { if (new URLSearchParams(location.search).get('reset') === '1') { localStorage.removeItem(LS); localStorage.removeItem('homecue.tip'); history.replaceState(null, '', location.pathname); } } catch (e) { /* ignore */ }
   // ------------------------------------------------------------ state
-  let S = { profile: { items: [], city: null, home_type: null }, messages: [], plan: null, filter: 'all', lang: 'auto', lastLang: 'en' };
+  let S = { profile: { items: [], city: null, home_type: null, traits: [], used: [] }, messages: [], plan: null, filter: 'all', lang: 'auto', lastLang: 'en' };
   try { const raw = JSON.parse(localStorage.getItem(LS) || 'null'); if (raw && raw.profile) S = Object.assign(S, raw); } catch (e) { /* start fresh */ }
+  const fixProfile = () => { S.profile.items = S.profile.items || []; S.profile.traits = S.profile.traits || []; S.profile.used = S.profile.used || []; };
+  fixProfile();
+  const hasHome = () => !!(S.profile.items.length || S.profile.traits.length || S.profile.used.length);
   const save = () => { try { localStorage.setItem(LS, JSON.stringify({ profile: S.profile, messages: S.messages.slice(-30), plan: S.plan, filter: S.filter, lang: S.lang, lastLang: S.lastLang })); } catch (e) { /* storage full or blocked */ } };
 
   // ------------------------------------------------------------ helpers
@@ -111,17 +114,29 @@
   }
   function renderPlan() {
     const has = S.plan && S.plan.items;
-    $('#planEmpty').hidden = !!(S.profile.items.length); $('#planBody').hidden = !S.profile.items.length || !has;
-    if (!S.profile.items.length || !has) return;
+    $('#planEmpty').hidden = hasHome(); $('#planBody').hidden = !hasHome() || !has;
+    if (!hasHome() || !has) return;
     const sm = S.plan.summary;
     $('#stDue').textContent = sm.due_now; $('#stPro').textContent = sm.soon; $('#stDiy').textContent = sm.unknown;
     const soon = S.plan.soon || []; $('#soonBox').hidden = !soon.length; $('#soonList').innerHTML = soon.map(taskCard).join(''); $('#addRest').hidden = S.profile.items.length > 2;
+    const ex = S.plan.explore || []; $('#exploreBox').hidden = !ex.length; $('#exploreList').innerHTML = ex.map(exploreCard).join('');
     $$('.segbtn').forEach(b => b.classList.toggle('on', b.dataset.filter === S.filter));
     const items = S.plan.items.filter(i => S.filter === 'all' || i.kind === S.filter);
     const groups = {}; items.forEach(i => { (groups[i.month] = groups[i.month] || []).push(i); });
     $('#planList').innerHTML = Object.keys(groups).map(m => `<div class="month"><h3>${esc(m)}</h3><div class="tasks">${groups[m].map(taskCard).join('')}</div></div>`).join('') || '<p class="muted">Nothing in this view.</p>';
     $$('#planList [data-ics], #soonList [data-ics]').forEach(b => b.addEventListener('click', () => { const it = [...S.plan.items, ...(S.plan.soon || [])].find(x => x.id === b.dataset.ics); if (it) downloadICS([it], 'homecue-' + it.task_id + '.ics'); }));
   }
+  function exploreCard(e) {
+    return `<article class="task"><span class="tk-ic">${icon(e.icon)}</span><div class="tk-body">
+      <div class="tk-top"><h4>${esc(e.title)}</h4></div>
+      <p class="what-s">${esc(e.what)}</p>${e.because ? `<p class="because">${esc(e.because)}</p>` : ''}
+      <div class="actions"><a class="btn primary" href="${esc(e.service.url)}" target="_blank" rel="noopener noreferrer">See it on Urban Company &#8599;</a><button class="btn" type="button" data-used="${esc(e.id)}">I have used this</button></div></div></article>`;
+  }
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('[data-used]'); if (!b) return;
+    if (!S.profile.used.includes(b.dataset.used)) S.profile.used.push(b.dataset.used);
+    save(); await refreshPlan(); renderPlan(); toast('Marked as used. It will not show again.');
+  });
   const everyText = n => ({ 2: 'every 2 months', 3: 'every 3 months', 6: 'every 6 months', 12: 'every year', 24: 'every 2 years', 60: 'every 5 years' }[n] || (n ? `every ${n} months` : ''));
   function statusChip(i) {
     if (i.status === 'overdue') return '<span class="due overdue">Due now</span>';
@@ -157,7 +172,27 @@
     if (its.some(i => i.status === 'no_record')) return { cls: 'unk', text: 'Date not known' };
     return { cls: '', text: 'Next service ' + its[0].month };
   }
+  const TRAIT_CHIPS = [['flat', 'Flat'], ['house', 'Independent house'], ['balcony', 'Balcony'], ['pets', 'Pets'], ['kids', 'Young kids'], ['tank', 'Overhead water tank']];
+  const USED_CHIPS = [['plumbing', 'Plumbers'], ['electrician', 'Electricians'], ['pest_control', 'Pest control'], ['home_cleaning', 'Full home cleaning'], ['bathroom_cleaning', 'Bathroom cleaning'], ['kitchen_cleaning', 'Kitchen cleaning'],
+    ['sofa_cleaning', 'Sofa and carpet'], ['water_tank_cleaning', 'Water tank cleaning'], ['termite', 'Termite control'], ['carpenter', 'Carpenters'], ['furniture_assembly', 'Furniture assembly'], ['painting', 'Painting']];
+  function paintChips() {
+    $('#traitChips').innerHTML = TRAIT_CHIPS.map(([id, l]) => `<button type="button" class="tchip" data-trait="${id}" aria-pressed="${S.profile.traits.includes(id)}">${esc(l)}</button>`).join('');
+    $('#usedChips').innerHTML = USED_CHIPS.map(([id, l]) => `<button type="button" class="tchip" data-usedchip="${id}" aria-pressed="${S.profile.used.includes(id)}">${esc(l)}</button>`).join('');
+  }
+  let chipTimer;
+  const chipSaved = () => { save(); clearTimeout(chipTimer); chipTimer = setTimeout(async () => { await refreshPlan(); }, 350); };
+  $('#traitChips').addEventListener('click', e => {
+    const b = e.target.closest('[data-trait]'); if (!b) return; const id = b.dataset.trait; const t = S.profile.traits;
+    if (t.includes(id)) t.splice(t.indexOf(id), 1); else { t.push(id); const other = id === 'flat' ? 'house' : id === 'house' ? 'flat' : null; if (other && t.includes(other)) t.splice(t.indexOf(other), 1); }
+    paintChips(); chipSaved();
+  });
+  $('#usedChips').addEventListener('click', e => {
+    const b = e.target.closest('[data-usedchip]'); if (!b) return; const id = b.dataset.usedchip; const u = S.profile.used;
+    if (u.includes(id)) u.splice(u.indexOf(id), 1); else u.push(id);
+    paintChips(); chipSaved();
+  });
   function renderHome() {
+    paintChips();
     const max = ymNow(); const its = S.profile.items; const st = its.map((u, i) => unitState(i));
     const need = st.filter(x => x.cls === 'now').length;
     $('#homeSummary').innerHTML = its.length ? `<span class="dot ${need ? 'warn' : 'ok'}"></span>${its.length} item${its.length > 1 ? 's' : ''} at home &middot; ${need ? need + ' due now' : 'nothing is due now'}` : 'Nothing added yet. Tap the button below to add what your home has.';
@@ -197,7 +232,7 @@
   document.addEventListener('click', e => { if (e.target.closest('[data-open-setup]')) openSheet(); });
   $('#buildPlan').addEventListener('click', async () => {
     const items = []; $$('.iitem.on').forEach(el => $$('.unit', el).forEach(u => items.push({ id: el.dataset.id, last_serviced: $('.ls', u).value || null, room: $('.room', u).value.trim() || null })));
-    S.profile = { items, city: $('#city').value || null, home_type: $('#homeType').value || null };
+    S.profile = Object.assign({}, S.profile, { items, city: $('#city').value || null, home_type: $('#homeType').value || null });
     const btn = $('#buildPlan'); btn.disabled = true; btn.textContent = 'Building…';
     await refreshPlan(); btn.disabled = false; btn.textContent = 'Build my plan'; closeSheet(); save(); refreshIntro();
     if (S.plan) {
@@ -205,6 +240,38 @@
       pushBot(`Your plan is ready: **${sm.pro_jobs} jobs** a professional can do and **${sm.diy} things** you can do yourself over the next 12 months. Open **My plan** to see it and save reminders to your calendar. You can also ask me anything, like *my AC is not cooling*.`, { plan: true });
     }
     showTab('plan');
+  });
+
+  // ------------------------------------------------------------ paste a booking confirmation
+  let read = null;
+  const openPaste = () => { $('#pasteText').value = ''; $('#pasteOut').hidden = true; read = null; $('#paste').hidden = false; $('#pasteText').focus({ preventScroll: true }); };
+  const closePaste = () => { $('#paste').hidden = true; };
+  $('#pasteBtn').addEventListener('click', openPaste); $('#closePaste').addEventListener('click', closePaste);
+  $('#paste').addEventListener('click', e => { if (e.target.id === 'paste') closePaste(); });
+  $('#pasteRead').addEventListener('click', async () => {
+    const text = $('#pasteText').value.trim(); if (!text) { toast('Paste the confirmation message first.'); return; }
+    const btn = $('#pasteRead'); btn.disabled = true;
+    try { read = await api('/api/booking', { text }); } catch (e) { toast('Could not read that. Please try again.'); btn.disabled = false; return; }
+    btn.disabled = false; const out = $('#pasteOut'); out.hidden = false;
+    if (!read.found) { out.innerHTML = "<p>I could not find an Urban Company service in that text. You can still add what your home has with <b>Add or change what my home has</b>.</p>"; return; }
+    const track = read.item_id || read.used_id;
+    out.innerHTML = `<p>I read: <b>${esc(read.service.name)}</b>${read.month ? '' : ', but I could not find the date'}.</p>`
+      + (read.future ? '<p class="muted small">That date is in the future, so this looks like a booking still to happen. Add the month after the service is done.</p>' : '')
+      + (track ? `<label>When was it done? (month)<input type="month" id="pasteMonth" max="${ymNow()}" value="${esc(read.month || '')}"></label>
+        <p class="muted small">${read.item_id ? 'HomeCue will add it to your home with this date and work out the next service.' : 'HomeCue will mark this service as used.'}</p>
+        <div class="row-btns"><button class="btn primary" id="pasteAdd" type="button">Add to my home</button><button class="btn" id="pasteNo" type="button">Not right</button></div>`
+        : "<p class='muted small'>HomeCue does not track this service yet, so there is nothing to add.</p>");
+  });
+  document.addEventListener('click', async e => {
+    if (e.target.id === 'pasteNo') { $('#pasteOut').hidden = true; return; }
+    if (e.target.id !== 'pasteAdd' || !read) return;
+    const month = ($('#pasteMonth') && $('#pasteMonth').value) || null;
+    if (read.item_id) {
+      const same = S.profile.items.find(u => u.id === read.item_id && !u.last_serviced);
+      if (same) same.last_serviced = month; else if (!S.profile.items.some(u => u.id === read.item_id && u.last_serviced === month)) S.profile.items.push({ id: read.item_id, last_serviced: month, room: null });
+    }
+    if (read.used_id && !S.profile.used.includes(read.used_id)) S.profile.used.push(read.used_id);
+    S.profile.city = S.profile.city || null; save(); closePaste(); await refreshPlan(); refreshIntro(); renderHome(); renderPlan(); toast('Added. Your plan is updated.');
   });
 
   // ------------------------------------------------------------ chat
@@ -284,7 +351,7 @@
       // 2) the AI half: it explains the result in a sentence or two
       const r = await api('/api/chat', { message: text, history, profile: S.profile, lang: S.lang });
       await quick;
-      if (r.profile) S.profile = r.profile;
+      if (r.profile) { S.profile = r.profile; fixProfile(); }
       if (r.lang) S.lastLang = r.lang;
       const ui = r.ui || {};
       if (ui.plan) { S.plan = ui.plan; updateBadge(); }
@@ -451,14 +518,14 @@
     startTeaser();
     if (location.hash === '#homecue') openHC('chat');
     try { const c = await api('/api/catalog'); if (c.items && c.items.length) catalog = c.items; if (c.cities) fillCities(c.cities); else fillCities(null); nativeFacts = c.native || null; $('#acCity').innerHTML = $('#city').innerHTML; renderAccount(); } catch (e) { /* keep built-in list */ }
-    if (S.profile.items.length && !S.plan) refreshPlan();
+    if (hasHome() && !S.plan) refreshPlan();
     // Local testing only (never runs on the live site): ?script=[{"profile":{...}},{"send":"..."},{"tab":"plan"}]
     if (['localhost', '127.0.0.1'].includes(location.hostname)) {
       const raw = new URLSearchParams(location.search).get('script');
       if (raw) {
         try {
           for (const step of JSON.parse(raw)) {
-            if (step.profile) { S.profile = step.profile; save(); await refreshPlan(); refreshIntro(); }
+            if (step.profile) { S.profile = step.profile; fixProfile(); save(); await refreshPlan(); refreshIntro(); }
             if (step.send) { if ($('#hc').hidden) openHC('chat'); await send(step.send); }
             if (step.open) openHC(step.open);
             if (step.close) closeHC();
@@ -466,6 +533,7 @@
             if (step.sheet) openSheet();
             if (step.pane) showPane(step.pane);
             if (step.click) { const el = $(step.click); if (el) el.click(); }
+            if (step.type) { const el = $(step.type[0]); if (el) el.value = step.type[1]; }
             if (step.mic) $('#mic').click();
             if (step.wait) await new Promise(r => setTimeout(r, step.wait));
           }

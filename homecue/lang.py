@@ -84,7 +84,9 @@ def localize_plan(plan, lang):
     def tr(i):
         t = tasks.get(i["task_id"])
         return dict(i, title=t["title"], detail=t["detail"], basis=t["basis"]) if t else i
-    return dict(plan, items=[tr(i) for i in plan["items"]], soon=[tr(i) for i in plan.get("soon", [])])
+    from . import tools
+    return dict(plan, items=[tr(i) for i in plan["items"]], soon=[tr(i) for i in plan.get("soon", [])],
+                explore=tools.explore(plan["profile"], plan.get("soon", []), "hi"))
 
 
 def localize_ui(ui, lang):

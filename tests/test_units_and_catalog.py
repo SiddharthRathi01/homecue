@@ -90,3 +90,48 @@ class NextThreeMonths(unittest.TestCase):
         tr = kb._load("i18n.json")["hi"]["tasks"]
         for tid in ids | {"cue_" + c["id"] for c in kb._load("seasons.json")["cues"]}:
             self.assertIn(tid, tr, tid)
+
+
+class AwarenessFeatures(unittest.TestCase):
+    def test_not_tried_yet_hides_used_and_orders_by_home_facts(self):
+        prof = {"items": [], "traits": ["pets", "tank"], "used": ["plumbing", "pest_control"]}
+        ex = tools.build_care_plan(prof, date(2026, 12, 5))["explore"]
+        ids = [e["id"] for e in ex]
+        self.assertLessEqual(len(ids), 4)
+        self.assertNotIn("plumbing", ids)
+        self.assertNotIn("pest_control", ids)
+        self.assertIn("water_tank_cleaning", ids)
+        self.assertTrue(all(e["service"]["url"].startswith("https://www.urbancompany.com/") for e in ex))
+
+    def test_tank_cleaning_needs_a_tank(self):
+        ids = [e["id"] for e in tools.build_care_plan({"items": []}, date(2026, 12, 5))["explore"]]
+        self.assertNotIn("water_tank_cleaning", ids)
+        self.assertNotIn("termite", ids)   # only for an independent house
+
+    def test_explore_has_no_urgent_wording(self):
+        for e in kb._load("explore.json")["services"]:
+            for word in ("urgent", "must", "overdue", "limited time", "discount", "offer"):
+                self.assertNotIn(word, (e["title"] + " " + e["what"]).lower())
+
+    def test_hindi_explore_cards(self):
+        from homecue import lang
+        plan = lang.localize_plan(tools.build_care_plan({"items": [], "traits": ["pets"]}, date(2026, 12, 5)), "hi")
+        self.assertTrue(any("इ" <= ch <= "ह" for ch in plan["explore"][0]["title"]))
+        self.assertIn("आपने बताया", plan["explore"][0]["because"])
+
+    def test_profile_keeps_only_known_traits_and_services(self):
+        p = tools.clean_profile({"traits": ["pets", "evil", "pets"], "used": ["plumbing", "nope", "plumbing"]})
+        self.assertEqual(p["traits"], ["pets"])
+        self.assertEqual(p["used"], ["plumbing"])
+
+    def test_booking_confirmation_reading(self):
+        t = date(2026, 12, 5)
+        r = tools.parse_booking("Booking confirmed! AC Service and Repair on 3 Dec 2026 at 4 PM. Booking ID 123", t)
+        self.assertEqual((r["service"]["id"], r["item_id"], r["month"]), ("ac", "ac", "2026-12"))
+        r = tools.parse_booking("Your Bathroom cleaning is scheduled for 20/12/2026", t)
+        self.assertEqual((r["used_id"], r["month"], r["future"]), ("bathroom_cleaning", None, True))   # a future date is not a completed service
+        r = tools.parse_booking("Plumber visit done on 12th November, 2026", t)
+        self.assertEqual((r["service"]["id"], r["month"]), ("plumbing", "2026-11"))
+        r = tools.parse_booking("Water purifier service on Nov 3", t)
+        self.assertEqual((r["item_id"], r["month"]), ("ro", "2026-11"))
+        self.assertFalse(tools.parse_booking("hello there, nothing here", t)["found"])

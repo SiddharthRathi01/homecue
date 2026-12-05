@@ -12,6 +12,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 HOME = {"profile": {"items": [{"id": "ac", "last_serviced": "2026-03", "room": "Bedroom"}, {"id": "ac", "last_serviced": None, "room": "Hall"}, {"id": "geyser", "last_serviced": None},
                               {"id": "ro", "last_serviced": "2026-01"}, {"id": "washing_machine", "last_serviced": "2026-09"}, {"id": "refrigerator", "last_serviced": None}], "city": "Pune", "home_type": "2BHK flat"}}
+HOME2 = {"profile": {"items": [{"id": "ac", "last_serviced": "2026-12", "room": "Bedroom"}], "city": "Pune", "traits": ["pets", "tank"], "used": ["plumbing"]}}
 S = [
     ("Home screen loads", [{"wait": 300}], ["Women's Salon", "Men's Salon", "Home Painting", "Your bookings", "Account"], ["Concept prototype", "Rewards"]),
     ("Native screen shows the purifiers and locks", [{"pane": "nativeView"}, {"wait": 1500}], ["Native M3 Pro", "Lock Ultra", "See it on Urban Company"], []),
@@ -20,6 +21,9 @@ S = [
     ("Chat opens with problem tiles and ask box", [{"open": "chat"}, {"wait": 300}], ["Something wrong at home?", "See more problems", "Tell me what's wrong", "TV not working", "Laptop"], []),
     ("Plan shows several ACs on one card and calendar choices", [HOME, {"open": "plan"}, {"wait": 800}], ["Air conditioner (Bedroom, Hall)", "Add to calendar", "calendar.google.com", "Next 3 months", "Typical: every"], []),
     ("My home lists every unit with its status", [HOME, {"open": "home"}, {"wait": 800}], ["Bedroom", "Hall", "Last serviced", "Date not known", "6 items at home"], []),
+    ("Not tried yet: services that fit the home, with a reason", [HOME2, {"open": "plan"}, {"wait": 800}], ["You mentioned pets", "I have used this", "Pest control", "A treatment for cockroaches"], ["Plumbers for leaks"]),
+    ("About your home and services used appear on My home", [HOME2, {"open": "home"}, {"wait": 800}], ["Overhead water tank", "Urban Company services I have used", "Paste a booking confirmation"], []),
+    ("Paste a booking confirmation: read it, then add it", [HOME2, {"open": "home"}, {"click": "#pasteBtn"}, {"type": ["#pasteText", "Your Geyser service and repair on 3 Dec 2026 is confirmed"]}, {"click": "#pasteRead"}, {"wait": 1200}], ["I read:", "Geyser service and repair", "Add to my home", "2026-12"], []),
     ("Setup sheet: no quick-pick button, units can be added", [{"open": "chat"}, {"sheet": 1}, {"wait": 500}], ["What does your home have?", "Add another"], ["usual five"]),
     ("English problem: card first, then the AI sentence", [{"open": "chat"}, {"send": "My AC is not cooling"}, {"wait": 6000}], ["AC not cooling", "Likely causes", "Did that fix it?", "Checked with"], []),
     ("Hindi problem: card and labels in Hindi", [{"open": "chat"}, {"send": "मेरा एसी ठंडा नहीं कर रहा"}, {"wait": 6000}], ["संभावित कारण", "क्या इससे ठीक हो गया?"], []),

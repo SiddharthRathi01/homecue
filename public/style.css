@@ -468,3 +468,20 @@ button { font-family: inherit; }
 .stars button.on { color: #F5B301; }
 .offer-card { display: flex; gap: 12px; align-items: center; background: #F5F5F5; border-radius: 12px; padding: 12px; font-size: 14.5px; }
 .offer-card .rb-ic { flex: none; background: #fff; }
+
+/* home facts, services used, paste a confirmation, not tried yet */
+.btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0; }
+.hcard { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.hcard .sec-h { margin: 0; }
+.tchips { display: flex; flex-wrap: wrap; gap: 8px; }
+.tchip { background: #fff; border: 1px solid #D5D5DA; color: var(--ink); border-radius: 999px; padding: 8px 14px; font: 500 14px var(--sans); cursor: pointer; min-height: 38px; }
+.tchip:hover { background: var(--tile); }
+.tchip[aria-pressed="true"] { background: #111; border-color: #111; color: #fff; }
+#pasteText { width: 100%; font: 14.5px var(--sans); border: 1px solid #D0D0D5; border-radius: 10px; padding: 10px; resize: vertical; box-sizing: border-box; }
+#pasteOut { background: #F5F5F5; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+#pasteOut p { margin: 0; font-size: 14.5px; }
+#pasteOut label { display: flex; flex-direction: column; gap: 2px; font-size: 12.5px; color: var(--soft); }
+#pasteOut input[type=month] { font: 14px var(--sans); padding: 7px 8px; border: 1px solid #D0D0D5; border-radius: 8px; background: #fff; max-width: 200px; }
+.task .because { font-size: 12.5px; color: var(--soft); margin: 2px 0 0; }
+.task .what-s { font-size: 14px; margin: 2px 0 6px; color: #333; }
+#exploreBox { margin-top: 16px; }

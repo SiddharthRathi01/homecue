@@ -1,0 +1,53 @@
+{
+  "_about": "Urban Company home services a customer may not know about. HomeCue shows a few of them under 'Not tried yet', only the ones the customer has not marked as used, with a plain one-line description. Nothing here claims urgency. 'traits' are home facts the customer told us; a match only changes the order and the sentence 'You mentioned ...'.",
+  "traits": {
+    "flat": {"en": "a flat", "hi": "फ्लैट"},
+    "house": {"en": "an independent house", "hi": "अपना मकान"},
+    "balcony": {"en": "a balcony", "hi": "बालकनी"},
+    "pets": {"en": "pets", "hi": "पालतू जानवर"},
+    "kids": {"en": "young kids", "hi": "छोटे बच्चे"},
+    "tank": {"en": "an overhead water tank", "hi": "छत की पानी की टंकी"}
+  },
+  "services": [
+    {"id": "pest_control", "service": "pest_control", "icon": "pest", "traits": ["pets", "kids"],
+     "title": "Pest control", "what": "A treatment for cockroaches, ants and other common household pests.",
+     "hi": {"title": "कीट नियंत्रण (पेस्ट कंट्रोल)", "what": "तिलचट्टे, चींटियों और दूसरे आम घरेलू कीड़ों के लिए इलाज।"}},
+    {"id": "home_cleaning", "service": "home_cleaning", "icon": "cleaning", "traits": ["balcony", "kids"],
+     "title": "Full home deep cleaning", "what": "A thorough clean of the whole home in one visit.",
+     "hi": {"title": "पूरे घर की डीप क्लीनिंग", "what": "एक विज़िट में पूरे घर की गहरी सफ़ाई।"}},
+    {"id": "bathroom_cleaning", "service": "bathroom_cleaning", "icon": "cleaning", "traits": [],
+     "title": "Bathroom deep cleaning", "what": "Deep cleaning of the bathrooms, tiles and fittings.",
+     "hi": {"title": "बाथरूम की डीप क्लीनिंग", "what": "बाथरूम, टाइल और फ़िटिंग की गहरी सफ़ाई।"}},
+    {"id": "kitchen_cleaning", "service": "kitchen_cleaning", "icon": "cleaning", "traits": [],
+     "title": "Kitchen deep cleaning", "what": "Deep cleaning of the kitchen, including surfaces and fittings.",
+     "hi": {"title": "किचन की डीप क्लीनिंग", "what": "रसोई की सतहों और फ़िटिंग समेत गहरी सफ़ाई।"}},
+    {"id": "sofa_cleaning", "service": "sofa_cleaning", "icon": "sofa", "traits": ["kids", "pets"],
+     "title": "Sofa and carpet cleaning", "what": "Professional cleaning of sofas and carpets.",
+     "hi": {"title": "सोफ़ा और कालीन की सफ़ाई", "what": "सोफ़ा और कालीन की प्रोफेशनल सफ़ाई।"}},
+    {"id": "water_tank_cleaning", "service": "water_tank_cleaning", "icon": "water_tank", "traits": ["tank"], "requires": ["tank"],
+     "title": "Water tank cleaning", "what": "Cleaning of the overhead water tank by a plumber.",
+     "hi": {"title": "पानी की टंकी की सफ़ाई", "what": "प्लंबर द्वारा छत की पानी की टंकी की सफ़ाई।"}},
+    {"id": "termite", "service": "termite", "icon": "pest", "traits": ["house"],
+     "title": "Termite control", "what": "Treatment for termites in walls, wood and furniture.",
+     "hi": {"title": "दीमक नियंत्रण", "what": "दीवारों, लकड़ी और फ़र्नीचर में दीमक का इलाज।"}},
+    {"id": "plumbing", "service": "plumbing", "icon": "plumbing", "traits": [],
+     "title": "Plumbers", "what": "Plumbers for leaks, taps, drains and pipe work.",
+     "hi": {"title": "प्लंबर", "what": "लीकेज, नल, नाली और पाइप के काम के लिए प्लंबर।"}},
+    {"id": "electrician", "service": "electrician", "icon": "electrical", "traits": [],
+     "title": "Electricians", "what": "Electricians for switches, fans, wiring and fittings.",
+     "hi": {"title": "इलेक्ट्रीशियन", "what": "स्विच, पंखे, वायरिंग और फ़िटिंग के लिए इलेक्ट्रीशियन।"}},
+    {"id": "carpenter", "service": "carpenter", "icon": "carpenter", "traits": [],
+     "title": "Carpenters", "what": "Carpenters for furniture repair, doors and fittings.",
+     "hi": {"title": "कारपेंटर", "what": "फ़र्नीचर की मरम्मत, दरवाज़े और फ़िटिंग के लिए कारपेंटर।"}},
+    {"id": "furniture_assembly", "service": "furniture_assembly", "icon": "carpenter", "traits": [],
+     "title": "Furniture assembly", "what": "Someone to put together a bed, wardrobe or other flat-pack furniture.",
+     "hi": {"title": "फ़र्नीचर असेंबली", "what": "बेड, अलमारी या दूसरा फ़्लैट-पैक फ़र्नीचर जोड़ने के लिए।"}},
+    {"id": "painting", "service": "painting", "icon": "walls", "traits": [],
+     "title": "Home painting", "what": "Painting for rooms or the whole home.",
+     "hi": {"title": "होम पेंटिंग", "what": "कमरों या पूरे घर की पेंटिंग।"}}
+  ],
+  "because": {
+    "en": "You mentioned {list}.",
+    "hi": "आपने बताया: {list}।"
+  }
+}
