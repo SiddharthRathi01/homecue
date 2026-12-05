@@ -52,3 +52,19 @@ class FastPath(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=1)
+
+
+class HowOftenQuestions(unittest.TestCase):
+    HOME = {"items": [{"id": "ro", "last_serviced": "2026-01"}, {"id": "ac", "last_serviced": None}], "city": "Pune"}
+
+    def test_how_often_goes_to_the_plan_not_a_fault_card(self):
+        from datetime import date
+        for q in ("How often should I clean my RO filters?", "how often should I service my AC", "kitni baar geyser saaf karna chahiye",
+                  "मेरे एसी की सर्विस कितनी बार करानी चाहिए"):
+            r = agent.lookup(q, self.HOME, date(2026, 12, 5))
+            self.assertEqual(r["route"], "build_care_plan", q)
+
+    def test_a_fault_with_how_often_is_still_a_fault(self):
+        from datetime import date
+        r = agent.lookup("my tap drips, how often should I clean it", self.HOME, date(2026, 12, 5))
+        self.assertEqual(r["route"], "diagnose_problem")

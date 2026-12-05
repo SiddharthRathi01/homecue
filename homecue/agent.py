@@ -143,12 +143,13 @@ def _emergency(message, state, today, ui):
 _HOWWHEN = re.compile(r"\b(kab|kaise|kyun|kyu|how|when|why)\b|\u0915\u092c|\u0915\u0948\u0938\u0947|\u0915\u094d\u092f\u094b\u0902", re.I)
 _ASK_SERVICE = re.compile(r"(?:\b(do you do|do you provide|does urban company|can someone|someone to|anyone to|assemble|assembly|do you (also )?(have|offer|do)|do you have|do you offer|which (urban company )?service|who can|who should|any (one|body)|can i get|looking for|i need an?|i want an?|find me|book|call a|get me an?)\b|chahiye|chahie|milega|mil jayega|kaun sa|kon sa|kahan se|चाहिए|चाहिये|मिलेगा|कौन सा|कौन सी)", re.I)
 _PLAN_WORDS = re.compile(r"\b(plan|schedule|due|maintain|maintenance|remind|reminder|calendar|upkeep|myself|diy|yourself)\b", re.I)
+_MAINT_Q = re.compile(r"\b(how (often|frequently|many times|regularly)|when (should|do) i (clean|service|change|replace|get)|kitni baar|kitne (din|mahine|saal) (mein|me|baad)|kab (karwana|karana|badalna|saaf))\b|कितनी बार|कितने (महीने|दिन|साल)", re.I)
 _NATIVE = re.compile(r"\bnative\b|smart (door )?locks?\b|\bm[0-3]( pro)?\b", re.I)
 
 
 def _asks_service(message):
     """A request for a service ("do you have carpenters?", "bijli wala chahiye"), not a how-to or when question."""
-    return bool(_ASK_SERVICE.search(message)) and not _HOWWHEN.search(message)
+    return bool(_ASK_SERVICE.search(message)) and not _HOWWHEN.search(message) and not _MAINT_Q.search(message)
 
 
 def _guard_tool(message, state, today, ui):
@@ -163,6 +164,12 @@ def _guard_tool(message, state, today, ui):
             ui["profile"] = sv["profile"]
             ui["plan"] = tools.build_care_plan(sv["profile"], today)
             return "save_home_profile", {"items": ids}, {"saved": sv["saved"], "not_recognised": sv["not_recognised"], "message": sv["message"]}
+    if _MAINT_Q.search(message) and not _SYMPTOM.search(message):   # "how often should I clean my RO filters?" is about upkeep, not a fault
+        if prof["items"]:
+            plan = tools.build_care_plan(prof, today)
+            ui["plan"] = plan
+            return "build_care_plan", {}, tools.plan_digest(plan)
+        return None
     r = tools.diagnose_problem(message, None, prof, prof.get("city"))
     if r.get("matched"):
         ui["diagnosis"] = r
