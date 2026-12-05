@@ -193,9 +193,9 @@
           <div><h1 id="hcTitle">HomeCue</h1><p>AI home care planner</p></div>
         </div>
         <nav class="tabs" role="tablist" aria-label="Sections">
-          <button role="tab" id="tab-chat" aria-selected="true" data-tab="chat">Chat</button>
-          <button role="tab" id="tab-plan" aria-selected="false" data-tab="plan">My plan <span id="planCount" class="pill" hidden></span></button>
-          <button role="tab" id="tab-home" aria-selected="false" data-tab="home">My home</button>
+          <button role="tab" id="tab-chat" aria-selected="true" data-tab="chat"><svg class="ico" aria-hidden="true"><use href="#i-hc"/></svg><span>Chat</span></button>
+          <button role="tab" id="tab-plan" aria-selected="false" data-tab="plan"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg><span>My plan <span id="planCount" class="pill" hidden></span></span></button>
+          <button role="tab" id="tab-home" aria-selected="false" data-tab="home"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg><span>My home</span></button>
         </nav>
       </div>
     </header>
@@ -251,6 +251,7 @@
           <form id="composer" class="composer" autocomplete="off">
             <label class="sr" for="msg">Message HomeCue</label>
             <button id="mic" class="mic" type="button" aria-label="Speak your question"><svg class="ico"><use href="#i-mic"/></svg></button>
+            <span id="wave" class="wave" hidden aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
             <input id="msg" type="text" maxlength="600" placeholder="Tell me what's wrong, or tap the mic" enterkeyhint="send">
             <button class="btn primary send" type="submit" id="send">Send</button>
           </form>
@@ -265,6 +266,7 @@
           <p>Tell HomeCue what your home has and it builds a dated care plan for the year.</p>
           <button class="btn primary" data-open-setup>Set up my home</button>
         </div>
+        <div id="planSkel" class="skel" hidden aria-hidden="true"><i></i><i></i><i></i></div>
         <div id="planBody" hidden>
           <div class="ph">
             <p class="ph-k">Your home, next 12 months</p>
@@ -275,6 +277,7 @@
             </div>
             <button class="btn primary" id="icsAll"><svg class="ico"><use href="#i-cal"/></svg>Save all reminders to my calendar</button>
           </div>
+          <div id="ribbon" class="ribbon" aria-label="Your year at a glance"></div>
           <div id="soonBox" class="soon" hidden>
             <h3 class="sec-h">Next 3 months</h3>
             <div id="soonList" class="tasks"></div>
@@ -302,6 +305,7 @@
           <h2>My home</h2>
           <p class="muted">HomeCue remembers what your home has and when each thing was last serviced. It uses this to work out what is due and when. Update a date after a service and your plan updates.</p>
         </div>
+        <div id="homeGrid" class="hg-grid"></div>
         <div id="homeSummary" class="home-sum"></div>
         <div id="homeList" class="ulist"></div>
         <div class="btn-row"><button class="btn" type="button" data-open-setup>Add or change what my home has</button></div>
@@ -319,6 +323,27 @@
       </section>
       </div>
     </main>
+
+    <!-- first visit: three short screens -->
+    <div id="welcome" class="welcome" hidden role="dialog" aria-modal="true" aria-label="Welcome to HomeCue">
+      <button class="wl-skip" id="wlSkip" type="button">Skip</button>
+      <div class="wl-slides">
+        <div class="wl-slide" data-i="0">
+          <div class="wl-art"><span><svg class="pic"><use href="#p-ac"/></svg></span><span><svg class="pic"><use href="#p-geyser"/></svg></span><span><svg class="pic"><use href="#p-ro"/></svg></span></div>
+          <h2>Tell me what your home has</h2><p>Tap your AC, geyser, water purifier and more. It takes about 30 seconds.</p>
+        </div>
+        <div class="wl-slide" data-i="1" hidden>
+          <div class="wl-art"><span class="dark"><svg class="ico"><use href="#i-cal"/></svg></span><span><svg class="pic"><use href="#p-roller"/></svg></span><span><svg class="pic"><use href="#p-spray"/></svg></span></div>
+          <h2>Get a plan for the year</h2><p>See what your home needs and when, with the Urban Company service for each job. Save the reminders to your own calendar.</p>
+        </div>
+        <div class="wl-slide" data-i="2" hidden>
+          <div class="wl-art"><span><svg class="pic"><use href="#p-tap"/></svg></span><span><svg class="pic"><use href="#p-bug"/></svg></span><span class="dark"><svg class="ico"><use href="#i-mic"/></svg></span></div>
+          <h2>Ask when something breaks</h2><p>Type or speak, in English or Hindi. You get safe steps to try first, and only then a professional.</p>
+        </div>
+      </div>
+      <div class="wl-foot"><div class="wl-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+        <button class="btn primary" id="wlNext" type="button">Next</button></div>
+    </div>
   </section>
 
   <!-- ================= SETUP SHEET ================= -->

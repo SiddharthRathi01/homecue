@@ -15,7 +15,7 @@
     { id: 'washing_machine', label: 'Washing machine' }, { id: 'refrigerator', label: 'Refrigerator' }, { id: 'chimney', label: 'Kitchen chimney' },
     { id: 'water_tank', label: 'Overhead water tank' }, { id: 'walls', label: 'Wall paint' }];
 
-  try { if (new URLSearchParams(location.search).get('reset') === '1') { localStorage.removeItem(LS); localStorage.removeItem('homecue.tip'); history.replaceState(null, '', location.pathname); } } catch (e) { /* ignore */ }
+  try { if (new URLSearchParams(location.search).get('reset') === '1') { localStorage.removeItem(LS); localStorage.removeItem('homecue.tip'); history.replaceState(null, '', location.pathname); localStorage.removeItem('homecue.welcome'); } } catch (e) { /* ignore */ }
   // ------------------------------------------------------------ state
   let S = { profile: { items: [], city: null, home_type: null, traits: [], used: [] }, messages: [], plan: null, filter: 'all', lang: 'auto', lastLang: 'en' };
   try { const raw = JSON.parse(localStorage.getItem(LS) || 'null'); if (raw && raw.profile) S = Object.assign(S, raw); } catch (e) { /* start fresh */ }
@@ -54,7 +54,7 @@
     } finally { clearTimeout(to); }
   }
 
-  const EN_L = { causes: 'Likely causes', safe: 'Safe things to try first', now: 'Do this now', pro: 'When to call a professional', now_b: 'Act now', soon: 'Soon', can_wait: 'Can wait', nobook: 'No booking needed yet. Try the steps first.', ifcont: 'If it continues: ', onuc: ' on Urban Company', checked: 'Checked with:', fixed: 'Did that fix it?', yes: 'Yes, fixed', no: 'Still not working', summary: 'Copy a summary for the booking', copied: 'Summary copied', yes_msg: "Glad that fixed it. If it comes back, I'm here.", no_msg: 'Okay.' };
+  const EN_L = { causes: 'Likely causes', safe: 'Safe things to try first', now: 'Do this now', pro: 'When to call a professional', now_b: 'Act now', soon: 'Soon', can_wait: 'Can wait', nobook: 'No booking needed yet. Try the steps first.', ifcont: 'If it continues: ', onuc: ' on Urban Company', checked: 'Checked with:', fixed: 'Did that fix it?', tried: 'tried', alldone: 'You have tried every safe step. If it still is not working, a professional is the next step.', yes: 'Yes, fixed', no: 'Still not working', summary: 'Copy a summary for the booking', copied: 'Summary copied', yes_msg: "Glad that fixed it. If it comes back, I'm here.", no_msg: 'Okay.' };
   const Lof = m => (m && m.labels) || EN_L;
   const planLang = () => (S.lang !== 'auto' ? S.lang : (S.lastLang || 'en'));
   // ------------------------------------------------------------ tabs
@@ -114,16 +114,17 @@
   }
   function renderPlan() {
     const has = S.plan && S.plan.items;
-    $('#planEmpty').hidden = hasHome(); $('#planBody').hidden = !hasHome() || !has;
+    $('#planEmpty').hidden = hasHome(); $('#planBody').hidden = !hasHome() || !has; $('#planSkel').hidden = !(hasHome() && !has);
     if (!hasHome() || !has) return;
     const sm = S.plan.summary;
     $('#stDue').textContent = sm.due_now; $('#stPro').textContent = sm.soon; $('#stDiy').textContent = sm.unknown;
+    renderRibbon();
     const soon = S.plan.soon || []; $('#soonBox').hidden = !soon.length; $('#soonList').innerHTML = soon.map(miniCard).join('');
     const ex = S.plan.explore || []; $('#exploreBox').hidden = !ex.length; $('#exploreList').innerHTML = ex.map(exploreCard).join('');
     $$('.segbtn').forEach(b => b.classList.toggle('on', b.dataset.filter === S.filter));
     const items = S.plan.items.filter(i => S.filter === 'all' || i.kind === S.filter);
     const groups = {}; items.forEach(i => { (groups[i.month] = groups[i.month] || []).push(i); });
-    $('#planList').innerHTML = Object.keys(groups).map(m => `<div class="month"><h3>${esc(m)}</h3><div class="tasks">${groups[m].map(taskCard).join('')}</div></div>`).join('') || '<p class="muted">Nothing in this view.</p>';
+    $('#planList').innerHTML = Object.keys(groups).map(m => `<div class="month" data-m="${esc(m)}"><h3>${esc(m)}</h3><div class="tasks">${groups[m].map(taskCard).join('')}</div></div>`).join('') || '<p class="muted">Nothing in this view.</p>';
     $$('#planList [data-ics], #soonList [data-ics]').forEach(b => b.addEventListener('click', () => { const it = [...S.plan.items, ...(S.plan.soon || [])].find(x => x.id === b.dataset.ics); if (it) downloadICS([it], 'homecue-' + it.task_id + '.ics'); }));
   }
   function miniCard(i) {
@@ -132,6 +133,27 @@
       <div class="tk-top"><h4>${esc(i.title)}</h4>${statusChip(i)}</div>
       <details><summary>What and why</summary><p>${esc(i.detail)}</p><p class="why">Why: ${esc(i.basis)}</p></details>${svc}</div></article>`;
   }
+  // the year at a glance: one cell per month, a dot per job (filled = a professional, hollow = do it yourself)
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const SEASON = m => (m === 11 || m <= 1) ? 'Winter' : m <= 4 ? 'Summer' : m <= 8 ? 'Monsoon' : 'Festive';
+  function renderRibbon() {
+    const box = $('#ribbon'); const items = (S.plan && S.plan.items) || []; const now = new Date(); const cells = []; const bands = [];
+    for (let k = 0; k < 12; k++) {
+      const d = new Date(now.getFullYear(), now.getMonth() + k, 1); const key = MON[d.getMonth()] + ' ' + d.getFullYear(); const mine = items.filter(i => i.month === key);
+      const pro = mine.filter(i => i.kind === 'pro').length, diy = mine.length - pro; const dots = [];
+      for (let j = 0; j < Math.min(pro, 3); j++) dots.push('<i class="dot pro"></i>'); for (let j = 0; j < Math.min(diy, 3); j++) dots.push('<i class="dot diy"></i>');
+      cells.push(`<button type="button" class="rib-m ${k === 0 ? 'now' : ''} ${mine.length ? '' : 'none'}" data-m="${esc(key)}" aria-label="${esc(key)}: ${mine.length} job${mine.length === 1 ? '' : 's'}"><span class="mn">${MON[d.getMonth()]}</span><span class="dots">${dots.join('') || '<i class="dot none"></i>'}</span></button>`);
+      const sn = SEASON(d.getMonth()); if (bands.length && bands[bands.length - 1][0] === sn) bands[bands.length - 1][1]++; else bands.push([sn, 1]);
+    }
+    box.innerHTML = '<p class="rib-t">Your year at a glance</p><div class="rib-scroll"><div class="rib-in"><div class="rib-band">' + bands.map(([n, c]) => `<span style="flex:${c}">${n}</span>`).join('') + '</div><div class="rib-months">' + cells.join('') + '</div></div></div>'
+      + '<p class="rib-key"><i class="dot pro"></i> a professional &nbsp; <i class="dot diy"></i> do it yourself</p>';
+  }
+  $('#ribbon').addEventListener('click', e => {
+    const b = e.target.closest('.rib-m'); if (!b) return;
+    if (b.classList.contains('none')) { toast('Nothing planned for ' + b.dataset.m.split(' ')[0] + '.'); return; }
+    S.filter = 'all'; save(); const fp = $('#fullPlan'); fp.open = true; renderPlan();
+    const t = $$('#planList .month').find(x => x.dataset.m === b.dataset.m); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
   function exploreCard(e) {
     return `<a class="task mini row" href="${esc(e.service.url)}" target="_blank" rel="noopener noreferrer"><span class="tk-ic">${icon(e.icon)}</span><div class="tk-body">
       <h4>${esc(e.title)}</h4><p class="what-s">${esc(e.what)}</p>${e.because ? `<p class="because">${esc(e.because)}</p>` : ''}</div><span class="go" aria-hidden="true">&#8599;</span></a>`;
@@ -178,25 +200,31 @@
     $('#traitChips').innerHTML = TRAIT_CHIPS.map(([id, l]) => `<button type="button" class="tchip" data-trait="${id}" aria-pressed="${S.profile.traits.includes(id)}">${esc(l)}</button>`).join('');
     $('#usedChips').innerHTML = USED_CHIPS.map(([id, l]) => `<button type="button" class="tchip" data-usedchip="${id}" aria-pressed="${S.profile.used.includes(id)}">${esc(l)}</button>`).join('');
   }
+  $('#homeGrid').addEventListener('click', e => {
+    const b = e.target.closest('[data-jump]'); if (!b) return; const c = $('.ucard[data-i="' + b.dataset.jump + '"]'); if (!c) return;
+    c.scrollIntoView({ behavior: 'smooth', block: 'center' }); c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash');
+  });
+  const popChip = sel => { const n = $(sel); if (n) { n.classList.remove('pop'); void n.offsetWidth; n.classList.add('pop'); } };
   let chipTimer;
   const chipSaved = () => { save(); clearTimeout(chipTimer); chipTimer = setTimeout(async () => { await refreshPlan(); }, 350); };
   $('#traitChips').addEventListener('click', e => {
     const b = e.target.closest('[data-trait]'); if (!b) return; const id = b.dataset.trait; const t = S.profile.traits;
     if (t.includes(id)) t.splice(t.indexOf(id), 1); else { t.push(id); const other = id === 'flat' ? 'house' : id === 'house' ? 'flat' : null; if (other && t.includes(other)) t.splice(t.indexOf(other), 1); }
-    paintChips(); chipSaved();
+    paintChips(); popChip('[data-trait="' + id + '"]'); chipSaved();
   });
   $('#usedChips').addEventListener('click', e => {
     const b = e.target.closest('[data-usedchip]'); if (!b) return; const id = b.dataset.usedchip; const u = S.profile.used;
     if (u.includes(id)) u.splice(u.indexOf(id), 1); else u.push(id);
-    paintChips(); chipSaved();
+    paintChips(); popChip('[data-usedchip="' + id + '"]'); chipSaved();
   });
   function renderHome() {
     paintChips();
     const max = ymNow(); const its = S.profile.items; const st = its.map((u, i) => unitState(i));
     const need = st.filter(x => x.cls === 'now').length;
     $('#homeSummary').innerHTML = its.length ? `<span class="dot ${need ? 'warn' : 'ok'}"></span>${its.length} item${its.length > 1 ? 's' : ''} at home &middot; ${need ? need + ' due now' : 'nothing is due now'}` : 'Nothing added yet. Tap the button below to add what your home has.';
-    $('#homeList').innerHTML = its.map((u, i) => `<div class="ucard"><span class="ht-ic">${icon(u.id)}</span><div><b>${esc(labelOf(u.id))}</b>${u.room ? `<small>${esc(u.room)}</small>` : ''}<div class="st"><span class="ht-st ${st[i].cls}">${esc(st[i].text)}</span></div></div>
+    $('#homeList').innerHTML = its.map((u, i) => `<div class="ucard" data-i="${i}"><span class="ht-ic">${icon(u.id)}</span><div><b>${esc(labelOf(u.id))}</b>${u.room ? `<small>${esc(u.room)}</small>` : ''}<div class="st"><span class="ht-st ${st[i].cls}">${esc(st[i].text)}</span></div></div>
       <label>Last serviced<input type="month" max="${max}" value="${esc(u.last_serviced || '')}" data-lsx="${i}"></label><button class="rm" data-rmx="${i}" aria-label="Remove ${esc(labelOf(u.id))}">&times;</button></div>`).join('');
+    $('#homeGrid').innerHTML = its.map((u, i) => `<button type="button" class="hg" data-jump="${i}" aria-label="${esc(labelOf(u.id))}, ${esc(st[i].text)}"><span class="hg-pic">${icon(u.id)}<i class="hg-dot ${st[i].cls || 'ok'}"></i></span><b>${esc(labelOf(u.id).replace(/ \(.*\)/, ''))}</b><small>${esc(u.room || st[i].text)}</small></button>`).join('');
     $('#homeMeta').textContent = (S.profile.city ? 'City: ' + S.profile.city : '') + (S.profile.home_type ? ' \u00b7 ' + S.profile.home_type : '');
     $$('[data-lsx]').forEach(inp => inp.addEventListener('change', async () => { const u = S.profile.items[+inp.dataset.lsx]; if (u) { u.last_serviced = inp.value || null; save(); await refreshPlan(); renderHome(); toast('Plan updated.'); } }));
     $$('[data-rmx]').forEach(b => b.addEventListener('click', async () => { S.profile.items.splice(+b.dataset.rmx, 1); save(); await refreshPlan(); renderHome(); toast('Removed.'); }));
@@ -258,9 +286,15 @@
     const nobook = d.recommendation === 'try_first_no_booking_needed_yet' ? `<p class="svc-note">${esc(L.nobook)}</p>` : '';
     return `<div class="diag ${safety ? 'safety' : ''}"><div><span class="badge ${esc(d.urgency)}">${esc(urg)}</span> <h3>${esc(d.problem)}</h3></div>
       <div><p class="lbl">${esc(L.causes)}</p><p>${esc(d.likely_causes.join(', '))}</p></div>
-      <div><p class="lbl">${esc(safety ? L.now : L.safe)}</p><ul>${d.safe_things_to_try_first.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+      <div><p class="lbl">${esc(safety ? L.now : L.safe)}</p>${safety ? `<ul>${d.safe_things_to_try_first.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : `<ul class="steps" data-n="${d.safe_things_to_try_first.length}">${d.safe_things_to_try_first.map(x => `<li><label><input type="checkbox"><span>${esc(x)}</span></label></li>`).join('')}</ul><p class="prog" data-tried="${esc(L.tried || 'tried')}">0 / ${d.safe_things_to_try_first.length} ${esc(L.tried || 'tried')}</p><p class="alldone" hidden>${esc(L.alldone || EN_L.alldone)}</p>`}</div>
       <div><p class="lbl">${esc(L.pro)}</p><p>${esc(d.call_a_professional_when)}</p></div>${nobook}${svc}${extra}</div>`;
   }
+  document.addEventListener('change', e => {
+    const cb = e.target.closest('.steps input'); if (!cb) return; const ul = cb.closest('.steps'); const card = ul.parentElement;
+    cb.closest('li').classList.toggle('done', cb.checked);
+    const n = $$('input', ul).length, k = $$('input:checked', ul).length; const pg = $('.prog', card);
+    pg.textContent = k + ' / ' + n + ' ' + pg.dataset.tried; $('.alldone', card).hidden = k < n;
+  });
   function linkBtns(links, skipUrl, L) {
     L = L || EN_L;
     return (links || []).filter(l => l.url !== skipUrl && UC.test(l.url)).map(l => `<a class="svc" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.name)}${esc(L.onuc)} &#8599;</a>${l.note ? `<p class="svc-note">${esc(l.note)}</p>` : ''}`).join('');
@@ -356,7 +390,7 @@
     return b64(new Uint8Array(dv.buffer));
   }
   let blob_ab = null;
-  function micState(s) { const m = $('#mic'); m.classList.toggle('on', s === 'rec'); m.classList.toggle('busy', s === 'busy'); $('#msg').placeholder = s === 'rec' ? 'Listening… speak now' : s === 'busy' ? 'Understanding what you said…' : PLACEHOLDER; }
+  function micState(s) { const m = $('#mic'); m.classList.toggle('on', s === 'rec'); m.classList.toggle('busy', s === 'busy'); const w = $('#wave'); w.hidden = s === 'idle'; w.classList.toggle('busy', s === 'busy'); if (s !== 'rec') w.style.removeProperty('--lvl'); $('#msg').placeholder = s === 'rec' ? 'Listening… speak now' : s === 'busy' ? 'Understanding what you said…' : PLACEHOLDER; }
   $('#mic').addEventListener('click', async () => {
     if (transcribing) return;
     if (listening) { try { rec.stop(); } catch (e) { /* ignore */ } return; }
@@ -367,7 +401,7 @@
     const buf = new Uint8Array(an.fftSize); let heard = false; const t0 = Date.now(); let lastVoice = t0;
     const tick = setInterval(() => {   // stop by itself: 1.5 s of silence after speaking, 20 s at most, 7 s if nothing was said
       an.getByteTimeDomainData(buf); let sum = 0; for (const v of buf) { const x = (v - 128) / 128; sum += x * x; }
-      const now = Date.now(); if (Math.sqrt(sum / buf.length) > 0.03) { heard = true; lastVoice = now; }
+      const rms = Math.sqrt(sum / buf.length); $('#wave').style.setProperty('--lvl', Math.min(1, rms * 7).toFixed(2)); const now = Date.now(); if (rms > 0.03) { heard = true; lastVoice = now; }
       if ((heard && now - lastVoice > 1500) || now - t0 > 20000 || (!heard && now - t0 > 7000)) { try { mr.stop(); } catch (e) { /* ignore */ } }
     }, 100);
     mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
@@ -402,10 +436,22 @@
   });
 
   // ------------------------------------------------------------ opening and closing the HomeCue screen
+  // ------------------------------------------------------------ first visit: three short screens
+  const WSEEN = 'homecue.welcome'; let wi = 0;
+  const wlSeen = () => { try { return localStorage.getItem(WSEEN) === '1'; } catch (e) { return true; } };
+  function wlGo(n) {
+    wi = n; $$('.wl-slide').forEach(x => { x.hidden = +x.dataset.i !== n; }); $$('.wl-dots i').forEach((d, k) => d.classList.toggle('on', k === n));
+    $('#wlNext').textContent = n === 2 ? "Plan my home's care" : 'Next'; $('#wlSkip').hidden = n === 2;
+  }
+  function showWelcome() { wlGo(0); $('#welcome').hidden = false; }
+  function endWelcome(setup) { $('#welcome').hidden = true; try { localStorage.setItem(WSEEN, '1'); } catch (e) { /* ignore */ } if (setup) openSheet(); }
+  $('#wlNext').addEventListener('click', () => { if (wi < 2) wlGo(wi + 1); else endWelcome(true); });
+  $('#wlSkip').addEventListener('click', () => endWelcome(false));
+  const maybeWelcome = () => { if (!new URLSearchParams(location.search).has('script') && !wlSeen() && !S.profile.items.length && !S.messages.length) showWelcome(); };
   function openHC(tab) {
     $('#hc').hidden = false; document.body.classList.add('hc-open'); document.body.style.overflow = 'hidden';
     stopTeaser();
-    showTab(tab || 'chat'); paintLang();
+    showTab(tab || 'chat'); paintLang(); maybeWelcome();
     if (location.hash !== '#homecue') history.pushState({ hc: 1 }, '', '#homecue');
   }
   function closeHC(fromPop) {
@@ -498,6 +544,7 @@
             if (step.close) closeHC();
             if (step.tab) showTab(step.tab);
             if (step.sheet) openSheet();
+            if (step.welcome) showWelcome();
             if (step.pane) showPane(step.pane);
             if (step.click) { const el = $(step.click); if (el) el.click(); }
             if (step.type) { const el = $(step.type[0]); if (el) el.value = step.type[1]; }
