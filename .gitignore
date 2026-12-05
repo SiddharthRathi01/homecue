@@ -22,3 +22,13 @@ research/
 docs/TEST_CHECKLIST.md
 docs/APP_RESEARCH.md
 docs/NEURON_TEST.md
+docs/EVALUATION_NOTES.md
+docs/EVAL_RESULTS.md
+docs/HOLDOUT*
+docs/FULL_TEST_RERUN.md
+docs/eval_results.json
+docs/full_test_rerun.json
+scripts/run_eval.py
+tests/eval_cases.json
+tests/holdout_cases.json
+tests/holdout2_cases.json
