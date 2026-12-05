@@ -130,7 +130,7 @@
     const svc = i.service ? `<div class="actions"><a class="btn primary" href="${esc(i.service.url)}" target="_blank" rel="noopener noreferrer">See it on Urban Company &#8599;</a></div>` : '';
     return `<article class="task mini ${i.kind}"><span class="tk-ic">${icon(i.item_id)}</span><div class="tk-body">
       <div class="tk-top"><h4>${esc(i.title)}</h4>${statusChip(i)}</div>
-      <p class="what-s">${esc(i.detail)}</p>${svc}</div></article>`;
+      <details><summary>What and why</summary><p>${esc(i.detail)}</p><p class="why">Why: ${esc(i.basis)}</p></details>${svc}</div></article>`;
   }
   function exploreCard(e) {
     return `<a class="task mini row" href="${esc(e.service.url)}" target="_blank" rel="noopener noreferrer"><span class="tk-ic">${icon(e.icon)}</span><div class="tk-body">
