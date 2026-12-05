@@ -6,6 +6,8 @@ Tell HomeCue what your home has. It shows what needs doing and when, which Urban
 
 > A prototype for the NextLeap PM Fellowship. It is not an official Urban Company product.
 
+**Live app: https://uc-homecue.vercel.app** (best on a phone, or a narrow browser window)
+
 ## Why it exists
 
 Someone books Urban Company once, is happy, and doesn't come back. Our interviews showed why: when their next need comes up, they don't know Urban Company does it, and nothing reminds them. HomeCue puts the next job, and the service for it, in front of the customer at the right time.
