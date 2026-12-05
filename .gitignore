@@ -32,3 +32,10 @@ scripts/run_eval.py
 tests/eval_cases.json
 tests/holdout_cases.json
 tests/holdout2_cases.json
+docs/homecue-workflow.*
+docs/FULL_TEST_RESULTS.md
+docs/full_test_results.json
+docs/LANGUAGE_RESULTS.md
+docs/UC_COVERAGE.md
+start-homecue-phone.cmd
+scripts/polish_hindi.py

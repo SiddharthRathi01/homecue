@@ -11,7 +11,7 @@ All tests use the real AI (Cloudflare Gemma 4) except where stated. Numbers are 
 | Odd input (empty, emoji, 5,000 characters, script tags, SQL-like text) | 10 of 10 | |
 | Screen-level test in Chrome (`scripts/ui_e2e.py`, 15 flows) | **12 of 15** | 15 of 15 |
 | Unit tests | | 46 pass |
-| Language and guide matching without the AI (108 phrasings) | | 100% (hold-out first run 70%, see LANGUAGE_RESULTS.md) |
+| Language and guide matching without the AI (108 phrasings) | | 100% (hold-out first run 70%) |
 
 ## Speed (197 questions)
 Instant card (code only): median 42 ms, slowest 109 ms. Full answer: median 2.3 s, 90th percentile 3.8 s, 99th percentile 12.9 s, slowest 13.5 s. The slow tail is the AI provider stalling on a few calls; the card is already on screen by then. Cost: about 11 neurons per question, so one free account serves about 900 questions a day.
