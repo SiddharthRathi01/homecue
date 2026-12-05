@@ -39,7 +39,7 @@ HomeCue is an AI agent. The AI reads what you write or say, chooses one of five 
 | Find service | Finds the matching Urban Company page |
 | Create reminders | Makes the calendar reminders |
 
-Built with plain HTML, CSS and JavaScript, Python.Deployed on Vercel.
+Built with plain HTML, CSS and JavaScript, Python. Deployed on Vercel.
 
 ## What it will never do
 
