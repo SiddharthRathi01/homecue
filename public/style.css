@@ -477,11 +477,18 @@ button { font-family: inherit; }
 .tchip { background: #fff; border: 1px solid #D5D5DA; color: var(--ink); border-radius: 999px; padding: 8px 14px; font: 500 14px var(--sans); cursor: pointer; min-height: 38px; }
 .tchip:hover { background: var(--tile); }
 .tchip[aria-pressed="true"] { background: #111; border-color: #111; color: #fff; }
-#pasteText { width: 100%; font: 14.5px var(--sans); border: 1px solid #D0D0D5; border-radius: 10px; padding: 10px; resize: vertical; box-sizing: border-box; }
-#pasteOut { background: #F5F5F5; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
-#pasteOut p { margin: 0; font-size: 14.5px; }
-#pasteOut label { display: flex; flex-direction: column; gap: 2px; font-size: 12.5px; color: var(--soft); }
-#pasteOut input[type=month] { font: 14px var(--sans); padding: 7px 8px; border: 1px solid #D0D0D5; border-radius: 8px; background: #fff; max-width: 200px; }
 .task .because { font-size: 12.5px; color: var(--soft); margin: 2px 0 0; }
 .task .what-s { font-size: 14px; margin: 2px 0 6px; color: #333; }
 #exploreBox { margin-top: 16px; }
+.task.mini .what-s { margin: 0 0 2px; }
+.fullplan { margin-top: 14px; }
+.fullplan > summary { list-style: none; cursor: pointer; text-align: center; border: 1px solid #D5D5DA; border-radius: 999px; padding: 11px 14px; font: 600 14.5px var(--sans); background: #fff; }
+.fullplan > summary::-webkit-details-marker { display: none; }
+.fullplan > summary::after { content: " \25BE"; }
+.fullplan[open] > summary::after { content: " \25B4"; }
+.fullplan[open] > summary { margin-bottom: 12px; }
+.fullplan .seg { margin-bottom: 4px; }
+a.task.row { text-decoration: none; color: inherit; align-items: center; }
+a.task.row:hover { background: #FAFAFB; }
+a.task.row .go { flex: none; font-size: 18px; color: #777; }
+a.task.row .what-s { margin: 0; }

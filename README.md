@@ -11,7 +11,6 @@ HomeCue is an AI agent that plans a household's upkeep, reminds people before jo
 3. **Save reminders** to your own phone calendar (a `.ics` file made in your browser).
 4. **Ask when something breaks** ("tap leaking?"): likely cause, safe first steps, urgency, and whether a professional is really needed.
 5. **See what else exists (awareness).** A short "Next 3 months" list with seasonal cues, and a "Not tried yet" list of other Urban Company home services, chosen from what the customer says about their home (flat or house, balcony, pets, kids, water tank) and which services they have used. Each has a plain reason, none is urgent, and nothing is booked.
-6. **Paste a booking confirmation.** The customer pastes the message Urban Company sent; fixed rules (no AI, nothing stored) read the service and date and, after the customer confirms, add it to the home and start the plan. No account connection.
 
 ## How it works: an AI agent with five tools
 

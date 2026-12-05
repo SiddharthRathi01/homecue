@@ -38,8 +38,6 @@ def handle(method, path, body=None, ip="local"):
             return 200, {"items": [{"id": i["id"], "label": i["label"]} for i in kb.item_catalog()], "cities": kb._load("cities.json"), "native": kb._load("uc_facts.json")}
         if method == "POST" and path == "/api/plan":
             return 200, lang.localize_plan(tools.build_care_plan(body.get("profile")), body.get("lang") if body.get("lang") in ("hi", "hing") else "en")
-        if method == "POST" and path == "/api/booking":   # reads a pasted booking confirmation with fixed rules (no AI, nothing stored)
-            return 200, tools.parse_booking(body.get("text"))
         if method == "POST" and path == "/api/lookup":   # the instant, no-AI half of a chat turn
             return 200, agent.lookup(body.get("message"), body.get("profile"), lang=body.get("lang") or "auto")
         if method == "POST" and path == "/api/transcribe":   # the mic button: speech to text in Hindi or English

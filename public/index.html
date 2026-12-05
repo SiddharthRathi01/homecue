@@ -274,25 +274,25 @@
               <div><b id="stDiy">0</b><span>date not known</span></div>
             </div>
             <button class="btn primary" id="icsAll"><svg class="ico"><use href="#i-cal"/></svg>Save all reminders to my calendar</button>
-            <p class="ph-note">One calendar file with every reminder. Open it on your phone or computer and your calendar adds them all.</p>
           </div>
           <div id="soonBox" class="soon" hidden>
             <h3 class="sec-h">Next 3 months</h3>
-            <p class="muted small">A few things worth thinking about, each with its reason.</p>
             <div id="soonList" class="tasks"></div>
-            <button class="btn sm" type="button" id="addRest" hidden data-open-setup>Add the rest of my home</button>
           </div>
           <div id="exploreBox" class="soon" hidden>
             <h3 class="sec-h">Not tried yet</h3>
-            <p class="muted small">Other Urban Company home services you have not marked as used. Nothing here is urgent; it is only so you know they exist.</p>
+            <p class="muted small">Other Urban Company services that could suit your home. No rush, just good to know they are there.</p>
             <div id="exploreList" class="tasks"></div>
           </div>
-          <div class="seg" role="group" aria-label="Filter plan">
-            <button class="segbtn on" data-filter="all">All</button>
-            <button class="segbtn" data-filter="pro">A professional</button>
-            <button class="segbtn" data-filter="diy">Do it yourself</button>
-          </div>
-          <div id="planList"></div>
+          <details id="fullPlan" class="fullplan">
+            <summary>See the full 12-month plan</summary>
+            <div class="seg" role="group" aria-label="Filter plan">
+              <button class="segbtn on" data-filter="all">All</button>
+              <button class="segbtn" data-filter="pro">A professional</button>
+              <button class="segbtn" data-filter="diy">Do it yourself</button>
+            </div>
+            <div id="planList"></div>
+          </details>
         </div>
       </section>
 
@@ -304,8 +304,7 @@
         </div>
         <div id="homeSummary" class="home-sum"></div>
         <div id="homeList" class="ulist"></div>
-        <div class="btn-row"><button class="btn" type="button" data-open-setup>Add or change what my home has</button>
-          <button class="btn" type="button" id="pasteBtn">Paste a booking confirmation</button></div>
+        <div class="btn-row"><button class="btn" type="button" data-open-setup>Add or change what my home has</button></div>
         <div class="hcard">
           <h3 class="sec-h">About your home</h3>
           <p class="muted small">Tap what applies. HomeCue uses this to suggest services that fit your home. It stays on this device.</p>
@@ -354,17 +353,6 @@
       <div class="stars" id="stars" role="group" aria-label="Rating"><button type="button" data-star="1" aria-label="1 star">&#9733;</button><button type="button" data-star="2" aria-label="2 stars">&#9733;</button><button type="button" data-star="3" aria-label="3 stars">&#9733;</button><button type="button" data-star="4" aria-label="4 stars">&#9733;</button><button type="button" data-star="5" aria-label="5 stars">&#9733;</button></div>
       <div class="offer-card"><span class="rb-ic"><svg class="pic"><use href="#p-ac"/></svg></span><p><b>Keep your AC running well.</b> HomeCue can remind you before the next service and show what else your home may need in the next 3 months. It stays on this device.</p></div>
       <div class="row-btns"><button class="btn primary" id="offerYes" type="button">Yes, remind me</button><button class="btn" id="offerNo" type="button">Not now</button></div>
-    </div>
-  </div>
-
-  <!-- ================= PASTE A BOOKING CONFIRMATION ================= -->
-  <div id="paste" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="pasteTitle">
-    <div class="sheet-card">
-      <div class="sheet-head"><h2 id="pasteTitle">Paste a booking confirmation</h2><button class="x" id="closePaste" type="button" aria-label="Close">&times;</button></div>
-      <p class="muted">Copy the confirmation message you got from Urban Company (SMS, email or the app) and paste it here. HomeCue reads the service and the date, then asks you to confirm. It does not connect to your account, and the text is not saved.</p>
-      <textarea id="pasteText" rows="6" maxlength="4000" placeholder="For example: Your AC Service and Repair booking on 3 Dec 2026 is confirmed" aria-label="Booking confirmation text"></textarea>
-      <div class="row-btns"><button class="btn primary" id="pasteRead" type="button">Read it</button></div>
-      <div id="pasteOut" hidden></div>
     </div>
   </div>
 

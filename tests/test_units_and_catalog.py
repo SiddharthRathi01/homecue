@@ -123,15 +123,3 @@ class AwarenessFeatures(unittest.TestCase):
         p = tools.clean_profile({"traits": ["pets", "evil", "pets"], "used": ["plumbing", "nope", "plumbing"]})
         self.assertEqual(p["traits"], ["pets"])
         self.assertEqual(p["used"], ["plumbing"])
-
-    def test_booking_confirmation_reading(self):
-        t = date(2026, 12, 5)
-        r = tools.parse_booking("Booking confirmed! AC Service and Repair on 3 Dec 2026 at 4 PM. Booking ID 123", t)
-        self.assertEqual((r["service"]["id"], r["item_id"], r["month"]), ("ac", "ac", "2026-12"))
-        r = tools.parse_booking("Your Bathroom cleaning is scheduled for 20/12/2026", t)
-        self.assertEqual((r["used_id"], r["month"], r["future"]), ("bathroom_cleaning", None, True))   # a future date is not a completed service
-        r = tools.parse_booking("Plumber visit done on 12th November, 2026", t)
-        self.assertEqual((r["service"]["id"], r["month"]), ("plumbing", "2026-11"))
-        r = tools.parse_booking("Water purifier service on Nov 3", t)
-        self.assertEqual((r["item_id"], r["month"]), ("ro", "2026-11"))
-        self.assertFalse(tools.parse_booking("hello there, nothing here", t)["found"])

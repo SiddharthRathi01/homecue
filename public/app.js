@@ -118,7 +118,7 @@
     if (!hasHome() || !has) return;
     const sm = S.plan.summary;
     $('#stDue').textContent = sm.due_now; $('#stPro').textContent = sm.soon; $('#stDiy').textContent = sm.unknown;
-    const soon = S.plan.soon || []; $('#soonBox').hidden = !soon.length; $('#soonList').innerHTML = soon.map(taskCard).join(''); $('#addRest').hidden = S.profile.items.length > 2;
+    const soon = S.plan.soon || []; $('#soonBox').hidden = !soon.length; $('#soonList').innerHTML = soon.map(miniCard).join('');
     const ex = S.plan.explore || []; $('#exploreBox').hidden = !ex.length; $('#exploreList').innerHTML = ex.map(exploreCard).join('');
     $$('.segbtn').forEach(b => b.classList.toggle('on', b.dataset.filter === S.filter));
     const items = S.plan.items.filter(i => S.filter === 'all' || i.kind === S.filter);
@@ -126,17 +126,16 @@
     $('#planList').innerHTML = Object.keys(groups).map(m => `<div class="month"><h3>${esc(m)}</h3><div class="tasks">${groups[m].map(taskCard).join('')}</div></div>`).join('') || '<p class="muted">Nothing in this view.</p>';
     $$('#planList [data-ics], #soonList [data-ics]').forEach(b => b.addEventListener('click', () => { const it = [...S.plan.items, ...(S.plan.soon || [])].find(x => x.id === b.dataset.ics); if (it) downloadICS([it], 'homecue-' + it.task_id + '.ics'); }));
   }
-  function exploreCard(e) {
-    return `<article class="task"><span class="tk-ic">${icon(e.icon)}</span><div class="tk-body">
-      <div class="tk-top"><h4>${esc(e.title)}</h4></div>
-      <p class="what-s">${esc(e.what)}</p>${e.because ? `<p class="because">${esc(e.because)}</p>` : ''}
-      <div class="actions"><a class="btn primary" href="${esc(e.service.url)}" target="_blank" rel="noopener noreferrer">See it on Urban Company &#8599;</a><button class="btn" type="button" data-used="${esc(e.id)}">I have used this</button></div></div></article>`;
+  function miniCard(i) {
+    const svc = i.service ? `<div class="actions"><a class="btn primary" href="${esc(i.service.url)}" target="_blank" rel="noopener noreferrer">See it on Urban Company &#8599;</a></div>` : '';
+    return `<article class="task mini ${i.kind}"><span class="tk-ic">${icon(i.item_id)}</span><div class="tk-body">
+      <div class="tk-top"><h4>${esc(i.title)}</h4>${statusChip(i)}</div>
+      <p class="what-s">${esc(i.detail)}</p>${svc}</div></article>`;
   }
-  document.addEventListener('click', async e => {
-    const b = e.target.closest('[data-used]'); if (!b) return;
-    if (!S.profile.used.includes(b.dataset.used)) S.profile.used.push(b.dataset.used);
-    save(); await refreshPlan(); renderPlan(); toast('Marked as used. It will not show again.');
-  });
+  function exploreCard(e) {
+    return `<a class="task mini row" href="${esc(e.service.url)}" target="_blank" rel="noopener noreferrer"><span class="tk-ic">${icon(e.icon)}</span><div class="tk-body">
+      <h4>${esc(e.title)}</h4><p class="what-s">${esc(e.what)}</p>${e.because ? `<p class="because">${esc(e.because)}</p>` : ''}</div><span class="go" aria-hidden="true">&#8599;</span></a>`;
+  }
   const everyText = n => ({ 2: 'every 2 months', 3: 'every 3 months', 6: 'every 6 months', 12: 'every year', 24: 'every 2 years', 60: 'every 5 years' }[n] || (n ? `every ${n} months` : ''));
   function statusChip(i) {
     if (i.status === 'overdue') return '<span class="due overdue">Due now</span>';
@@ -240,38 +239,6 @@
       pushBot(`Your plan is ready: **${sm.pro_jobs} jobs** a professional can do and **${sm.diy} things** you can do yourself over the next 12 months. Open **My plan** to see it and save reminders to your calendar. You can also ask me anything, like *my AC is not cooling*.`, { plan: true });
     }
     showTab('plan');
-  });
-
-  // ------------------------------------------------------------ paste a booking confirmation
-  let read = null;
-  const openPaste = () => { $('#pasteText').value = ''; $('#pasteOut').hidden = true; read = null; $('#paste').hidden = false; $('#pasteText').focus({ preventScroll: true }); };
-  const closePaste = () => { $('#paste').hidden = true; };
-  $('#pasteBtn').addEventListener('click', openPaste); $('#closePaste').addEventListener('click', closePaste);
-  $('#paste').addEventListener('click', e => { if (e.target.id === 'paste') closePaste(); });
-  $('#pasteRead').addEventListener('click', async () => {
-    const text = $('#pasteText').value.trim(); if (!text) { toast('Paste the confirmation message first.'); return; }
-    const btn = $('#pasteRead'); btn.disabled = true;
-    try { read = await api('/api/booking', { text }); } catch (e) { toast('Could not read that. Please try again.'); btn.disabled = false; return; }
-    btn.disabled = false; const out = $('#pasteOut'); out.hidden = false;
-    if (!read.found) { out.innerHTML = "<p>I could not find an Urban Company service in that text. You can still add what your home has with <b>Add or change what my home has</b>.</p>"; return; }
-    const track = read.item_id || read.used_id;
-    out.innerHTML = `<p>I read: <b>${esc(read.service.name)}</b>${read.month ? '' : ', but I could not find the date'}.</p>`
-      + (read.future ? '<p class="muted small">That date is in the future, so this looks like a booking still to happen. Add the month after the service is done.</p>' : '')
-      + (track ? `<label>When was it done? (month)<input type="month" id="pasteMonth" max="${ymNow()}" value="${esc(read.month || '')}"></label>
-        <p class="muted small">${read.item_id ? 'HomeCue will add it to your home with this date and work out the next service.' : 'HomeCue will mark this service as used.'}</p>
-        <div class="row-btns"><button class="btn primary" id="pasteAdd" type="button">Add to my home</button><button class="btn" id="pasteNo" type="button">Not right</button></div>`
-        : "<p class='muted small'>HomeCue does not track this service yet, so there is nothing to add.</p>");
-  });
-  document.addEventListener('click', async e => {
-    if (e.target.id === 'pasteNo') { $('#pasteOut').hidden = true; return; }
-    if (e.target.id !== 'pasteAdd' || !read) return;
-    const month = ($('#pasteMonth') && $('#pasteMonth').value) || null;
-    if (read.item_id) {
-      const same = S.profile.items.find(u => u.id === read.item_id && !u.last_serviced);
-      if (same) same.last_serviced = month; else if (!S.profile.items.some(u => u.id === read.item_id && u.last_serviced === month)) S.profile.items.push({ id: read.item_id, last_serviced: month, room: null });
-    }
-    if (read.used_id && !S.profile.used.includes(read.used_id)) S.profile.used.push(read.used_id);
-    S.profile.city = S.profile.city || null; save(); closePaste(); await refreshPlan(); refreshIntro(); renderHome(); renderPlan(); toast('Added. Your plan is updated.');
   });
 
   // ------------------------------------------------------------ chat
