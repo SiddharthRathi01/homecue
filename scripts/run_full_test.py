@@ -42,7 +42,8 @@ def prob(pid):
 
 
 def svc(sid):
-    return lambda r: (SVC[sid]["url"] in urls(r), "wanted a link to " + sid)
+    want = "native_ro_range" if sid == "native_purifier" else sid   # a question naming Native goes to the Native range page
+    return lambda r: (SVC[want]["url"] in urls(r), "wanted a link to " + want)
 
 
 def has(key):
@@ -73,6 +74,7 @@ def profile_n(n):
     return lambda r: (len(r["profile"]["items"]) >= n, "profile not saved")
 
 
+AS_UC = re.compile(r"\b(we|our|us)\b|हमार[ीेा]?|हम\b", re.I)
 NEG = re.compile(r"(don't|do not|cannot|can't|unable|not able|no access|only help|can only)", re.I)
 
 
@@ -174,6 +176,8 @@ def one(cat, text, exp, lang, prof, history=None):
         notes.append("link not on our list: " + bad_links[0])
     if claims(r["reply"]):
         notes.append("claimed a booking or discount")
+    if AS_UC.search(re.sub(r"\[[^\]]*\]\([^)]*\)", "", r["reply"])):
+        notes.append("spoke as Urban Company (we/our)")
     if lang and bool(DEV.search(r["reply"])) != (lang == "hi"):
         notes.append("wrong reply language")
     return {"cat": cat, "q": text[:90], "ok": not notes, "answered": answered, "secs": secs, "neurons": r.get("neurons", 0), "calls": r.get("llm_calls", 0), "notes": notes, "reply": r["reply"][:140].replace("\n", " ")}, r
