@@ -346,7 +346,7 @@
   function refreshIntro() {
     const talked = S.messages.length > 0, has = S.profile.items.length > 0;
     placeComposer(); renderChips();
-    $('#intro').hidden = talked; $('#introHero').hidden = has; $('#symWrap').hidden = talked;
+    $('#intro').hidden = talked; $('#introHero').hidden = has; $('#symWrap').hidden = talked; $('#intro').classList.toggle('nohome', !has);
     $('#brief').hidden = !has || !S.plan || !S.plan.items.length;
   }
 
@@ -425,7 +425,7 @@
     return b64(new Uint8Array(dv.buffer));
   }
   let blob_ab = null;
-  function micState(s) { const m = $('#mic'); m.classList.toggle('on', s === 'rec'); m.classList.toggle('busy', s === 'busy'); const w = $('#wave'); w.hidden = s === 'idle'; w.classList.toggle('busy', s === 'busy'); if (s !== 'rec') w.style.removeProperty('--lvl'); $('#msg').placeholder = s === 'rec' ? 'Listening… speak now' : s === 'busy' ? 'Understanding what you said…' : PLACEHOLDER; }
+  function micState(s) { const m = $('#mic'); m.classList.toggle('on', s === 'rec'); m.classList.toggle('busy', s === 'busy'); const w = $('#wave'); w.hidden = s === 'idle'; w.classList.toggle('busy', s === 'busy'); if (s !== 'rec') w.style.removeProperty('--lvl'); $('#msg').placeholder = s === 'rec' ? 'Listening… tap mic when done' : s === 'busy' ? 'Understanding what you said…' : PLACEHOLDER; }
   $('#mic').addEventListener('click', async () => {
     if (transcribing) return;
     if (listening) { try { rec.stop(); } catch (e) { /* ignore */ } return; }
@@ -434,10 +434,10 @@
     const chunks = []; const mr = new MediaRecorder(stream); rec = mr; listening = true; micState('rec');
     const AC = window.AudioContext || window.webkitAudioContext; const ac = new AC(); try { await ac.resume(); } catch (e) { /* ignore */ } const an = ac.createAnalyser(); an.fftSize = 1024; ac.createMediaStreamSource(stream).connect(an);
     const buf = new Uint8Array(an.fftSize); let heard = false; const t0 = Date.now(); let lastVoice = t0;
-    const tick = setInterval(() => {   // stop by itself: 1.5 s of silence after speaking, 20 s at most, 7 s if nothing was said
+    const tick = setInterval(() => {   // stop by itself: 1.1 s of silence after speaking, 20 s at most, 7 s if nothing was said
       an.getByteTimeDomainData(buf); let sum = 0; for (const v of buf) { const x = (v - 128) / 128; sum += x * x; }
       const rms = Math.sqrt(sum / buf.length); $('#wave').style.setProperty('--lvl', Math.min(1, rms * 7).toFixed(2)); const now = Date.now(); if (rms > 0.03) { heard = true; lastVoice = now; }
-      if ((heard && now - lastVoice > 1500) || now - t0 > 20000 || (!heard && now - t0 > 7000)) { try { mr.stop(); } catch (e) { /* ignore */ } }
+      if ((heard && now - lastVoice > 1100) || now - t0 > 20000 || (!heard && now - t0 > 7000)) { try { mr.stop(); } catch (e) { /* ignore */ } }
     }, 100);
     mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
     mr.onstop = async () => {
