@@ -183,7 +183,24 @@
       <div class="actions">${svc}${cal}${date}</div></div></article>`;
   }
   $$('.segbtn').forEach(b => b.addEventListener('click', () => { S.filter = b.dataset.filter; save(); renderPlan(); }));
-  $('#icsAll').addEventListener('click', () => downloadICS(S.plan ? S.plan.items : [], 'homecue-reminders.ics'));
+  // one Google Calendar button per reminder (Google's link adds one event at a time); the file stays as the other choice
+  function openCalSheet() {
+    const items = S.plan && S.plan.items ? S.plan.items : [];
+    if (!items.length) { toast('Nothing to save yet. Set up your home first.'); return; }
+    $('#calList').innerHTML = items.map(i => `<div class="calrow"><span><b>${esc(i.title)}</b><small>${esc(i.month)}${i.item ? ' \u00b7 ' + esc(i.item) : ''}</small></span><a class="btn sm" href="${esc(gcalUrl(i))}" target="_blank" rel="noopener noreferrer">Google Calendar</a></div>`).join('');
+    $('#calSheet').hidden = false;
+    const card = $('#calSheet .sheet-card'); card.setAttribute('tabindex', '-1'); card.scrollTop = 0; card.focus({ preventScroll: true });
+  }
+  function closeCalSheet() { $('#calSheet').hidden = true; }
+  $('#icsAll').addEventListener('click', openCalSheet);
+  $('#closeCal').addEventListener('click', closeCalSheet);
+  $('#calSheet').addEventListener('click', e => {
+    if (e.target.id === 'calSheet') closeCalSheet();
+    const a = e.target.closest('.calrow a');
+    if (a) { a.textContent = 'Opened \u2713'; a.classList.add('done'); }
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCalSheet(); });
+  $('#calFile').addEventListener('click', () => { downloadICS(S.plan ? S.plan.items : [], 'homecue-reminders.ics'); closeCalSheet(); });
 
   // ------------------------------------------------------------ my home
   function unitState(idx) {
@@ -305,12 +322,12 @@
     return diagCard(d, L) + fix + linkBtns(m.links, dUrl, L)
       + (m.summary ? `<div class="summary"><pre>${esc(m.summary)}</pre><button class="btn sm" type="button" data-copy>${esc(L.summary)}</button></div>` : '')
       + (m.plan ? '<button class="btn" data-go="plan">View my plan</button>' : '')
-      + (m.ics ? '<button class="btn primary" data-ics-all>Save reminders to my calendar</button>' : '');
+      + (m.ics ? '<button class="btn primary" data-ics-all>Add reminders to my calendar</button>' : '');
   }
   function botHTML(m) { return '<div class="cards">' + cardsHTML(m) + '</div><div class="slot">' + (m.content ? md(m.content) : '') + '</div>' + toolsRow(m.tools, Lof(m)); }
   function wire(el) {
     $$('[data-go]', el).forEach(b => b.addEventListener('click', () => showTab(b.dataset.go)));
-    $$('[data-ics-all]', el).forEach(b => b.addEventListener('click', () => downloadICS(S.plan ? S.plan.items : [], 'homecue-reminders.ics')));
+    $$('[data-ics-all]', el).forEach(b => b.addEventListener('click', openCalSheet));
   }
   function addMsgEl(m) {
     const el = document.createElement('div'); el.className = 'msg ' + (m.role === 'user' ? 'user' : 'bot');

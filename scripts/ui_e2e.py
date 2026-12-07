@@ -19,6 +19,7 @@ S = [
     ("Account screen", [{"pane": "accountView"}, {"wait": 1200}], ["Erase my data", "Language"], []),
     ("City list is long", [{"wait": 1500}], [], []),
     ("Chat opens with problem tiles and ask box", [{"open": "chat"}, {"wait": 300}], ["Something wrong at home?", "See more problems", "Tell me what's wrong", "TV not working", "Laptop"], []),
+    ("Add reminders opens a list with Google Calendar buttons", [HOME, {"open": "plan"}, {"wait": 800}, {"click": "#icsAll"}, {"wait": 400}], ["Add your reminders", "calrow", "action=TEMPLATE", "Save all as one calendar file"], []),
     ("Plan shows several ACs on one card and calendar choices", [HOME, {"open": "plan"}, {"wait": 800}], ["Air conditioner (Bedroom, Hall)", "Add to calendar", "calendar.google.com", "Next 3 months", "Typical: every"], []),
     ("My home lists every unit with its status", [HOME, {"open": "home"}, {"wait": 800}], ["Bedroom", "Hall", "Last serviced", "Date not known", "6 items at home"], []),
     ("Not tried yet: services that fit the home, with a reason", [HOME2, {"open": "plan"}, {"wait": 800}], ["You mentioned pets", "Pest control", "A treatment for cockroaches", "See the full 12-month plan"], ["Plumbers for leaks"]),

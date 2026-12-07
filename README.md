@@ -15,7 +15,7 @@ Someone books Urban Company once, is happy, and doesn't come back. Our interview
 ## Try it in three minutes
 
 1. **Set up your home.** Tap the round HomeCue button, then **Plan my home's care**, and tick an AC, a geyser and a water purifier.
-2. **Read your plan.** Open **My plan** to see the next three months and other Urban Company services you haven't tried. Tap **Save all reminders to my calendar**.
+2. **Read your plan.** Open **My plan** to see the next three months and other Urban Company services you haven't tried. Tap **Add reminders to my calendar** to put them in Google Calendar.
 3. **Ask when something breaks.** In **Chat**, try *My AC is not cooling*, or in Hindi *मेरा एसी ठंडा नहीं कर रहा*. You can also tap the mic and speak.
 
 ## What you can do
