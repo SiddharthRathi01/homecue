@@ -346,7 +346,7 @@
   function refreshIntro() {
     const talked = S.messages.length > 0, has = S.profile.items.length > 0;
     placeComposer(); renderChips();
-    $('#intro').hidden = talked; $('#introHero').hidden = has; $('#symWrap').hidden = talked; $('#intro').classList.toggle('nohome', !has);
+    $('#intro').hidden = talked; $('#introTop').hidden = has; $('#symWrap').hidden = talked; $('#intro').classList.toggle('nohome', !has);
     $('#brief').hidden = !has || !S.plan || !S.plan.items.length;
   }
 

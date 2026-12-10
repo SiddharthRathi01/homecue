@@ -211,10 +211,21 @@
       <!-- CHAT -->
       <section id="view-chat" class="view" aria-labelledby="tab-chat">
         <div id="intro" class="intro">
-          <div id="introHero" class="intro-hero">
-            <div><h2>Hi, I'm HomeCue</h2><p>I plan your home's care and help when something breaks.</p></div>
-            <ol class="startsteps" aria-label="How to start"><li><b>Start here:</b> tick what your home has</li><li>See what is due, and what else Urban Company does</li><li>Add the reminders to your calendar</li></ol>
-            <button class="btn primary" id="startSetup" type="button">Plan my home's care <span class="sub">30 seconds</span></button>
+          <div class="intro-top" id="introTop">
+          <div id="introHero" class="intro-hero hero2">
+            <div class="h2-top"><span class="h2-logo"><svg class="ico"><use href="#i-hc"/></svg></span><span class="h2-name">HomeCue</span></div>
+            <h2>Your home's care, planned for the year.</h2>
+            <p>Tick what your home has. Get a calendar of what is due, with the right Urban Company service for each job.</p>
+            <div class="h2-art" aria-hidden="true"><span><svg class="pic"><use href="#p-ac"/></svg></span><span><svg class="pic"><use href="#p-geyser"/></svg></span><span><svg class="pic"><use href="#p-ro"/></svg></span><span><svg class="pic"><use href="#p-roller"/></svg></span></div>
+            <button class="btn h2-btn" id="startSetup" type="button">Plan my home's care <span class="sub">30 seconds</span></button>
+          </div>
+          <div class="prev2">
+            <div class="pv-h"><b>Here is what you get</b><span class="pv-tag">Example</span></div>
+            <div class="pv-row"><span class="pv-ic"><svg class="pic"><use href="#p-ac"/></svg></span><div><b>Air conditioner service</b><small>Before summer, March</small></div><span class="due overdue">Due now</span></div>
+            <div class="pv-row"><span class="pv-ic"><svg class="pic"><use href="#p-ro"/></svg></span><div><b>Water purifier filter</b><small>Every 6 months</small></div><span class="due no_record">In 2 months</span></div>
+            <div class="pv-row"><span class="pv-ic"><svg class="pic"><use href="#p-geyser"/></svg></span><div><b>Geyser check</b><small>Before winter, October</small></div><span class="due scheduled">Booked</span></div>
+            <div class="pv-foot"><svg class="ico"><use href="#i-cal"/></svg> Save every reminder to your Google Calendar</div>
+          </div>
           </div>
           <div id="brief" class="brief" hidden></div>
           <div id="symWrap">
