@@ -539,20 +539,13 @@
   $('#tipX').addEventListener('click', () => { stopTeaser(); try { sessionStorage.setItem('homecue.tipoff', '1'); } catch (e) { /* ignore */ } });
 
   fillCities(null); $('#acCity').innerHTML = $('#city').innerHTML;
-  // ------------------------------------------------------------ Native and Account screens
-  let nativeFacts = null;
+  // ------------------------------------------------------------ Account screen
   function showPane(name) {
-    ['ucHome', 'nativeView', 'accountView'].forEach(id => { $('#' + id).hidden = id !== name; });
+    ['ucHome', 'accountView'].forEach(id => { $('#' + id).hidden = id !== name; });
     $$('[data-pane]').forEach(b => b.classList.toggle('on', b.dataset.pane === name));
-    window.scrollTo(0, 0); if (name === 'nativeView') renderNative(); if (name === 'accountView') renderAccount();
+    window.scrollTo(0, 0); if (name === 'accountView') renderAccount();
   }
   $$('[data-pane]').forEach(b => b.addEventListener('click', () => showPane(b.dataset.pane)));
-  function renderNative() {
-    if (!nativeFacts) return;
-    const card = (m, pic) => `<a class="ncard" href="${esc(m.url)}" target="_blank" rel="noopener noreferrer"><span class="nt"><svg class="pic"><use href="#${pic}"/></svg></span><span><b>${esc(m.listing_title.replace(/ \| Native.*$/, '').replace(/ — .*$/, ''))}</b><p>${esc(m.description)}</p><span class="go">See it on Urban Company &#8599;</span></span></a>`;
-    $('#nativeRO').innerHTML = nativeFacts.models.map(m => card(m, 'p-ro')).join('');
-    $('#nativeLocks').innerHTML = nativeFacts.smart_locks.map(m => card(m, 'p-lock')).join('');
-  }
   function renderAccount() {
     $('#acCity').value = S.profile.city || ''; paintLang();
     const n = S.profile.items.length; $('#acHome').textContent = n ? `${n} item${n > 1 ? 's' : ''} saved` : 'Nothing added yet';
@@ -565,7 +558,7 @@
     S.messages.forEach(addMsgEl); refreshIntro(); updateBadge(); refreshBooking(); paintLang();
     startTeaser();
     if (location.hash === '#homecue') openHC('chat');
-    try { const c = await api('/api/catalog'); if (c.items && c.items.length) catalog = c.items; if (c.cities) fillCities(c.cities); else fillCities(null); nativeFacts = c.native || null; $('#acCity').innerHTML = $('#city').innerHTML; renderAccount(); } catch (e) { /* keep built-in list */ }
+    try { const c = await api('/api/catalog'); if (c.items && c.items.length) catalog = c.items; if (c.cities) fillCities(c.cities); else fillCities(null); $('#acCity').innerHTML = $('#city').innerHTML; renderAccount(); } catch (e) { /* keep built-in list */ }
     if (hasHome() && !S.plan) refreshPlan();
     // Local testing only (never runs on the live site): ?script=[{"profile":{...}},{"send":"..."},{"tab":"plan"}]
     if (['localhost', '127.0.0.1'].includes(location.hostname)) {

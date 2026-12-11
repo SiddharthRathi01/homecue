@@ -14,8 +14,7 @@ HOME = {"profile": {"items": [{"id": "ac", "last_serviced": "2026-03", "room": "
                               {"id": "ro", "last_serviced": "2026-01"}, {"id": "washing_machine", "last_serviced": "2026-09"}, {"id": "refrigerator", "last_serviced": None}], "city": "Pune", "home_type": "2BHK flat"}}
 HOME2 = {"profile": {"items": [{"id": "ac", "last_serviced": "2026-12", "room": "Bedroom"}], "city": "Pune", "traits": ["pets", "tank"], "used": ["plumbing"]}}
 S = [
-    ("Home screen loads", [{"wait": 300}], ["Women's Salon", "Men's Salon", "Home Painting", "Your bookings", "Account"], ["Concept prototype", "Rewards"]),
-    ("Native screen shows the purifiers and locks", [{"pane": "nativeView"}, {"wait": 1500}], ["Native M3 Pro", "Lock Ultra", "See it on Urban Company"], []),
+    ("Home screen loads", [{"wait": 300}], ["Women's Salon", "Men's Salon", "Home Painting", "Your bookings", "Account"], ["Concept prototype", "Rewards", "nativeView"]),
     ("Account screen", [{"pane": "accountView"}, {"wait": 1200}], ["Erase my data", "Language"], []),
     ("City list is long", [{"wait": 1500}], [], []),
     ("Chat opens with problem tiles and ask box", [{"open": "chat"}, {"wait": 300}], ["Here is what you get", "Plan my home's care", "Or ask about a problem right now", "Something wrong at home?", "See more problems", "Tell me what's wrong", "TV not working", "Laptop"], []),
